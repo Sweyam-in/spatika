@@ -10,7 +10,7 @@ Docker Compose on the **Atlas VM** is the production environment for the Spatika
                                   Internet
                                      │
                           ┌──────────▼──────────┐
-                          │  Cloudflare Tunnel  │ (cloudfare-kasho container)
+                          │  Cloudflare Tunnel  │ (cloudfare-sweyam container)
                           └──────────┬──────────┘
                                      │ spatika.sweyam.com
                           ┌──────────▼──────────┐
@@ -21,8 +21,8 @@ Docker Compose on the **Atlas VM** is the production environment for the Spatika
 ```
 
 1. **Edge & Ingress (Reusing Kasho Tunnel)**:
-   - The existing `cloudfare-kasho` tunnel container runs on the shared Docker network (`kasho_edge`).
-   - `spatika-web` joins `kasho_edge` with alias `spatika` and `spatika-web`.
+   - The existing `cloudfare-sweyam` tunnel container runs on the shared Docker network (`sweyam-edge-network`).
+   - `spatika-web` joins `sweyam-edge-network` with alias `spatika` and `spatika-web`.
    - The tunnel routes `spatika.sweyam.com` → `http://spatika-web:80`.
 2. **Observability**:
    - Dozzle log viewer bound strictly to the Tailscale IP (`ATLAS_LOGS_BIND_IP:9997`) behind a read-only Docker socket proxy (`docker-socket-proxy`).
@@ -40,7 +40,7 @@ sudo install -d -m 0750 -o deploy -g deploy /opt/spatika/app
 Ensure the user is in the `docker` group and the shared edge network exists (if not already created):
 
 ```bash
-docker network create kasho_edge 2>/dev/null || true
+docker network create sweyam-edge-network 2>/dev/null || true
 ```
 
 ---
@@ -50,14 +50,14 @@ docker network create kasho_edge 2>/dev/null || true
 Since we are reusing the existing Kasho Cloudflare Tunnel:
 
 1. Open **Cloudflare Zero Trust Dashboard** → **Networks** → **Tunnels**.
-2. Edit the existing Kasho Tunnel (`cloudfare-kasho`).
+2. Edit the existing Kasho Tunnel (`cloudfare-sweyam`).
 3. Add a **Public Hostname** route:
 
 | Public Hostname | Service Type | URL |
 |-----------------|--------------|-----|
 | `spatika.sweyam.com` | HTTP | `spatika-web:80` |
 
-4. Save hostname configuration. Requests for `spatika.sweyam.com` will route through the tunnel to the `spatika-web` container on the `kasho_edge` network.
+4. Save hostname configuration. Requests for `spatika.sweyam.com` will route through the tunnel to the `spatika-web` container on the `sweyam-edge-network` network.
 
 ---
 
