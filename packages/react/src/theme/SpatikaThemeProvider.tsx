@@ -152,3 +152,8 @@ export function useSpatikaTheme(): SpatikaThemeContextValue {
   }
   return ctx;
 }
+
+/** Like `useSpatikaTheme`, but returns `null` outside a provider instead of throwing. */
+export function useOptionalSpatikaTheme(): SpatikaThemeContextValue | null {
+  return useContext(SpatikaThemeContext);
+}

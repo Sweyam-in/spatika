@@ -1643,6 +1643,83 @@
    }
   ]
  },
+ "BarList": {
+  "description": "Ranked rows with a soft bar behind each label — top pages, referrers, countries, devices.\nThe bar is a 14% tint of the series colour, so the label and value always read at full contrast.",
+  "extends": [
+   "HTML attributes"
+  ],
+  "props": [
+   {
+    "name": "items",
+    "type": "BarListItem[]",
+    "optional": false,
+    "description": ""
+   },
+   {
+    "name": "animated",
+    "type": "boolean",
+    "optional": true,
+    "description": "Bars grow in on mount. Default true; reduced motion skips it.",
+    "default": "true"
+   },
+   {
+    "name": "color",
+    "type": "string",
+    "optional": true,
+    "description": "Bar tint. Any CSS colour; the bar is drawn at 14% so text stays legible. Default `var(--chart-1)`.",
+    "default": "\"var(--chart-1)\""
+   },
+   {
+    "name": "currency",
+    "type": "string",
+    "optional": true,
+    "description": ""
+   },
+   {
+    "name": "format",
+    "type": "NumberFormatKind",
+    "optional": true,
+    "description": "Value format. Ignored when `valueFormatter` is given."
+   },
+   {
+    "name": "locale",
+    "type": "string",
+    "optional": true,
+    "description": ""
+   },
+   {
+    "name": "max",
+    "type": "number",
+    "optional": true,
+    "description": "Value that fills a bar completely. Defaults to the largest value."
+   },
+   {
+    "name": "onItemClick",
+    "type": "((item: BarListItem) => void)",
+    "optional": true,
+    "description": "Makes each row a button."
+   },
+   {
+    "name": "precision",
+    "type": "number",
+    "optional": true,
+    "description": ""
+   },
+   {
+    "name": "sortOrder",
+    "type": "\"none\" | \"descending\" | \"ascending\"",
+    "optional": true,
+    "description": "Row order. Default `descending` — the biggest share first.",
+    "default": "\"descending\""
+   },
+   {
+    "name": "valueFormatter",
+    "type": "((value: number, item: BarListItem) => ReactNode)",
+    "optional": true,
+    "description": "Custom value text, e.g. `(v) => \\`${v} visits\\``."
+   }
+  ]
+ },
  "BentoCard": {
   "description": "One tile in a `BentoGrid`. Tiles carry their own span, so the grid reads as a\ndeliberate composition rather than an even matrix.",
   "props": [
@@ -2922,6 +2999,59 @@
     "type": "string",
     "optional": true,
     "description": ""
+   }
+  ]
+ },
+ "Carousel": {
+  "description": "A row of slides that scrolls and snaps natively — swipe, trackpad and arrow keys all work —\nwith previous / next buttons and a dot indicator. Slides are announced as \"2 of 7\".",
+  "extends": [
+   "HTML attributes"
+  ],
+  "props": [
+   {
+    "name": "children",
+    "type": "React.ReactNode",
+    "optional": false,
+    "description": "One child per slide."
+   },
+   {
+    "name": "label",
+    "type": "string",
+    "optional": false,
+    "description": "Accessible name for the carousel, e.g. \"Featured work\"."
+   },
+   {
+    "name": "gap",
+    "type": "number",
+    "optional": true,
+    "description": "Space between slides in px. Default 16.",
+    "default": "16"
+   },
+   {
+    "name": "onIndexChange",
+    "type": "((index: number) => void)",
+    "optional": true,
+    "description": "Called with the first visible slide's index."
+   },
+   {
+    "name": "showDots",
+    "type": "boolean",
+    "optional": true,
+    "description": "Show the dot indicator under the track. Default true.",
+    "default": "true"
+   },
+   {
+    "name": "slidesPerView",
+    "type": "number | Partial<Record<\"xs\" | \"sm\" | \"md\" | \"lg\", number>>",
+    "optional": true,
+    "description": "Slides visible at once. A number, or per breakpoint: `{ xs: 1, md: 2, lg: 3 }`. Default 1.",
+    "default": "1"
+   },
+   {
+    "name": "title",
+    "type": "React.ReactNode",
+    "optional": true,
+    "description": "Optional heading shown left of the arrows."
    }
   ]
  },
@@ -4453,6 +4583,80 @@
     "type": "boolean",
     "optional": true,
     "description": ""
+   }
+  ]
+ },
+ "ContributionGraph": {
+  "description": "A year of activity as a grid of days — commits, sessions, workouts. Five shades of one colour,\nmonth labels on top, a legend underneath, and a readable summary for screen readers.",
+  "extends": [
+   "HTML attributes"
+  ],
+  "props": [
+   {
+    "name": "data",
+    "type": "ContributionDay[]",
+    "optional": false,
+    "description": ""
+   },
+   {
+    "name": "animated",
+    "type": "boolean",
+    "optional": true,
+    "description": "Cells pop in column by column on mount. Default true; reduced motion skips it.",
+    "default": "true"
+   },
+   {
+    "name": "color",
+    "type": "string",
+    "optional": true,
+    "description": "Cell colour at full intensity. Default `var(--chart-3)`.",
+    "default": "\"var(--chart-3)\""
+   },
+   {
+    "name": "endDate",
+    "type": "string | Date",
+    "optional": true,
+    "description": "Last day shown. Defaults to the latest day in `data` (or today)."
+   },
+   {
+    "name": "locale",
+    "type": "string",
+    "optional": true,
+    "description": ""
+   },
+   {
+    "name": "showLegend",
+    "type": "boolean",
+    "optional": true,
+    "description": "Show the Less → More legend. Default true.",
+    "default": "true"
+   },
+   {
+    "name": "thresholds",
+    "type": "[number, number, number, number]",
+    "optional": true,
+    "description": "The lowest count for shades 1–4 (shade 0 is an empty day). Defaults to 1 and the 25/50/75%\npoints of the busiest day, so the busiest day is always the darkest."
+   },
+   {
+    "name": "unit",
+    "type": "[string, string]",
+    "optional": true,
+    "description": "What one unit is called, singular and plural. Default contribution / contributions.",
+    "default": "[\"contribution\", \"contributions\"]"
+   },
+   {
+    "name": "weeks",
+    "type": "number",
+    "optional": true,
+    "description": "Number of week columns. Default 53 — a full year.",
+    "default": "53"
+   },
+   {
+    "name": "weekStart",
+    "type": "0 | 1",
+    "optional": true,
+    "description": "First day of each column: 0 Sunday (default) or 1 Monday.",
+    "default": "0"
    }
   ]
  },
@@ -9558,6 +9762,72 @@
     "type": "ReactNode",
     "optional": true,
     "description": ""
+   }
+  ]
+ },
+ "Meter": {
+  "description": "How much of a quota is used: a label, a value on the right and a thin rounded track.\nThe fill slides in with transform only, and turns warning then danger as it nears the limit.",
+  "extends": [
+   "HTML attributes"
+  ],
+  "props": [
+   {
+    "name": "label",
+    "type": "React.ReactNode",
+    "optional": false,
+    "description": "What is being measured: \"Storage\", \"Seats\", \"API calls\"."
+   },
+   {
+    "name": "description",
+    "type": "React.ReactNode",
+    "optional": true,
+    "description": "Helper text under the bar."
+   },
+   {
+    "name": "max",
+    "type": "number",
+    "optional": true,
+    "description": "",
+    "default": "100"
+   },
+   {
+    "name": "min",
+    "type": "number",
+    "optional": true,
+    "description": "",
+    "default": "0"
+   },
+   {
+    "name": "segments",
+    "type": "MeterSegment[]",
+    "optional": true,
+    "description": "Break the fill into parts with a legend underneath (storage by file type)."
+   },
+   {
+    "name": "size",
+    "type": "\"sm\" | \"md\" | \"lg\"",
+    "optional": true,
+    "description": "Track thickness: `sm` 4px, `md` 6px (default), `lg` 8px.",
+    "default": "\"md\""
+   },
+   {
+    "name": "tone",
+    "type": "(string & {}) | \"accent\" | \"success\" | \"warning\" | \"danger\" | \"auto\"",
+    "optional": true,
+    "description": "Fill colour. `auto` (default) turns warning at 75% and danger at 90% — the usual quota\nrule; `accent` never changes. Any other string is used as a CSS colour.",
+    "default": "\"auto\""
+   },
+   {
+    "name": "value",
+    "type": "number",
+    "optional": true,
+    "description": "Current amount. With `segments`, defaults to their sum."
+   },
+   {
+    "name": "valueLabel",
+    "type": "React.ReactNode | ((value: number, max: number) => ReactNode)",
+    "optional": true,
+    "description": "Text on the right, e.g. \"7.2 of 10 GB\". Defaults to a rounded percentage.\nAlso read to screen readers as `aria-valuetext` when it is a string."
    }
   ]
  },
@@ -15591,6 +15861,61 @@
     "optional": true,
     "description": "",
     "default": "\"md\""
+   }
+  ]
+ },
+ "ThemeToggle": {
+  "description": "Switches between a light and a dark theme. Inside `SpatikaThemeProvider` it needs no props;\nthe sun and moon trade places with a quarter turn.",
+  "extends": [
+   "HTML attributes"
+  ],
+  "props": [
+   {
+    "name": "dark",
+    "type": "boolean",
+    "optional": true,
+    "description": "Controlled dark state. Leave unset inside `SpatikaThemeProvider`: the toggle reads and sets the theme."
+   },
+   {
+    "name": "darkTheme",
+    "type": "ThemeId",
+    "optional": true,
+    "description": "Theme used when dark mode is on. Default `neelam`.",
+    "default": "\"neelam\""
+   },
+   {
+    "name": "label",
+    "type": "React.ReactNode",
+    "optional": true,
+    "description": "Accessible name, and the row text for `variant=\"switch\"`. Default \"Dark mode\".",
+    "default": "\"Dark mode\""
+   },
+   {
+    "name": "lightTheme",
+    "type": "ThemeId",
+    "optional": true,
+    "description": "Theme used when dark mode is off. Default `mukta`.",
+    "default": "\"mukta\""
+   },
+   {
+    "name": "onDarkChange",
+    "type": "((dark: boolean) => void)",
+    "optional": true,
+    "description": ""
+   },
+   {
+    "name": "size",
+    "type": "\"sm\" | \"md\"",
+    "optional": true,
+    "description": "",
+    "default": "\"md\""
+   },
+   {
+    "name": "variant",
+    "type": "\"switch\" | \"icon\"",
+    "optional": true,
+    "description": "`icon` (default): a sun/moon button for headers. `switch`: a labelled row for menus and settings.",
+    "default": "\"icon\""
    }
   ]
  },

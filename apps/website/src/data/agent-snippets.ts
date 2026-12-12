@@ -1286,6 +1286,37 @@ export function CustomSurface() {
   <BarChart height={200} xAxis={[{ data: days }]} series={[{ data: earnings, label: "Earnings" }]} hideLegend />
 </ChartCard>`,
 
+  "bar-list": `import { BarList } from "@spatika/react";
+
+<BarList
+  items={[
+    { label: "Desktop", value: 29410 },
+    { label: "Mobile", value: 14940 },
+    { label: "Tablet", value: 3860 },
+  ]}
+  format="compact"
+/>`,
+
+  meter: `import { Meter } from "@spatika/react";
+
+<Meter label="Storage" value={7.2} max={10} valueLabel={(v, max) => \`\${v} of \${max} GB\`} />`,
+
+  "contribution-graph": `import { ContributionGraph } from "@spatika/react";
+
+<ContributionGraph data={days /* { date: "2026-03-14", count: 4 }[] */} />`,
+
+  carousel: `import { Carousel } from "@spatika/react";
+
+<Carousel label="Featured work" slidesPerView={{ xs: 1, md: 2 }}>
+  {items.map((item) => <ProjectCard key={item.id} {...item} />)}
+</Carousel>`,
+
+  "theme-toggle": `import { ThemeToggle } from "@spatika/react";
+
+// Inside <SpatikaThemeProvider>: flips mukta ↔ neelam.
+<ThemeToggle />
+<ThemeToggle variant="switch" />`,
+
   "animated-number": `import { AnimatedNumber } from "@spatika/react";
 
 <AnimatedNumber value={48250} format="currency" precision={0} />`,

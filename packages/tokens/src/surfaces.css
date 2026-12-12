@@ -291,28 +291,28 @@
   .spk-text-display {
     font-size: var(--spk-text-display);
     line-height: var(--spk-text-display-lh);
-    font-weight: 600;
+    font-weight: var(--spk-weight-heading);
     letter-spacing: -0.03em;
   }
 
   .spk-text-title-1 {
     font-size: var(--spk-text-title-1);
     line-height: var(--spk-text-title-1-lh);
-    font-weight: 600;
-    letter-spacing: var(--spk-tracking-tight);
+    font-weight: var(--spk-weight-heading);
+    letter-spacing: var(--spk-tracking-snug);
   }
 
   .spk-text-title-2 {
     font-size: var(--spk-text-title-2);
     line-height: var(--spk-text-title-2-lh);
-    font-weight: 600;
+    font-weight: var(--spk-weight-heading);
     letter-spacing: var(--spk-tracking-snug);
   }
 
   .spk-text-title-3 {
     font-size: var(--spk-text-title-3);
     line-height: var(--spk-text-title-3-lh);
-    font-weight: 600;
+    font-weight: var(--spk-weight-heading);
   }
 
   .spk-text-overline {
@@ -385,8 +385,8 @@
 
   .app-title {
     font-size: var(--spk-text-title-1);
-    font-weight: 600;
-    letter-spacing: var(--spk-tracking-tight);
+    font-weight: var(--spk-weight-heading);
+    letter-spacing: var(--spk-tracking-snug);
     line-height: var(--spk-text-title-1-lh);
   }
 
@@ -407,7 +407,7 @@
 
   .page-header-title {
     font-size: var(--spk-text-title-3);
-    font-weight: 600;
+    font-weight: var(--spk-weight-heading);
     letter-spacing: var(--spk-tracking-snug);
     line-height: 1.3;
     color: var(--spk-text-primary);
@@ -630,7 +630,7 @@
 @keyframes spk-pop-in {
   from {
     opacity: 0;
-    transform: translateY(var(--spk-pop-y, -6px)) scale(0.95);
+    transform: translateY(var(--spk-pop-y, -4px)) scale(0.96);
   }
 }
 
@@ -690,6 +690,12 @@
   }
 }
 
+@keyframes spk-skeleton-pulse {
+  50% {
+    opacity: 0.5;
+  }
+}
+
 @keyframes spk-progress-indeterminate {
   0% {
     transform: translateX(-120%);
@@ -703,8 +709,9 @@
   animation: spk-fade-in var(--spk-duration-base) var(--spk-ease-standard) both;
 }
 
+/* Menus and popovers settle without overshoot: a bounce on every menu reads as noise. */
 .spk-animate-pop {
-  animation: spk-pop-in var(--spk-duration-base) var(--spk-ease-pop) both;
+  animation: spk-pop-in 200ms var(--spk-ease-soft) both;
 }
 
 .spk-animate-pop[data-side="top"] {
@@ -723,7 +730,7 @@
 }
 
 .spk-animate-dialog {
-  animation: spk-dialog-in var(--spk-duration-slow) var(--spk-ease-enter) both;
+  animation: spk-dialog-in 320ms var(--spk-ease-soft) both;
 }
 
 .spk-animate-sheet-right {
@@ -743,18 +750,44 @@
 }
 
 .spk-animate-toast {
-  animation: spk-toast-in var(--spk-duration-slow) var(--spk-ease-enter) both;
+  animation: spk-toast-in 360ms var(--spk-ease-soft) both;
 }
 
+/* Skeleton: a flat placeholder with a soft sheen sweeping across (transform only). */
 .animate-shimmer {
-  background-image: linear-gradient(
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background-color: var(--spk-surface-sunken);
+  container-type: inline-size;
+}
+
+.animate-shimmer::after {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  width: 600px;
+  background: linear-gradient(
     90deg,
-    var(--spk-surface-subtle) 0%,
-    var(--spk-surface-sunken) 50%,
-    var(--spk-surface-subtle) 100%
+    transparent 0%,
+    color-mix(in oklab, var(--spk-skeleton-sheen) 12%, transparent) 20%,
+    color-mix(in oklab, var(--spk-skeleton-sheen) 55%, transparent) 37%,
+    var(--spk-skeleton-sheen) 50%,
+    color-mix(in oklab, var(--spk-skeleton-sheen) 55%, transparent) 63%,
+    color-mix(in oklab, var(--spk-skeleton-sheen) 12%, transparent) 80%,
+    transparent 100%
   );
-  background-size: 200% 100%;
-  animation: spk-shimmer 1.6s var(--spk-ease-standard) infinite;
+  animation: spk-skeleton-sheen 1.8s var(--spk-ease-in-out) infinite;
+}
+
+@keyframes spk-skeleton-sheen {
+  from {
+    transform: translateX(-600px);
+  }
+  to {
+    transform: translateX(max(100cqw, 640px));
+  }
 }
 
 .animate-progress-indeterminate {
@@ -773,7 +806,11 @@
     animation-name: spk-fade-in;
   }
 
-  .animate-shimmer {
-    animation: none;
+  .animate-shimmer::after {
+    animation: spk-skeleton-pulse 2s ease-in-out infinite;
+    transform: none;
+    width: 100%;
+    background: var(--spk-skeleton-sheen);
+    opacity: 0;
   }
 }

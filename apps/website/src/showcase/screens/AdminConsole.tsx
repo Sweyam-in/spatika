@@ -60,7 +60,6 @@ import {
   NavSection,
   PageHeader,
   Panel,
-  Progress,
   SearchTrigger,
   Select,
   SelectContent,
@@ -74,6 +73,12 @@ import {
   TabsTrigger,
   Timeline,
   TimelineItem,
+  ThemeToggle,
+  Progress,
+  ChartCard,
+  BarList,
+  ContributionGraph,
+  Meter,
   Toaster,
   TopBar,
   WorkspaceSwitcher,
@@ -112,6 +117,23 @@ const PLAN_VARIANT: Record<Plan, "neutral" | "accent" | "outline"> = {
 };
 
 type Tab = "all" | CustomerStatus;
+
+const API_END = new Date(2026, 8, 30);
+// Deterministic sample: weekday-heavy traffic with a slow climb.
+const apiActivity = Array.from({ length: 273 }, (_, i) => {
+  const date = new Date(API_END.getFullYear(), API_END.getMonth(), API_END.getDate() - i);
+  const weekend = date.getDay() === 0 || date.getDay() === 6;
+  const wave = 1 + 0.5 * Math.sin(i / 6) + 0.3 * Math.cos(i / 2.7);
+  return { date, count: Math.max(0, Math.round((weekend ? 3 : 14) * wave * (1 - i / 400))) };
+});
+
+const referrers = [
+  { label: "google.com", value: 4120 },
+  { label: "github.com", value: 2380 },
+  { label: "Direct", value: 1960 },
+  { label: "news.ycombinator.com", value: 870 },
+  { label: "linkedin.com", value: 540 },
+];
 
 export function AdminConsole() {
   return (
@@ -273,6 +295,7 @@ function AdminScreen() {
             title={<Breadcrumb className="max-md:hidden" items={[{ label: workspace === "globex" ? "Globex" : "Sweyam Cloud", href: "#" }, { label: NAV_LABEL[nav] ?? "Customers" }]} />}
             actions={
               <>
+                <ThemeToggle size="sm" />
                 <HeaderIconButton aria-label="Notifications, 4 unread" badge={4} size="sm">
                   <Bell className="size-4" />
                 </HeaderIconButton>
@@ -359,6 +382,23 @@ function AdminScreen() {
                 <TimelineItem tone="danger" title={<><strong>Quill Legal</strong> cancelled</>} meta="1d" description="Reason: moved to in-house tooling" />
               </Timeline>
             </Panel>
+          </div>
+          ) : null}
+
+          {nav === "overview" ? (
+          <div className="screen-grid screen-grid--2-1">
+            <ChartCard
+              label="API requests"
+              value={apiActivity.reduce((sum, d) => sum + d.count, 0) * 1000}
+              format="compact"
+              delta={0.118}
+              caption="last 9 months"
+            >
+              <ContributionGraph data={apiActivity} weeks={39} endDate={API_END} color="var(--chart-1)" unit={["thousand requests", "thousand requests"]} />
+            </ChartCard>
+            <ChartCard label="Top referrers" value={referrers.reduce((sum, r) => sum + r.value, 0)} format="compact" caption="signups this quarter">
+              <BarList items={referrers} color="var(--chart-2)" />
+            </ChartCard>
           </div>
           ) : null}
 
@@ -525,19 +565,12 @@ function PlanSummary({ customers }: { customers: Customer[] }) {
   return (
     <>
       <PageHeader title="Subscriptions" description="Active and trialing accounts, grouped by plan. Churned accounts are excluded." />
-      <Card padding="none">
-        <ul className="screen-list">
-          {rows.map((row) => (
-            <li key={row.plan}>
-              <Badge variant={PLAN_VARIANT[row.plan]}>{row.plan}</Badge>
-              <div className="screen-list-main">
-                <div className="screen-list-title">{row.count} accounts</div>
-              </div>
-              <div className="screen-list-value">{money(row.mrr, 0)}<div className="screen-muted">MRR</div></div>
-            </li>
-          ))}
-        </ul>
-      </Card>
+      <ChartCard label="MRR by plan" value={rows.reduce((sum, row) => sum + row.mrr, 0)} format="currency" precision={0} caption={`${rows.reduce((sum, row) => sum + row.count, 0)} accounts`}>
+        <BarList
+          items={rows.map((row) => ({ label: `${row.plan} · ${row.count} accounts`, key: row.plan, value: row.mrr }))}
+          valueFormatter={(v) => money(v, 0)}
+        />
+      </ChartCard>
     </>
   );
 }
@@ -576,11 +609,7 @@ function UsageList({ customers }: { customers: Customer[] }) {
         <ul className="screen-list">
           {customers.map((c) => (
             <li key={c.id}>
-              <div className="screen-list-main">
-                <div className="screen-list-title">{c.name}</div>
-                <Progress value={c.usage * 100} size="xs" tone={c.usage > 0.85 ? "warning" : "accent"} aria-label={`${c.name} usage`} />
-              </div>
-              <div className="screen-list-value spk-numeric">{Math.round(c.usage * 100)}%</div>
+              <Meter label={c.name} value={c.usage * 100} tone={c.usage > 0.85 ? "warning" : "accent"} description={c.usage > 0.85 ? "Near the cap — offer an upgrade" : undefined} />
             </li>
           ))}
         </ul>

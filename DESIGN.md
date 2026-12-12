@@ -157,16 +157,42 @@ still supported and restyled; new applications should start from `AppShell`.
 
 ## Motion
 
-| Role | Duration | Easing |
-|---|---|---|
-| Hover / colour | 120ms | standard |
-| Press | 80ms | standard |
-| Selection (prism rail, thumbs) | 180ms | spring |
-| Entrance (popover, dialog, toast) | 260ms | enter |
-| Exit | 180ms | exit |
-| Expand / layout | 260ms | standard |
+Board's rhythm: quick colour, a soft squeeze on press, a long settle on everything that enters.
 
-Animate colour, shadow and transform only. Cards do not levitate on hover.
+| Role | Duration | Easing | Token |
+|---|---|---|---|
+| Hover / colour / border | 150ms | `ease` | `--spk-motion-hover` |
+| Press (to `scale(0.98)`) | 220ms | in-out | `--spk-motion-press`, `--spk-press-scale` |
+| Release | 420ms | in-out | `--spk-motion-release` |
+| Menus, popovers | 200ms | soft (no overshoot) | `--spk-ease-soft` |
+| Dialogs, toasts | 320–360ms | soft | `--spk-ease-soft` |
+| Segmented thumb | 320ms | soft, clip-path glide | — |
+| Rows, bars, meters | 400–700ms | soft | `--spk-ease-soft` |
+| Toggles, checks, chips | 200–380ms | pop / check-draw | `--spk-ease-pop` |
+
+Nothing lifts on hover — interactive cards deepen their shadow instead. Animate opacity, colour,
+shadow, transform and clip-path only; never width, height or position. Reusable motions:
+`.spk-animate-number` (a changed figure settles in), `.spk-animate-swap-in/-out` (label swap),
+`.spk-animate-row-in` (a new row slides down), `.spk-animate-cell-pop`, `.spk-animate-check`
+(stroke draw, `pathLength="1"`), `[data-spk-stagger]`. Skeletons are flat with a sweeping sheen
+(`--spk-skeleton-sheen`). Everything collapses under `prefers-reduced-motion`.
+
+## Typography
+
+Inter with a Board rhythm: every line-height lands on a 2px grid, and titles are **medium (500)**
+— size and space carry the hierarchy, not weight (`--spk-weight-heading`).
+
+| Token | Size / line | Use |
+|---|---|---|
+| `title-1` | 24 / 34 (26 at ≥1024px) | Page titles |
+| `title-2` | 20 / 26 | Section titles |
+| `title-3` | 16 / 22 | Card and panel titles |
+| `body` | 14 / 20 | Default text |
+| `body-sm` / `label` | 13 / 18 | Dense UI, labels |
+| `caption` | 12 / 16, +0.15px | Meta, ticks, legends |
+| `overline` | 11 / 15, +0.2px | Rare small labels |
+
+Figures people compare use `.spk-numeric` (tabular, slashed zero).
 
 ## Utilities
 
@@ -218,3 +244,7 @@ Board's chart language, built from tokens so every theme gets it:
 - **ChartCard**: the dashboard block — grey well (radius 16, padding 16/16/12), 14px label, 24px
   count-up figure with a pastel `Delta`, controls on the right, white stat tiles (radius 10) that
   double as the legend.
+- **Data companions**: `BarList` (ranked rows on a 14% tint, clip-path grow), `Meter` (quota on a
+  6px track; warning at 75%, danger at 90%), `ContributionGraph` (calendar heatmap, five shades of
+  one series colour, cells 8–14px) — all sit inside a `ChartCard` well.
+

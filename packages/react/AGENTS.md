@@ -54,6 +54,9 @@ and `useIsMobile` / `useBreakpoint`. Guide: https://spatika.sweyam.com/customize
 | Container for a record | `Card` (`surface="default" \| "raised" \| "subtle" \| "sunken" \| "glass"`) |
 | KPI / metric strip | `Metric`, `MetricGroup`, `Delta` |
 | Chart with headline + stat tiles | `ChartCard` (wrap a chart from `@spatika/charts`) |
+| Ranked rows / quota / activity calendar | `BarList`, `Meter`, `ContributionGraph` |
+| Light–dark switch | `ThemeToggle` |
+| Slides | `Carousel` |
 | Professional table | `DataTable` |
 | Simple table | `Table` (+ `density`, `stickyHeader`, sortable `TableHead`) |
 | Labeled field | `FormField` + `Input` / `Select` / `Textarea` |

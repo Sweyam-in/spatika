@@ -118,21 +118,21 @@
   h1 {
     font-size: var(--spk-text-title-1);
     line-height: var(--spk-text-title-1-lh);
-    font-weight: var(--spk-weight-semibold);
-    letter-spacing: var(--spk-tracking-tight);
+    font-weight: var(--spk-weight-heading);
+    letter-spacing: var(--spk-tracking-snug);
   }
 
   h2 {
     font-size: var(--spk-text-title-2);
     line-height: var(--spk-text-title-2-lh);
-    font-weight: var(--spk-weight-semibold);
+    font-weight: var(--spk-weight-heading);
     letter-spacing: var(--spk-tracking-snug);
   }
 
   h3 {
     font-size: var(--spk-text-title-3);
     line-height: var(--spk-text-title-3-lh);
-    font-weight: var(--spk-weight-semibold);
+    font-weight: var(--spk-weight-heading);
     letter-spacing: var(--spk-tracking-snug);
   }
 

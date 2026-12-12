@@ -416,6 +416,66 @@ export const APP_DOCS: AppDoc[] = [
     related: ["metric-group", "delta", "animated-number", "segmented-control"],
   },
   {
+    slug: "bar-list",
+    name: "BarList",
+    category: "Data",
+    importName: "BarList",
+    description: "Ranked rows with a soft bar behind each label — top pages, referrers, devices.",
+    intro:
+      "BarList ranks a handful of things by size: each row carries a label, an optional icon and a value, with a 14% tint of the series colour behind it sized to its share. Rows sort biggest first, become links with `href` or buttons with `onItemClick`, and the bars grow in on mount. Put it inside a ChartCard for the Board bar-list card.",
+    accessibility: [
+      "Rows are a list; label and value are plain text, so the ranking reads without the bars.",
+      "The bars are decorative and the tint keeps text at full contrast.",
+      "Clickable rows are real links or buttons with a visible focus ring.",
+    ],
+    related: ["chart-card", "meter", "metric-group"],
+  },
+  {
+    slug: "meter",
+    name: "Meter",
+    category: "Data",
+    importName: "Meter",
+    description: "How much of a quota is used — a label, a value and a thin rounded track.",
+    intro:
+      "Meter shows a known quantity against a limit: storage, seats, API calls. `tone=\"auto\"` turns the fill warning at 75% and danger at 90%; `segments` breaks the fill into parts with a legend. Use Progress for a task that is still running, Meter for a level that just is.",
+    accessibility: [
+      "Exposed as `role=\"meter\"` named by its label, with min, max, value and the visible value text.",
+      "Colour is never the only signal: the value text is always shown.",
+      "The fill slides in with transform only and stays put under reduced motion.",
+    ],
+    related: ["progress", "bar-list", "activity-rings"],
+  },
+  {
+    slug: "contribution-graph",
+    name: "ContributionGraph",
+    category: "Data",
+    importName: "ContributionGraph",
+    description: "A year of daily activity as a grid of days in five shades of one colour.",
+    intro:
+      "ContributionGraph draws a calendar heatmap — commits, sessions, workouts — one column per week. Shades step at 1 and the 25/50/75% points of the busiest day (or your `thresholds`), month labels sit on top, a Less → More legend underneath, and hovering a day shows its count and date. Cells pop in column by column.",
+    accessibility: [
+      "The grid is an image named with the total (\"958 contributions in the last year\"); pair it with a summary or table when single days matter.",
+      "Hover labels repeat the exact count and date in text.",
+      "Reduced motion shows the grid without the entrance.",
+    ],
+    related: ["chart-card", "bar-list", "calendar"],
+  },
+  {
+    slug: "carousel",
+    name: "Carousel",
+    category: "Media",
+    importName: "Carousel",
+    description: "A row of slides that scrolls and snaps natively, with arrows and dots.",
+    intro:
+      "Carousel lays children out in a snapping track: swipe, trackpad and arrow keys all scroll it, the arrows step one slide, and the dots jump. `slidesPerView` takes a number or per-breakpoint values. Nothing auto-advances.",
+    accessibility: [
+      "The carousel is a group with `aria-roledescription=\"carousel\"`; each slide is announced as \"2 of 7\".",
+      "The track is focusable and Left / Right move between slides; arrows disable at the ends.",
+      "Dots have 24px hit areas and `aria-current` on the visible slide; reduced motion jumps instead of smooth-scrolling.",
+    ],
+    related: ["photo-viewer", "aspect-ratio"],
+  },
+  {
     slug: "activity-rings",
     name: "ActivityRings",
     category: "Data",
@@ -506,6 +566,20 @@ export const APP_DOCS: AppDoc[] = [
       "Callout highlights one paragraph of context inside a page: a tip, a warning about a consequence, a note about how something works. It is static content; use Alert when the message is about the current state of the app.",
     accessibility: ["Put the key point in the title; tone is reinforced by the heading text, not only colour."],
     related: ["alert", "result-state", "prose"],
+  },
+  {
+    slug: "theme-toggle",
+    name: "ThemeToggle",
+    category: "Feedback",
+    importName: "ThemeToggle",
+    description: "Light / dark switch — a sun/moon button for headers or a labelled row for menus.",
+    intro:
+      "ThemeToggle flips between a light and a dark theme (`mukta` and `neelam` by default). Inside SpatikaThemeProvider it needs no props; outside, pass `dark` and `onDarkChange`. `variant=\"switch\"` is Board's settings row: icon, label and a small switch.",
+    accessibility: [
+      "The icon button is a toggle (`aria-pressed`) named \"Dark mode\"; the row variant is a labelled switch.",
+      "The sun and moon swap with a quarter turn that is removed under reduced motion.",
+    ],
+    related: ["switch", "top-bar"],
   },
   {
     slug: "notification-bell",

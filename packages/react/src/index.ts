@@ -139,6 +139,7 @@ export {
 export {
   SpatikaThemeProvider,
   useSpatikaTheme,
+  useOptionalSpatikaTheme,
   type SpatikaThemeContextValue,
   type SpatikaThemeProviderProps,
 } from "./theme/SpatikaThemeProvider";
@@ -491,6 +492,15 @@ export {
 } from "./composites/Metric";
 export { AnimatedNumber, type AnimatedNumberProps } from "./composites/AnimatedNumber";
 export { ChartCard, type ChartCardProps, type ChartCardStat } from "./composites/ChartCard";
+export { BarList, type BarListItem, type BarListProps } from "./composites/BarList";
+export { Meter, type MeterProps, type MeterSegment } from "./composites/Meter";
+export {
+  ContributionGraph,
+  type ContributionDay,
+  type ContributionGraphProps,
+} from "./composites/ContributionGraph";
+export { ThemeToggle, type ThemeToggleProps } from "./composites/ThemeToggle";
+export { Carousel, type CarouselProps } from "./composites/Carousel";
 export {
   DataTable,
   DataTableColumnsMenu,

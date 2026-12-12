@@ -1062,6 +1062,54 @@
     width: 100%;
   }
 
+  /* Gliding thumb: a full-size layer clipped to the selected option. clip-path animates without
+     layout; the drop-shadow on the wrapper follows the clipped shape. */
+  .spk-segmented {
+    position: relative;
+    isolation: isolate;
+  }
+
+  .spk-segmented-thumb-shadow {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    filter: drop-shadow(0 1px 1px rgb(0 0 0 / calc(0.06 * var(--spk-shadow-strength, 1))))
+      drop-shadow(0 0 0.5px rgb(0 0 0 / calc(0.18 * var(--spk-shadow-strength, 1))));
+    pointer-events: none;
+  }
+
+  .spk-segmented-thumb {
+    position: absolute;
+    inset: 0;
+    background: var(--spk-surface-raised);
+    clip-path: inset(
+      var(--spk-seg-t) var(--spk-seg-r) var(--spk-seg-b) var(--spk-seg-l) round var(--spk-radius-chip)
+    );
+  }
+
+  .spk-segmented[data-thumb="settled"] .spk-segmented-thumb {
+    transition: clip-path 320ms var(--spk-ease-soft);
+  }
+
+  .spk-segmented[data-thumb] .spk-segmented-item[aria-checked="true"] {
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .spk-segmented[data-thumb] .spk-segmented-item[aria-checked="true"]:focus-visible {
+    box-shadow: var(--spk-focus-ring);
+  }
+
+  .spk-segmented-item {
+    transition: color var(--spk-duration-slow) ease;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .spk-segmented[data-thumb="settled"] .spk-segmented-thumb {
+      transition: none;
+    }
+  }
+
   /* ── Table ────────────────────────────────────────────────────────────── */
 
   .spk-table-container {
