@@ -16,6 +16,12 @@ FROM ${PREVIOUS_SITE_IMAGE} AS previous-site
 FROM --platform=$BUILDPLATFORM node:22-alpine AS build
 WORKDIR /app
 
+# Chromium prerenders every docs route into its static HTML (apps/website/scripts/prerender.mjs).
+RUN apk add --no-cache chromium
+ENV PLAYWRIGHT_CHROMIUM_EXECUTABLE=/usr/bin/chromium \
+    PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 \
+    PRERENDER_REQUIRED=1
+
 COPY package.json package-lock.json ./
 COPY packages/tokens/package.json packages/tokens/
 COPY packages/charts/package.json packages/charts/
