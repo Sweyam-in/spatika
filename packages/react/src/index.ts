@@ -489,6 +489,7 @@ export {
   type MetricGroupProps,
   type DeltaProps,
 } from "./composites/Metric";
+export { AnimatedNumber, type AnimatedNumberProps } from "./composites/AnimatedNumber";
 export {
   DataTable,
   DataTableColumnsMenu,
@@ -838,6 +839,7 @@ export {
   ScatterChart,
   SparkLineChart,
   WaterfallChart,
+  ActivityRings,
   Gauge,
   LinearGauge,
   PieChart,
@@ -908,6 +910,8 @@ export type {
   ScatterSeries,
   SparkLineChartProps,
   WaterfallChartProps,
+  ActivityRing,
+  ActivityRingsProps,
   GaugeProps,
   GaugeSection,
   LinearGaugeProps,

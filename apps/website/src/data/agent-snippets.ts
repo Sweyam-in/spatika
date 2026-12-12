@@ -1259,6 +1259,20 @@ export function CustomSurface() {
 
 <SparkLineChart data={[8, 12, 9, 16, 14, 22, 18]} labels={["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]} height={64} />`,
 
+  "activity-rings": `import { ActivityRings } from "@spatika/react";
+
+<ActivityRings
+  rings={[
+    { label: "Move", value: 420, max: 600 },
+    { label: "Exercise", value: 24, max: 30 },
+    { label: "Stand", value: 9, max: 12 },
+  ]}
+/>`,
+
+  "animated-number": `import { AnimatedNumber } from "@spatika/react";
+
+<AnimatedNumber value={48250} format="currency" precision={0} />`,
+
   gauge: `import { Gauge } from "@spatika/charts";
 
 <Gauge

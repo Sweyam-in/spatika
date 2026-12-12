@@ -1,7 +1,7 @@
-# Spatika Design Language (2.0)
+# Spatika Design Language (3.0)
 
 Reusable visual patterns for **React**, documented on the site in `apps/website`.
-Spatika means crystal (स्फटिक). 2.0 reads that as **clarity, not frost**.
+Spatika means crystal (स्फटिक). 3.0 keeps the clarity and adds colour and motion: a vivid blue accent on a neutral base, an 8-hue chart palette, one ease-out-expo curve, and charts that draw themselves in.
 The one place it shows glass is **liquid glass** (Apple-inspired): a controls-layer material with lensed edges and enough tint to stay readable.
 
 ## Architecture

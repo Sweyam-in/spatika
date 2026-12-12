@@ -368,16 +368,112 @@
     border: 0;
   }
 
+  /* 3.0 entrance — transform + opacity only. Bars rise, lines and areas wipe in, arcs and dots pop. */
   .spk-chart--animated .spk-chart-mark {
-    animation: spk-chart-enter var(--spk-duration-slower) var(--spk-ease-enter);
+    animation: spk-chart-enter var(--spk-duration-chart) var(--spk-ease-out) both;
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+
+  .spk-chart--animated rect.spk-chart-mark {
+    transform-origin: 50% 100%;
+    animation-name: spk-bar-rise;
+  }
+
+  .spk-chart--animated path[fill="none"].spk-chart-mark,
+  .spk-chart--animated path[opacity].spk-chart-mark {
+    animation-name: spk-line-wipe;
+    animation-duration: calc(var(--spk-duration-chart) * 1.3);
+  }
+
+  .spk-chart--animated circle.spk-chart-mark:not(.spk-chart-anchor) {
+    animation-name: spk-dot-pop;
+    animation-timing-function: var(--spk-ease-spring);
+  }
+
+  .spk-chart--animated .spk-chart-mark:nth-child(2) {
+    animation-delay: calc(var(--spk-stagger) * 1);
+  }
+
+  .spk-chart--animated .spk-chart-mark:nth-child(3) {
+    animation-delay: calc(var(--spk-stagger) * 2);
+  }
+
+  .spk-chart--animated .spk-chart-mark:nth-child(4) {
+    animation-delay: calc(var(--spk-stagger) * 3);
+  }
+
+  .spk-chart--animated .spk-chart-mark:nth-child(5) {
+    animation-delay: calc(var(--spk-stagger) * 4);
+  }
+
+  .spk-chart--animated .spk-chart-mark:nth-child(6) {
+    animation-delay: calc(var(--spk-stagger) * 5);
+  }
+
+  .spk-chart--animated .spk-chart-mark:nth-child(7) {
+    animation-delay: calc(var(--spk-stagger) * 6);
+  }
+
+  .spk-chart--animated .spk-chart-mark:nth-child(8) {
+    animation-delay: calc(var(--spk-stagger) * 7);
+  }
+
+  .spk-chart--animated .spk-chart-mark:nth-child(9) {
+    animation-delay: calc(var(--spk-stagger) * 8);
+  }
+
+  .spk-chart--animated .spk-chart-mark:nth-child(10) {
+    animation-delay: calc(var(--spk-stagger) * 9);
+  }
+
+  .spk-chart--animated .spk-chart-mark:nth-child(11) {
+    animation-delay: calc(var(--spk-stagger) * 10);
+  }
+
+  .spk-chart--animated .spk-chart-mark:nth-child(12) {
+    animation-delay: calc(var(--spk-stagger) * 11);
   }
 
   @keyframes spk-chart-enter {
     from {
       opacity: 0;
+      transform: scale(0.94);
     }
     to {
       opacity: 1;
+      transform: none;
+    }
+  }
+
+  @keyframes spk-bar-rise {
+    from {
+      opacity: 0;
+      transform: scaleY(0.2) translateY(4px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @keyframes spk-line-wipe {
+    from {
+      clip-path: inset(-4px 100% -4px -4px);
+    }
+    to {
+      clip-path: inset(-4px -4px -4px -4px);
+    }
+  }
+
+  @keyframes spk-dot-pop {
+    from {
+      opacity: 0;
+      transform: scale(0);
+    }
+    to {
+      opacity: 1;
+      transform: none;
     }
   }
 
@@ -513,6 +609,78 @@
 
     .spk-chart--animated .spk-chart-mark {
       animation: none;
+    }
+  }
+}
+
+/* ─── Activity rings (3.0) ─────────────────────────────────────────────────── */
+@layer components {
+  .spk-rings {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--spk-space-4);
+  }
+
+  .spk-rings-figure {
+    position: relative;
+    flex: none;
+  }
+
+  .spk-rings-track {
+    opacity: 0.16;
+  }
+
+  /* The sweep animates stroke-dasharray: the one place a chart tweens geometry instead of transform. */
+  .spk-rings-arc {
+    transition: stroke-dasharray calc(var(--spk-duration-chart) * 1.4) var(--spk-ease-out);
+  }
+
+  .spk-rings-center {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    text-align: center;
+    color: var(--spk-text-primary);
+    font-weight: var(--spk-weight-semibold);
+  }
+
+  .spk-rings-legend {
+    display: grid;
+    gap: var(--spk-space-1-5);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    min-width: 11rem;
+    font-size: var(--spk-text-body-sm);
+  }
+
+  .spk-rings-legend li {
+    display: flex;
+    align-items: center;
+    gap: var(--spk-space-2);
+  }
+
+  .spk-rings-swatch {
+    width: 0.625rem;
+    height: 0.625rem;
+    border-radius: var(--spk-radius-full);
+  }
+
+  .spk-rings-label {
+    flex: 1;
+    color: var(--spk-text-secondary);
+  }
+
+  .spk-rings-value {
+    color: var(--spk-text-primary);
+    font-weight: var(--spk-weight-medium);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .spk-rings-arc {
+      transition: none;
     }
   }
 }

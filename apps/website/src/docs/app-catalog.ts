@@ -390,6 +390,28 @@ export const APP_DOCS: AppDoc[] = [
     related: ["description-list", "career-card", "notification-bell"],
   },
   {
+    slug: "animated-number",
+    name: "AnimatedNumber",
+    category: "Data",
+    importName: "AnimatedNumber",
+    description: "A figure that counts up to its value and eases between changes.",
+    intro:
+      "AnimatedNumber counts from zero on first render and eases from the old value to the new one whenever `value` changes, using the same formats as Metric (currency, percent, compact). Screen readers get the final value only, and reduced motion skips the count.",
+    accessibility: ["The tween is aria-hidden; the final formatted value is always in the accessible text.", "Reduced motion shows the value immediately."],
+    related: ["metric-group", "delta", "activity-rings"],
+  },
+  {
+    slug: "activity-rings",
+    name: "ActivityRings",
+    category: "Data",
+    importName: "ActivityRings",
+    description: "Concentric progress rings for a few related goals, with a named legend.",
+    intro:
+      "ActivityRings draws two to four goals as concentric rings that sweep in on mount. Each ring takes a label, a value and the max that closes it; colour comes from the chart palette. Overshoot clamps at a closed ring, and the legend names every ring so colour never carries meaning alone.",
+    accessibility: ["The figure is an image named with every ring's percentage; the legend repeats label and value as text."],
+    related: ["metric-group", "animated-number", "gauge"],
+  },
+  {
     slug: "delta",
     name: "Delta",
     category: "Data",

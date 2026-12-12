@@ -162,6 +162,62 @@
    }
   ]
  },
+ "ActivityRings": {
+  "description": "Concentric progress rings (Apple-activity style) for a few related goals.\nColour comes from the chart palette; each ring is also named and valued in the legend,\nso meaning never rests on colour alone.",
+  "extends": [
+   "HTML attributes"
+  ],
+  "props": [
+   {
+    "name": "rings",
+    "type": "ActivityRing[]",
+    "optional": false,
+    "description": ""
+   },
+   {
+    "name": "animated",
+    "type": "boolean",
+    "optional": true,
+    "description": "Sweep the rings in on mount. Collapses to a still image under reduced motion."
+   },
+   {
+    "name": "children",
+    "type": "React.ReactNode",
+    "optional": true,
+    "description": "Shown in the middle (a total, an icon)."
+   },
+   {
+    "name": "formatValue",
+    "type": "((ring: ActivityRing, percent: number) => string)",
+    "optional": true,
+    "description": "Format a ring's value in the legend."
+   },
+   {
+    "name": "gap",
+    "type": "number",
+    "optional": true,
+    "description": "Gap between rings in px."
+   },
+   {
+    "name": "hideLegend",
+    "type": "boolean",
+    "optional": true,
+    "description": "Hide the label / value legend below the rings."
+   },
+   {
+    "name": "size",
+    "type": "number",
+    "optional": true,
+    "description": "Outer diameter in px."
+   },
+   {
+    "name": "thickness",
+    "type": "number",
+    "optional": true,
+    "description": "Ring thickness in px."
+   }
+  ]
+ },
  "AiOverlay": {
   "props": [
    {
@@ -366,6 +422,64 @@
     "optional": true,
     "description": "",
     "default": "\"INR\""
+   }
+  ]
+ },
+ "AnimatedNumber": {
+  "description": "A number that counts to its value — for metrics and totals that change.\nScreen readers get the final formatted value only (the tween is `aria-hidden`);\nreduced motion skips the tween.",
+  "extends": [
+   "HTML attributes"
+  ],
+  "props": [
+   {
+    "name": "value",
+    "type": "number",
+    "optional": false,
+    "description": "The number to show. When it changes, the display eases from the previous value."
+   },
+   {
+    "name": "currency",
+    "type": "string",
+    "optional": true,
+    "description": ""
+   },
+   {
+    "name": "duration",
+    "type": "number",
+    "optional": true,
+    "description": "Tween length in ms.",
+    "default": "900"
+   },
+   {
+    "name": "format",
+    "type": "NumberFormatKind",
+    "optional": true,
+    "description": ""
+   },
+   {
+    "name": "fromZero",
+    "type": "boolean",
+    "optional": true,
+    "description": "Count up from zero on first render (otherwise the first value shows immediately).",
+    "default": "true"
+   },
+   {
+    "name": "locale",
+    "type": "string",
+    "optional": true,
+    "description": ""
+   },
+   {
+    "name": "precision",
+    "type": "number",
+    "optional": true,
+    "description": "Fixed fraction digits. Defaults depend on the format."
+   },
+   {
+    "name": "signed",
+    "type": "boolean",
+    "optional": true,
+    "description": "Prefix positive numbers with \"+\" (for deltas)."
    }
   ]
  },

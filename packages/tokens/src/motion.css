@@ -1,0 +1,88 @@
+/**
+ * Spatika 3.0 motion — fluid, quick, restrained.
+ * Colour, shadow and transform only. One easing curve (ease-out-expo) so everything settles the same way.
+ * Every rule collapses under prefers-reduced-motion.
+ */
+@layer components {
+  /* Buttons: a springy press and a soft accent glow on the solid variants. */
+  .spk-btn {
+    transition-timing-function: var(--spk-ease-out);
+  }
+
+  .spk-btn:hover:not(:disabled):not([aria-disabled="true"]) {
+    transform: translateY(-1px);
+  }
+
+  .spk-btn:active:not(:disabled):not([aria-disabled="true"]) {
+    transform: translateY(0) scale(0.97);
+    transition-duration: var(--spk-duration-instant);
+  }
+
+  .spk-btn--primary:hover:not(:disabled) {
+    box-shadow: 0 6px 18px -6px color-mix(in oklab, var(--spk-accent) 65%, transparent);
+  }
+
+  /* Interactive surfaces lift toward the pointer. */
+  .spk-surface[data-interactive="true"] {
+    transition:
+      transform var(--spk-duration-slow) var(--spk-ease-out),
+      box-shadow var(--spk-duration-slow) var(--spk-ease-out),
+      border-color var(--spk-motion-hover);
+  }
+
+  .spk-surface[data-interactive="true"]:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--spk-shadow-md);
+    border-color: color-mix(in oklab, var(--spk-accent) 35%, var(--spk-border));
+  }
+
+  .spk-surface[data-interactive="true"]:active {
+    transform: translateY(-1px) scale(0.995);
+  }
+
+  /* Stagger a group's children in: <div data-spk-stagger>…</div> */
+  [data-spk-stagger] > * {
+    animation: spk-rise-in var(--spk-duration-slower) var(--spk-ease-out) both;
+  }
+
+  [data-spk-stagger] > :nth-child(1) { animation-delay: calc(var(--spk-stagger) * 0); }
+  [data-spk-stagger] > :nth-child(2) { animation-delay: calc(var(--spk-stagger) * 1); }
+  [data-spk-stagger] > :nth-child(3) { animation-delay: calc(var(--spk-stagger) * 2); }
+  [data-spk-stagger] > :nth-child(4) { animation-delay: calc(var(--spk-stagger) * 3); }
+  [data-spk-stagger] > :nth-child(5) { animation-delay: calc(var(--spk-stagger) * 4); }
+  [data-spk-stagger] > :nth-child(6) { animation-delay: calc(var(--spk-stagger) * 5); }
+  [data-spk-stagger] > :nth-child(7) { animation-delay: calc(var(--spk-stagger) * 6); }
+  [data-spk-stagger] > :nth-child(n + 8) { animation-delay: calc(var(--spk-stagger) * 7); }
+
+  @keyframes spk-rise-in {
+    from {
+      opacity: 0;
+      transform: translateY(10px) scale(0.985);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  /* Gradient text and accent wash: the colourful signature, token-derived. */
+  .spk-gradient-text {
+    background-image: linear-gradient(100deg, var(--spk-viz-1), var(--spk-viz-2) 45%, var(--spk-viz-3));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .spk-btn:hover:not(:disabled),
+    .spk-btn:active:not(:disabled),
+    .spk-surface[data-interactive="true"]:hover,
+    .spk-surface[data-interactive="true"]:active {
+      transform: none;
+    }
+
+    [data-spk-stagger] > * {
+      animation: none;
+    }
+  }
+}

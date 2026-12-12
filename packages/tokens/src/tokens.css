@@ -1,5 +1,5 @@
 /**
- * Spatika 2.0 design tokens.
+ * Spatika 3.0 design tokens.
  *
  * Layers
  *   1. Theme base values   — declared per theme (`:root` = Mukta, `.neelam`, `.usha`, `.sandhya`).
@@ -84,9 +84,9 @@
 
   /* Radius — restrained. Pills are reserved for tags, avatars and switches. */
   --spk-radius-xs: 0.25rem; /* 4px — checkbox, kbd, inline code */
-  --spk-radius-sm: 0.375rem; /* 6px — controls */
-  --spk-radius-md: 0.625rem; /* 10px — cards, menus, popovers */
-  --spk-radius-lg: 0.875rem; /* 14px — dialogs, sheets */
+  --spk-radius-sm: 0.5rem; /* 8px — controls */
+  --spk-radius-md: 0.75rem; /* 12px — cards, menus, popovers */
+  --spk-radius-lg: 1rem; /* 16px — dialogs, sheets */
   --spk-radius-full: 999px;
 
   /* Motion */
@@ -96,7 +96,10 @@
   --spk-duration-slow: 260ms;
   --spk-duration-slower: 360ms;
   --spk-ease-standard: cubic-bezier(0.2, 0, 0, 1);
-  --spk-ease-enter: cubic-bezier(0.16, 1, 0.3, 1);
+  --spk-ease-enter: cubic-bezier(0.22, 1, 0.36, 1); /* ease-out-expo: fast start, long settle */
+  --spk-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --spk-duration-chart: 900ms;
+  --spk-stagger: 40ms;
   --spk-ease-exit: cubic-bezier(0.4, 0, 1, 1);
   --spk-ease-spring: cubic-bezier(0.34, 1.3, 0.64, 1);
   --spk-ease-drag: cubic-bezier(0.25, 0.1, 0.25, 1);
@@ -234,39 +237,39 @@
 .mukta {
   --spk-scheme: light;
 
-  --spk-canvas: #f7f7f8;
+  --spk-canvas: #fafafa;
   --spk-surface: #ffffff;
   --spk-surface-raised: #ffffff;
   --spk-surface-overlay: #ffffff;
-  --spk-surface-subtle: #f3f3f5;
-  --spk-surface-sunken: #eeeef1;
-  --spk-surface-inverse: #17181e;
+  --spk-surface-subtle: #f5f5f6;
+  --spk-surface-sunken: #eeeef0;
+  --spk-surface-inverse: #0a0a0a;
 
-  --spk-text-primary: #16171d;
-  --spk-text-secondary: #585b68;
-  --spk-text-tertiary: #676a78;
-  --spk-text-disabled: #a6a8b3;
-  --spk-text-inverse: #f7f7f8;
+  --spk-text-primary: #171717;
+  --spk-text-secondary: #525252;
+  --spk-text-tertiary: #636363;
+  --spk-text-disabled: #a3a3a3;
+  --spk-text-inverse: #fafafa;
 
-  --spk-border: #e2e3e8;
-  --spk-border-subtle: #ececf0;
-  --spk-border-strong: #cdcfd7;
+  --spk-border: #e5e5e5;
+  --spk-border-subtle: #efefef;
+  --spk-border-strong: #d4d4d4;
 
-  --spk-accent: #4655d4;
+  --spk-accent: #155dfc;
   --spk-accent-fg: #ffffff;
-  --spk-accent-text: #3a48c6;
+  --spk-accent-text: #1447e6;
 
-  --spk-success: #1c9457;
-  --spk-success-text: #147244;
-  --spk-warning: #d38a10;
-  --spk-warning-text: #8f5600;
-  --spk-danger: #d83a31;
-  --spk-danger-text: #bf2f27;
-  --spk-info: #2a82d2;
-  --spk-info-text: #1d67ad;
+  --spk-success: #00a544;
+  --spk-success-text: #007232;
+  --spk-warning: #f99c00;
+  --spk-warning-text: #953d00;
+  --spk-danger: #e7000b;
+  --spk-danger-text: #c10007;
+  --spk-info: #0a7bd6;
+  --spk-info-text: #0a63ad;
 
-  --spk-state-hover: rgb(22 23 29 / 0.045);
-  --spk-state-active: rgb(22 23 29 / 0.08);
+  --spk-state-hover: rgb(23 23 23 / 0.045);
+  --spk-state-active: rgb(23 23 23 / 0.08);
   --spk-overlay-scrim: rgb(14 15 20 / 0.32);
 
   --spk-shadow-color: 222 20% 10%;
@@ -281,52 +284,52 @@
   --spk-glass-rim-shade: rgb(22 23 29 / 0.08);
   --spk-glass-clear-tint: rgb(14 15 20 / 0.62);
 
-  --spk-viz-1: #4655d4;
-  --spk-viz-2: #25a18e;
-  --spk-viz-3: #d89630;
-  --spk-viz-4: #9562c4;
-  --spk-viz-5: #8a90a2;
-  --spk-viz-6: #d55d7c;
-  --spk-viz-7: #4ea1dc;
-  --spk-viz-8: #7ea63d;
-  --spk-viz-grid: #ececf0;
-  --spk-viz-axis: #d6d7dd;
+  --spk-viz-1: #155dfc;
+  --spk-viz-2: #8a2be2;
+  --spk-viz-3: #e30076;
+  --spk-viz-4: #0092b5;
+  --spk-viz-5: #00a544;
+  --spk-viz-6: #e08a00;
+  --spk-viz-7: #ea580c;
+  --spk-viz-8: #0d9488;
+  --spk-viz-grid: #efefef;
+  --spk-viz-axis: #d4d4d4;
 }
 
 /* Neelam — designed dark, sapphire-tinted layers */
 .neelam {
   --spk-scheme: dark;
 
-  --spk-canvas: #0c0d11;
-  --spk-surface: #13141a;
-  --spk-surface-raised: #191a21;
-  --spk-surface-overlay: #1d1e26;
-  --spk-surface-subtle: #17181f;
-  --spk-surface-sunken: #0a0a0e;
-  --spk-surface-inverse: #ededf0;
+  --spk-canvas: #0a0a0a;
+  --spk-surface: #121212;
+  --spk-surface-raised: #171717;
+  --spk-surface-overlay: #1c1c1c;
+  --spk-surface-subtle: #151515;
+  --spk-surface-sunken: #070707;
+  --spk-surface-inverse: #ededed;
 
-  --spk-text-primary: #ececf1;
-  --spk-text-secondary: #a2a5b3;
-  --spk-text-tertiary: #7f8291;
-  --spk-text-disabled: #555866;
-  --spk-text-inverse: #13141a;
+  --spk-text-primary: #f5f5f5;
+  --spk-text-secondary: #a3a3a3;
+  --spk-text-tertiary: #8a8a8a;
+  --spk-text-disabled: #525252;
+  --spk-text-inverse: #121212;
 
-  --spk-border: #25262f;
-  --spk-border-subtle: #1e1f27;
-  --spk-border-strong: #353744;
+  --spk-border: #262626;
+  --spk-border-subtle: #1c1c1c;
+  --spk-border-strong: #363636;
 
-  --spk-accent: #5a68e6;
+  --spk-accent: #2a65f5;
   --spk-accent-fg: #ffffff;
-  --spk-accent-text: #a1abff;
+  --spk-accent-text: #8ab4ff;
 
-  --spk-success: #2fb872;
-  --spk-success-text: #5fd39a;
-  --spk-warning: #e3a13a;
-  --spk-warning-text: #f0bf6c;
-  --spk-danger: #cf3d36;
+  --spk-success: #16b364;
+  --spk-success-text: #5be49b;
+  --spk-warning: #f0a30a;
+  --spk-warning-text: #fcc84a;
+  --spk-danger: #d92d20;
   --spk-danger-text: #ff8a80;
-  --spk-info: #3d97e6;
-  --spk-info-text: #7ab9f2;
+  --spk-info: #2e90fa;
+  --spk-info-text: #7cc4f8;
 
   --spk-state-hover: rgb(255 255 255 / 0.045);
   --spk-state-active: rgb(255 255 255 / 0.08);
@@ -336,7 +339,7 @@
   --spk-facet: inset 0 1px 0 rgb(255 255 255 / 0.05);
   --spk-facet-strong: inset 0 1px 0 rgb(255 255 255 / 0.16), inset 0 -1px 0 rgb(0 0 0 / 0.2);
 
-  --spk-glass-tint: rgb(25 26 33 / 0.86);
+  --spk-glass-tint: rgb(23 23 23 / 0.86);
   --spk-glass-border: rgb(255 255 255 / 0.1);
   --spk-glass-blur: 24px;
   --spk-glass-saturate: 170%;
@@ -344,16 +347,16 @@
   --spk-glass-rim-shade: rgb(0 0 0 / 0.35);
   --spk-glass-clear-tint: rgb(0 0 0 / 0.6);
 
-  --spk-viz-1: #7584f5;
-  --spk-viz-2: #3cc0a8;
-  --spk-viz-3: #e6ad52;
-  --spk-viz-4: #b18ae0;
-  --spk-viz-5: #8e93a6;
-  --spk-viz-6: #ea7d98;
-  --spk-viz-7: #69b6ec;
-  --spk-viz-8: #9cc458;
-  --spk-viz-grid: #1f2028;
-  --spk-viz-axis: #30313c;
+  --spk-viz-1: #4d9bff;
+  --spk-viz-2: #c07eff;
+  --spk-viz-3: #fb64b6;
+  --spk-viz-4: #22d3ee;
+  --spk-viz-5: #34e58a;
+  --spk-viz-6: #fcbb00;
+  --spk-viz-7: #ff8b1a;
+  --spk-viz-8: #2dd4bf;
+  --spk-viz-grid: #1c1c1c;
+  --spk-viz-axis: #303030;
 }
 
 /* Usha — clear warm light */
@@ -378,9 +381,9 @@
   --spk-border-subtle: #efede9;
   --spk-border-strong: #d1ccc3;
 
-  --spk-accent: #c2511d;
+  --spk-accent: #c2410c;
   --spk-accent-fg: #ffffff;
-  --spk-accent-text: #a94416;
+  --spk-accent-text: #a63508;
 
   --spk-success: #2a8f58;
   --spk-success-text: #1e6f43;
@@ -407,14 +410,14 @@
   --spk-glass-rim-shade: rgb(22 23 29 / 0.08);
   --spk-glass-clear-tint: rgb(14 15 20 / 0.62);
 
-  --spk-viz-1: #c2511d;
-  --spk-viz-2: #2f8f86;
-  --spk-viz-3: #d2a03a;
-  --spk-viz-4: #7d4f8f;
-  --spk-viz-5: #948c80;
-  --spk-viz-6: #c9607a;
-  --spk-viz-7: #4a8cc1;
-  --spk-viz-8: #7c9c42;
+  --spk-viz-1: #e8590c;
+  --spk-viz-2: #7c3aed;
+  --spk-viz-3: #d6336c;
+  --spk-viz-4: #0c8599;
+  --spk-viz-5: #2f9e44;
+  --spk-viz-6: #e08a00;
+  --spk-viz-7: #c2410c;
+  --spk-viz-8: #1971c2;
   --spk-viz-grid: #efede9;
   --spk-viz-axis: #d8d4cc;
 }
@@ -471,14 +474,14 @@
   --spk-glass-rim-shade: transparent;
   --spk-glass-clear-tint: #22201d;
 
-  --spk-viz-1: #e07443;
-  --spk-viz-2: #3fb3a3;
-  --spk-viz-3: #e4b457;
-  --spk-viz-4: #b98fcf;
-  --spk-viz-5: #978f85;
-  --spk-viz-6: #e57f97;
-  --spk-viz-7: #6aaee3;
-  --spk-viz-8: #a1c261;
+  --spk-viz-1: #ff8a3d;
+  --spk-viz-2: #b79cff;
+  --spk-viz-3: #ff7aa8;
+  --spk-viz-4: #3cc8de;
+  --spk-viz-5: #5fd38a;
+  --spk-viz-6: #f5c04a;
+  --spk-viz-7: #ff6b4a;
+  --spk-viz-8: #6aa8ff;
   --spk-viz-grid: #221f1d;
   --spk-viz-axis: #36322e;
 }
