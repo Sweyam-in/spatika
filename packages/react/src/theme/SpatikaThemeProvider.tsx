@@ -55,6 +55,11 @@ export type SpatikaThemeProviderProps = {
   className?: string;
   /** Custom themes from `createTheme`. Switch them with `setTheme(id)`. */
   customThemes?: readonly SpatikaTheme[];
+  /**
+   * Surface material. `solid` (default) is the 3.0 look: opaque cards, wells and hairlines.
+   * `liquid` turns every surface inside into translucent glass over an ambient wash.
+   */
+  material?: "solid" | "liquid";
 };
 
 function baseThemeClass(
@@ -81,6 +86,7 @@ export function SpatikaThemeProvider({
   target,
   className,
   customThemes = EMPTY_CUSTOM_THEMES,
+  material = "solid",
 }: SpatikaThemeProviderProps) {
   const customIds = useMemo(() => customThemes.map((item) => item.id), [customThemes]);
   const [uncontrolled, setUncontrolled] = useState<ThemeId>(
@@ -104,6 +110,13 @@ export function SpatikaThemeProvider({
     writeStoredTheme(storageKey, theme);
   }, [theme, syncDocument, target, storageKey, custom, customThemes]);
 
+  useIsomorphicLayoutEffect(() => {
+    if (!syncDocument || typeof document === "undefined" || material !== "liquid") return;
+    const root = document.documentElement;
+    root.setAttribute("data-material", "liquid");
+    return () => root.removeAttribute("data-material");
+  }, [material, syncDocument]);
+
   const value = useMemo(() => {
     const extras = customThemes.map((item) => item.id).filter((id) => !isThemeId(id));
     return {
@@ -121,6 +134,7 @@ export function SpatikaThemeProvider({
       <div
         className={cn(className, themeClass)}
         data-spk-theme={theme}
+        data-material={material === "liquid" ? "liquid" : undefined}
         data-slot="spatika-theme-provider"
         style={{ colorScheme: dark ? "dark" : "light" }}
       >

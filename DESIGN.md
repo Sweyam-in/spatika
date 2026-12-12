@@ -1,8 +1,10 @@
 # Spatika Design Language (3.0)
 
 Reusable visual patterns for **React**, documented on the site in `apps/website`.
-Spatika means crystal (स्फटिक). 3.0 keeps the clarity and adds colour and motion: a vivid blue accent on a neutral base, an 8-hue chart palette, one ease-out-expo curve, and charts that draw themselves in.
-The one place it shows glass is **liquid glass** (Apple-inspired): a controls-layer material with lensed edges and enough tint to stay readable.
+Spatika means crystal (स्फटिक). 3.0 keeps the clarity and adds colour and motion, in the language of
+Board UI: soft grey wells on white, a vivid blue accent, bright 400-level chart series with 500-level
+active shades, pastel status chips, rounded bar tracks, one ease-out-expo curve, and charts that draw
+themselves in. Surfaces are solid; **liquid glass** is an opt-in material for floating chrome.
 
 ## Architecture
 
@@ -30,8 +32,9 @@ theme base values   (--spk-canvas, --spk-surface, --spk-accent … per theme)
 
 1. **Content first** — surfaces support information instead of competing with it. Most page
    structure is a `PageSection` (heading + spacing), not another card.
-2. **Calm surfaces** — solid material, hairline borders, restrained elevation. Liquid glass is the material everywhere (`liquid.css`): content 92%, controls 94%, floating 86% tint,
-   each keeping text at 4.5:1 (`theme-contrast.test.ts`). Media chrome uses `data-variant="clear"`.
+2. **Calm surfaces** — solid material, `#ebebeb`-weight hairlines, a 1px card shadow. Grouped data sits
+   in a soft grey well (`--spk-surface-subtle`) with white tiles inside it. Glass is for chrome that
+   floats over content or media (`surface="glass"`); `material="liquid"` opts a whole app in.
 3. **Hierarchy from type and space** — size, weight, alignment and grouping. No uppercase
    micro-labels, no 900-weight headings.
 4. **Professional density** — controls read their size from density tokens; `data-density="compact"`
@@ -47,7 +50,9 @@ theme base values   (--spk-canvas, --spk-surface, --spk-accent … per theme)
 | Facet edge | 1px inner top highlight (`--spk-facet`) on raised material | Buttons, raised cards, overlays |
 | Prism rail | 2px accent indicator with a spring settle | Active nav item, tabs, selected row, docs sidebar |
 | Crystal focus | 2px ring offset by 2px of surface colour (`--spk-focus-ring`) | Every focusable control |
-| Measured radii | 4 · 6 · 10 · 14px; full rounding only for tags, avatars, switches | Everywhere |
+| Measured radii | 4 (xs) · 6 (chip) · 8 (sm) · 10 (tile) · 12 (md) · 16 (card) · 20px (lg); full rounding only for avatars, switches | Everywhere |
+| Pastel chip | 200-level tint, 800-level text, radius 6, no arrow | `Delta`, `Badge`, status cells |
+| Bar track | Single-series bars in full-height rounded tracks, no grid | `BarChart` |
 | Tabular numerals | `tnum` + slashed zero (`.spk-numeric`) | Metrics, tables, charts |
 | Inset shell | Content framed as a panel beside the sidebar | `AppShell layout="inset"` |
 
@@ -61,11 +66,13 @@ theme base values   (--spk-canvas, --spk-surface, --spk-accent … per theme)
 | Accent | `--spk-accent`, `-hover`, `-active`, `-muted`, `-subtle`, `-border`, `-text`, `-fg` |
 | Status | `--spk-success|warning|danger|info` (+ `-text`, `-muted`), `--spk-positive`, `--spk-negative` |
 | State | `--spk-state-hover`, `--spk-state-active`, `--spk-overlay-scrim` |
-| Elevation | `--spk-shadow-xs|sm|md|lg|xl`, `--spk-facet`, `--spk-facet-strong` |
+| Elevation | `--spk-shadow-xs|sm|md|lg|xl`, `--spk-shadow-card` (1px card), `-menu`, `-float`; dark themes scale them with `--spk-shadow-strength` · `--spk-facet`, `--spk-facet-strong` |
+| Fills | `--spk-accent-gradient(-hover)`, `--spk-danger-gradient`, `--spk-accent-soft` |
+| Radius | `--spk-radius-xs|chip|sm|tile|md|card|lg|full` |
 | Type | `--spk-text-display|title-1|title-2|title-3|body-lg|body|body-sm|label|caption|overline|code|metric-*` |
 | Density | `--spk-control-h(-xs/sm/lg)`, `--spk-row-h`, `--spk-cell-px/py`, `--spk-item-h`, `--spk-card-p` |
 | Motion | `--spk-duration-*`, `--spk-ease-standard|enter|exit|spring`, `--spk-motion-hover|select|enter|exit` |
-| Visualization | `--spk-viz-1 … 8`, `--spk-viz-grid`, `--spk-viz-axis` |
+| Visualization | `--spk-viz-1 … 8` (400-level fills) + `--spk-viz-N-strong` (500-level lines, hover, active), `--spk-viz-track`, `--spk-viz-grid`, `--spk-viz-axis`, `--spk-viz-cursor` |
 
 1.x names (`--primary`, `--card`, `--border`, `--glass-*`, `--radius-card`, `--chart-1`…) are kept as
 aliases of these, so existing consumer CSS keeps working.
@@ -186,10 +193,28 @@ stronger values inside glass, so labels stay legible over black, white or busy i
 `data-variant="clear"` is the media variant: a dark dim layer with white text. `sandhya` never blurs;
 `prefers-reduced-transparency` turns glass solid.
 
-### Everywhere
+### Everywhere (opt-in)
 
+With `<SpatikaThemeProvider material="liquid">` (or `data-material="liquid"` on any ancestor),
 `liquid.css` applies the material to every component surface in three densities — content (cards,
 tables, alerts, calendars), control (fields, secondary buttons, tabs, segmented) and floating (menus,
 popovers, dialogs, sheets, top bars). The canvas carries a soft accent wash (`--spk-canvas-wash`
 gradients) so the blur has something to bend. Tune density with `--spk-lg-content`,
 `--spk-lg-control`, `--spk-lg-blur`.
+
+## Charts
+
+Board's chart language, built from tokens so every theme gets it:
+
+- **Series**: `--spk-viz-N` fills areas, bars and swatches; `--spk-viz-N-strong` draws lines, the
+  hovered bar and active dots. Light themes keep 400-level fills; `data-contrast="more"` swaps in
+  600-level series that reach 3:1 (`theme-contrast.test.ts` checks both).
+- **Bars**: radius 10 (3 when stacked), at most 40px wide when tracked. A single series sits in
+  full-height `--spk-viz-track` tracks and the grid is dropped; hover outlines the track.
+- **Lines and areas**: 2px strong stroke; areas fade from 34% to 2% opacity; no dots until hover.
+  Categorical lines run edge to edge on a point scale.
+- **Grid and axes**: dashed `4 4` grid in the track colour, no axis rule, 12px tertiary ticks.
+- **Donut**: slices separated by a 2px stroke in the card colour (`--spk-chart-bg`).
+- **ChartCard**: the dashboard block — grey well (radius 16, padding 16/16/12), 14px label, 24px
+  count-up figure with a pastel `Delta`, controls on the right, white stat tiles (radius 10) that
+  double as the legend.

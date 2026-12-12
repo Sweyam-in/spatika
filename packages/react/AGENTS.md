@@ -53,6 +53,7 @@ and `useIsMobile` / `useBreakpoint`. Guide: https://spatika.sweyam.com/customize
 | Framed object (chart, table, feed) | `Panel` |
 | Container for a record | `Card` (`surface="default" \| "raised" \| "subtle" \| "sunken" \| "glass"`) |
 | KPI / metric strip | `Metric`, `MetricGroup`, `Delta` |
+| Chart with headline + stat tiles | `ChartCard` (wrap a chart from `@spatika/charts`) |
 | Professional table | `DataTable` |
 | Simple table | `Table` (+ `density`, `stickyHeader`, sortable `TableHead`) |
 | Labeled field | `FormField` + `Input` / `Select` / `Textarea` |

@@ -49,10 +49,10 @@ export function AiFirstSection() {
             server for Claude, Codex, and other coding agents.
           </p>
           <div className="ai-first-actions">
-            <Button asChild>
+            <Button asChild className="min-h-11">
               <a href="/llms.txt">Open llms.txt</a>
             </Button>
-            <Button variant="secondary" asChild>
+            <Button variant="secondary" asChild className="min-h-11">
               <Link to="/guides#ai-agents">Agent setup</Link>
             </Button>
           </div>

@@ -1,7 +1,9 @@
 /**
- * Liquid glass, everywhere.
+ * Liquid glass — an opt-in material.
  *
- * The last word on material: every component surface is glass, in three densities that all keep
+ * 3.0 surfaces are solid (Board-style: white cards, #f7f7f7 wells, hairlines). Put
+ * `data-material="liquid"` on <html> or any container (or `material="liquid"` on
+ * SpatikaThemeProvider) to turn every surface in it into glass, in three densities that all keep
  * text at WCAG AA (enforced by theme-contrast.test.ts):
  *
  *   content   (--spk-lg-content)   cards, panels, tables, alerts, calendars — 92% surface tint
@@ -37,9 +39,11 @@
 
   /* ── Ambient wash the glass refracts ──────────────────────────────────── */
 
-  body,
-  .app-page,
-  .spk-app-shell {
+  [data-material="liquid"] body,
+  :where([data-material="liquid"]) .app-page,
+  .app-page:where([data-material="liquid"]),
+  :where([data-material="liquid"]) .spk-app-shell,
+  .spk-app-shell:where([data-material="liquid"]) {
     background:
       radial-gradient(56rem 34rem at 8% -8%, color-mix(in srgb, var(--spk-accent) 20%, transparent), transparent 62%),
       radial-gradient(48rem 30rem at 100% 4%, color-mix(in srgb, var(--spk-info) 14%, transparent), transparent 60%),
@@ -47,93 +51,141 @@
     background-attachment: fixed;
   }
 
-  .sandhya body,
-  body.sandhya,
-  .sandhya .app-page,
-  .sandhya .spk-app-shell {
+  .sandhya[data-material="liquid"] body,
+  [data-material="liquid"] .sandhya body,
+  [data-material="liquid"] body.sandhya,
+  [data-material="liquid"].sandhya .app-page,
+  [data-material="liquid"] .sandhya .app-page,
+  [data-material="liquid"].sandhya .spk-app-shell,
+  [data-material="liquid"] .sandhya .spk-app-shell {
     background: var(--spk-canvas);
   }
 
   /* ── Content glass ────────────────────────────────────────────────────── */
 
-  .spk-surface--default,
-  .app-card,
-  .app-stat-card,
-  .entity-card,
-  .app-toolbar,
-  .spk-table-container[data-bordered="true"],
-  .spk-calendar,
-  .spk-dropzone,
-  .spk-file-item,
-  .spk-alert,
-  .spk-mk-price,
-  .spk-mk-quote,
-  .spk-mk-cta,
-  .spk-mk-feature[data-variant="card"],
-  .spk-mk-bento__item,
-  .spk-mk-article[data-variant="card"] {
+  :where([data-material="liquid"]) .spk-surface--default,
+  .spk-surface--default:where([data-material="liquid"]),
+  :where([data-material="liquid"]) .app-card,
+  .app-card:where([data-material="liquid"]),
+  :where([data-material="liquid"]) .app-stat-card,
+  .app-stat-card:where([data-material="liquid"]),
+  :where([data-material="liquid"]) .entity-card,
+  .entity-card:where([data-material="liquid"]),
+  :where([data-material="liquid"]) .app-toolbar,
+  .app-toolbar:where([data-material="liquid"]),
+  :where([data-material="liquid"]) .spk-table-container[data-bordered="true"],
+  .spk-table-container[data-bordered="true"]:where([data-material="liquid"]),
+  :where([data-material="liquid"]) .spk-calendar,
+  .spk-calendar:where([data-material="liquid"]),
+  :where([data-material="liquid"]) .spk-dropzone,
+  .spk-dropzone:where([data-material="liquid"]),
+  :where([data-material="liquid"]) .spk-file-item,
+  .spk-file-item:where([data-material="liquid"]),
+  :where([data-material="liquid"]) .spk-alert,
+  .spk-alert:where([data-material="liquid"]),
+  :where([data-material="liquid"]) .spk-mk-price,
+  .spk-mk-price:where([data-material="liquid"]),
+  :where([data-material="liquid"]) .spk-mk-quote,
+  .spk-mk-quote:where([data-material="liquid"]),
+  :where([data-material="liquid"]) .spk-mk-cta,
+  .spk-mk-cta:where([data-material="liquid"]),
+  :where([data-material="liquid"]) .spk-mk-feature[data-variant="card"],
+  .spk-mk-feature[data-variant="card"]:where([data-material="liquid"]),
+  :where([data-material="liquid"]) .spk-mk-bento__item,
+  .spk-mk-bento__item:where([data-material="liquid"]),
+  :where([data-material="liquid"]) .spk-mk-article[data-variant="card"],
+  .spk-mk-article[data-variant="card"]:where([data-material="liquid"]) {
     background: color-mix(in srgb, var(--spk-surface) var(--spk-lg-content), transparent);
     box-shadow: var(--spk-shadow-xs), var(--spk-lg-rim);
   }
 
-  .spk-surface--raised,
-  .app-card-elevated,
-  .profile-liquid-card,
-  .profile-liquid-card--primary {
+  :where([data-material="liquid"]) .spk-surface--raised,
+  .spk-surface--raised:where([data-material="liquid"]),
+  :where([data-material="liquid"]) .app-card-elevated,
+  .app-card-elevated:where([data-material="liquid"]),
+  :where([data-material="liquid"]) .profile-liquid-card,
+  .profile-liquid-card:where([data-material="liquid"]),
+  :where([data-material="liquid"]) .profile-liquid-card--primary,
+  .profile-liquid-card--primary:where([data-material="liquid"]) {
     background: color-mix(in srgb, var(--spk-surface-raised) var(--spk-lg-content), transparent);
     box-shadow: var(--spk-shadow-md), var(--spk-lg-rim);
   }
 
-  .spk-surface--subtle {
+  :where([data-material="liquid"]) .spk-surface--subtle,
+  .spk-surface--subtle:where([data-material="liquid"]) {
     background: color-mix(in srgb, var(--spk-surface-subtle) var(--spk-lg-content), transparent);
     box-shadow: var(--spk-lg-rim);
   }
 
   /* App shell: one glass world. The sidebar is open canvas (the wash shows through), the content
      panel is glass over it, and the top bar is a lighter pane of the same panel, not a white strip. */
-  .spk-sidebar,
-  .spk-app-sidebar {
+  :where([data-material="liquid"]) .spk-sidebar,
+  .spk-sidebar:where([data-material="liquid"]),
+  :where([data-material="liquid"]) .spk-app-sidebar,
+  .spk-app-sidebar:where([data-material="liquid"]) {
     background: transparent;
   }
 
-  .spk-app-main {
+  :where([data-material="liquid"]) .spk-app-main,
+  .spk-app-main:where([data-material="liquid"]) {
     --spk-topbar-bg: color-mix(in srgb, var(--spk-surface) 72%, transparent);
     background: color-mix(in srgb, var(--spk-surface) var(--spk-lg-panel), transparent);
     box-shadow: var(--spk-shadow-xs), var(--spk-lg-rim);
   }
 
-  .spk-topbar {
+  :where([data-material="liquid"]) .spk-topbar,
+  .spk-topbar:where([data-material="liquid"]) {
     border-bottom-color: color-mix(in srgb, var(--spk-border) 60%, transparent);
   }
 
   /* ── Control glass (no rim shadow: focus rings and pressed states own box-shadow) ─── */
 
-  .spk-field,
-  .spk-btn--secondary,
-  .spk-btn--outline,
-  .spk-btn--soft,
-  .spk-tabs-list,
-  .spk-segmented,
-  .spk-tag-input,
-  .spk-number-input,
-  .spk-otp-cell,
-  .spk-date-input,
-  .spk-kbd,
-  .app-chip,
-  .app-icon-tile {
+  :where([data-material="liquid"]) .spk-field,
+  .spk-field:where([data-material="liquid"]),
+  :where([data-material="liquid"]) .spk-btn--secondary,
+  .spk-btn--secondary:where([data-material="liquid"]),
+  :where([data-material="liquid"]) .spk-btn--outline,
+  .spk-btn--outline:where([data-material="liquid"]),
+  :where([data-material="liquid"]) .spk-btn--soft,
+  .spk-btn--soft:where([data-material="liquid"]),
+  :where([data-material="liquid"]) .spk-tabs-list,
+  .spk-tabs-list:where([data-material="liquid"]),
+  :where([data-material="liquid"]) .spk-segmented,
+  .spk-segmented:where([data-material="liquid"]),
+  :where([data-material="liquid"]) .spk-tag-input,
+  .spk-tag-input:where([data-material="liquid"]),
+  :where([data-material="liquid"]) .spk-number-input,
+  .spk-number-input:where([data-material="liquid"]),
+  :where([data-material="liquid"]) .spk-otp-cell,
+  .spk-otp-cell:where([data-material="liquid"]),
+  :where([data-material="liquid"]) .spk-date-input,
+  .spk-date-input:where([data-material="liquid"]),
+  :where([data-material="liquid"]) .spk-kbd,
+  .spk-kbd:where([data-material="liquid"]),
+  :where([data-material="liquid"]) .app-chip,
+  .app-chip:where([data-material="liquid"]),
+  :where([data-material="liquid"]) .app-icon-tile,
+  .app-icon-tile:where([data-material="liquid"]) {
     background-color: color-mix(in srgb, var(--spk-surface) var(--spk-lg-control), transparent);
     background-image: linear-gradient(180deg, color-mix(in srgb, var(--spk-glass-rim-light) 22%, transparent), transparent 60%);
   }
 
   /* ── Floating glass: the .spk-glass tint, rim and text remap ──────────── */
 
-  .spk-overlay,
-  .spk-dialog,
-  .spk-sheet,
-  .spk-date-popover,
-  .app-chrome-header,
-  .glass-header,
-  .glass-menu {
+  :where([data-material="liquid"]) .spk-overlay,
+  .spk-overlay:where([data-material="liquid"]),
+  :where([data-material="liquid"]) .spk-dialog,
+  .spk-dialog:where([data-material="liquid"]),
+  :where([data-material="liquid"]) .spk-sheet,
+  .spk-sheet:where([data-material="liquid"]),
+  :where([data-material="liquid"]) .spk-date-popover,
+  .spk-date-popover:where([data-material="liquid"]),
+  :where([data-material="liquid"]) .app-chrome-header,
+  .app-chrome-header:where([data-material="liquid"]),
+  :where([data-material="liquid"]) .glass-header,
+  .glass-header:where([data-material="liquid"]),
+  :where([data-material="liquid"]) .glass-menu,
+  .glass-menu:where([data-material="liquid"]) {
     --spk-text-secondary: color-mix(in oklab, var(--spk-text-secondary) 45%, var(--spk-text-primary));
     --spk-text-tertiary: var(--spk-text-secondary);
     background:
@@ -142,10 +194,14 @@
     border-color: var(--spk-glass-border);
   }
 
-  .spk-overlay,
-  .spk-dialog,
-  .spk-sheet,
-  .spk-date-popover {
+  :where([data-material="liquid"]) .spk-overlay,
+  .spk-overlay:where([data-material="liquid"]),
+  :where([data-material="liquid"]) .spk-dialog,
+  .spk-dialog:where([data-material="liquid"]),
+  :where([data-material="liquid"]) .spk-sheet,
+  .spk-sheet:where([data-material="liquid"]),
+  :where([data-material="liquid"]) .spk-date-popover,
+  .spk-date-popover:where([data-material="liquid"]) {
     box-shadow:
       var(--spk-shadow-lg),
       inset 1px 1px 0 var(--spk-glass-rim-light),
@@ -153,7 +209,8 @@
       inset 0 0 14px color-mix(in srgb, var(--spk-glass-rim-light) 35%, transparent);
   }
 
-  .spk-chart-tooltip {
+  :where([data-material="liquid"]) .spk-chart-tooltip,
+  .spk-chart-tooltip:where([data-material="liquid"]) {
     background: var(--spk-glass-tint);
     border-color: var(--spk-glass-border);
   }
@@ -161,50 +218,90 @@
   /* ── Blur ─────────────────────────────────────────────────────────────── */
 
   @supports (backdrop-filter: blur(0)) or (-webkit-backdrop-filter: blur(0)) {
-    .spk-surface--default,
-    .spk-surface--raised,
-    .spk-surface--subtle,
-    .app-card,
-    .app-card-elevated,
-    .app-stat-card,
-    .entity-card,
-    .app-toolbar,
-    .profile-liquid-card,
-    .spk-table-container[data-bordered="true"],
-    .spk-calendar,
-    .spk-dropzone,
-    .spk-file-item,
-    .spk-alert,
-    .spk-app-main,
-    .spk-topbar,
-    .spk-mk-price,
-    .spk-mk-quote,
-    .spk-mk-cta,
-    .spk-mk-feature[data-variant="card"],
-    .spk-mk-bento__item,
-    .spk-mk-article[data-variant="card"],
-    .spk-field,
-    .spk-btn--secondary,
-    .spk-btn--outline,
-    .spk-btn--soft,
-    .spk-tabs-list,
-    .spk-segmented,
-    .spk-tag-input,
-    .spk-number-input,
-    .spk-date-input,
-    .app-chip {
+    :where([data-material="liquid"]) .spk-surface--default,
+    .spk-surface--default:where([data-material="liquid"]),
+    :where([data-material="liquid"]) .spk-surface--raised,
+    .spk-surface--raised:where([data-material="liquid"]),
+    :where([data-material="liquid"]) .spk-surface--subtle,
+    .spk-surface--subtle:where([data-material="liquid"]),
+    :where([data-material="liquid"]) .app-card,
+    .app-card:where([data-material="liquid"]),
+    :where([data-material="liquid"]) .app-card-elevated,
+    .app-card-elevated:where([data-material="liquid"]),
+    :where([data-material="liquid"]) .app-stat-card,
+    .app-stat-card:where([data-material="liquid"]),
+    :where([data-material="liquid"]) .entity-card,
+    .entity-card:where([data-material="liquid"]),
+    :where([data-material="liquid"]) .app-toolbar,
+    .app-toolbar:where([data-material="liquid"]),
+    :where([data-material="liquid"]) .profile-liquid-card,
+    .profile-liquid-card:where([data-material="liquid"]),
+    :where([data-material="liquid"]) .spk-table-container[data-bordered="true"],
+    .spk-table-container[data-bordered="true"]:where([data-material="liquid"]),
+    :where([data-material="liquid"]) .spk-calendar,
+    .spk-calendar:where([data-material="liquid"]),
+    :where([data-material="liquid"]) .spk-dropzone,
+    .spk-dropzone:where([data-material="liquid"]),
+    :where([data-material="liquid"]) .spk-file-item,
+    .spk-file-item:where([data-material="liquid"]),
+    :where([data-material="liquid"]) .spk-alert,
+    .spk-alert:where([data-material="liquid"]),
+    :where([data-material="liquid"]) .spk-app-main,
+    .spk-app-main:where([data-material="liquid"]),
+    :where([data-material="liquid"]) .spk-topbar,
+    .spk-topbar:where([data-material="liquid"]),
+    :where([data-material="liquid"]) .spk-mk-price,
+    .spk-mk-price:where([data-material="liquid"]),
+    :where([data-material="liquid"]) .spk-mk-quote,
+    .spk-mk-quote:where([data-material="liquid"]),
+    :where([data-material="liquid"]) .spk-mk-cta,
+    .spk-mk-cta:where([data-material="liquid"]),
+    :where([data-material="liquid"]) .spk-mk-feature[data-variant="card"],
+    .spk-mk-feature[data-variant="card"]:where([data-material="liquid"]),
+    :where([data-material="liquid"]) .spk-mk-bento__item,
+    .spk-mk-bento__item:where([data-material="liquid"]),
+    :where([data-material="liquid"]) .spk-mk-article[data-variant="card"],
+    .spk-mk-article[data-variant="card"]:where([data-material="liquid"]),
+    :where([data-material="liquid"]) .spk-field,
+    .spk-field:where([data-material="liquid"]),
+    :where([data-material="liquid"]) .spk-btn--secondary,
+    .spk-btn--secondary:where([data-material="liquid"]),
+    :where([data-material="liquid"]) .spk-btn--outline,
+    .spk-btn--outline:where([data-material="liquid"]),
+    :where([data-material="liquid"]) .spk-btn--soft,
+    .spk-btn--soft:where([data-material="liquid"]),
+    :where([data-material="liquid"]) .spk-tabs-list,
+    .spk-tabs-list:where([data-material="liquid"]),
+    :where([data-material="liquid"]) .spk-segmented,
+    .spk-segmented:where([data-material="liquid"]),
+    :where([data-material="liquid"]) .spk-tag-input,
+    .spk-tag-input:where([data-material="liquid"]),
+    :where([data-material="liquid"]) .spk-number-input,
+    .spk-number-input:where([data-material="liquid"]),
+    :where([data-material="liquid"]) .spk-date-input,
+    .spk-date-input:where([data-material="liquid"]),
+    :where([data-material="liquid"]) .app-chip,
+    .app-chip:where([data-material="liquid"]) {
       -webkit-backdrop-filter: blur(var(--spk-lg-blur)) saturate(var(--spk-lg-saturate));
       backdrop-filter: blur(var(--spk-lg-blur)) saturate(var(--spk-lg-saturate));
     }
 
-    .spk-overlay,
-    .spk-dialog,
-    .spk-sheet,
-    .spk-date-popover,
-    .app-chrome-header,
-    .glass-header,
-    .glass-menu,
-    .spk-chart-tooltip {
+    :where([data-material="liquid"]) .spk-overlay,
+    .spk-overlay:where([data-material="liquid"]),
+    :where([data-material="liquid"]) .spk-dialog,
+    .spk-dialog:where([data-material="liquid"]),
+    :where([data-material="liquid"]) .spk-sheet,
+    .spk-sheet:where([data-material="liquid"]),
+    :where([data-material="liquid"]) .spk-date-popover,
+    .spk-date-popover:where([data-material="liquid"]),
+    :where([data-material="liquid"]) .app-chrome-header,
+    .app-chrome-header:where([data-material="liquid"]),
+    :where([data-material="liquid"]) .glass-header,
+    .glass-header:where([data-material="liquid"]),
+    :where([data-material="liquid"]) .glass-menu,
+    .glass-menu:where([data-material="liquid"]),
+    :where([data-material="liquid"]) .spk-chart-tooltip,
+    .spk-chart-tooltip:where([data-material="liquid"]) {
       -webkit-backdrop-filter: blur(var(--spk-glass-blur)) saturate(var(--spk-glass-saturate));
       backdrop-filter: blur(var(--spk-glass-blur)) saturate(var(--spk-glass-saturate));
     }

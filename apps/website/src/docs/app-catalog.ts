@@ -401,6 +401,21 @@ export const APP_DOCS: AppDoc[] = [
     related: ["metric-group", "delta", "activity-rings"],
   },
   {
+    slug: "chart-card",
+    name: "ChartCard",
+    category: "Data",
+    importName: "ChartCard",
+    description: "A chart with its headline: label, count-up figure, delta chip, period controls and per-series stat tiles.",
+    intro:
+      "ChartCard is the dashboard chart block: a quiet label, a large tabular figure that counts up, a pastel delta chip, controls on the right (usually a SegmentedControl for the period), the chart, and optional white stat tiles that total each series with its swatch. It sits on a soft grey well by default; `surface=\"default\"` puts it on a white card. Pass `hideLegend` to the chart when you give `stats` — the tiles are the legend.",
+    accessibility: [
+      "The card is a region named by its label.",
+      "The count-up is aria-hidden; the final formatted value is always in the accessible text, and reduced motion skips it.",
+      "Stat tiles are a description list, so each value is announced with its series name; swatches are decorative.",
+    ],
+    related: ["metric-group", "delta", "animated-number", "segmented-control"],
+  },
+  {
     slug: "activity-rings",
     name: "ActivityRings",
     category: "Data",
@@ -418,8 +433,8 @@ export const APP_DOCS: AppDoc[] = [
     importName: "Delta",
     description: "Change versus a baseline, with direction, sign and colour that follow intent.",
     intro:
-      "Delta shows how much something moved: +12.4% vs last month. It formats the number, picks the arrow and colour from the sign, and flips the colour with `intent=\"inverse\"` for metrics where down is good — churn, latency, cost.",
-    accessibility: ["The sign and arrow carry the direction, not colour alone; tabular figures keep columns aligned."],
+      "Delta shows how much something moved: +12.4% vs last month. It formats the number as a pastel chip, picks the colour from the sign, and flips the colour with `intent=\"inverse\"` for metrics where down is good — churn, latency, cost. Pass `showIcon` to add an arrow.",
+    accessibility: ["The explicit sign carries the direction, not colour alone; tabular figures keep columns aligned."],
     related: ["metric-group", "stat-card", "sparkline"],
   },
   {

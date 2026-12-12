@@ -1269,6 +1269,23 @@ export function CustomSurface() {
   ]}
 />`,
 
+  "chart-card": `import { BarChart, ChartCard, SegmentedControl } from "@spatika/react";
+
+<ChartCard
+  label="Earned so far"
+  value={7462}
+  format="currency"
+  precision={0}
+  delta={0.124}
+  actions={
+    <SegmentedControl aria-label="Period" size="sm" value={period} onChange={setPeriod}
+      options={[{ value: "weekly", label: "Weekly" }, { value: "monthly", label: "Monthly" }]} />
+  }
+  stats={[{ label: "Online", value: 5120, color: "var(--chart-1)" }]}
+>
+  <BarChart height={200} xAxis={[{ data: days }]} series={[{ data: earnings, label: "Earnings" }]} hideLegend />
+</ChartCard>`,
+
   "animated-number": `import { AnimatedNumber } from "@spatika/react";
 
 <AnimatedNumber value={48250} format="currency" precision={0} />`,

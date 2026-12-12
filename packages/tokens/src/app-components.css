@@ -1029,3 +1029,135 @@
     }
   }
 }
+
+/* ── Chart card (3.0, after Board) ─────────────────────────────────────────
+ * A #f7f7f7 well (16px radius, 16/16/12 padding, 16px gap) holding a 14px label, a 24px
+ * weight-500 tabular headline with a pastel delta chip, the plot, and white 10px tiles. */
+@layer components {
+  .spk-chart-card {
+    --spk-chart-bg: var(--spk-surface-subtle);
+    display: flex;
+    flex-direction: column;
+    gap: var(--spk-space-4);
+    min-width: 0;
+    padding: var(--spk-space-4) var(--spk-space-4) var(--spk-space-3);
+    border-radius: var(--spk-radius-card);
+    background: var(--spk-surface-subtle);
+    color: var(--spk-text-primary);
+  }
+
+  .spk-chart-card[data-surface="default"] {
+    --spk-chart-bg: var(--spk-surface);
+    background: var(--spk-surface);
+    box-shadow: var(--spk-shadow-card), inset 0 0 0 1px var(--spk-border);
+  }
+
+  .spk-chart-card-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--spk-space-3);
+  }
+
+  .spk-chart-card-heading {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .spk-chart-card-label {
+    margin: 0;
+    color: var(--spk-text-secondary);
+    font-size: var(--spk-text-body);
+    font-weight: 500;
+    line-height: 1.25rem;
+  }
+
+  .spk-chart-card-figure {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--spk-space-2);
+  }
+
+  .spk-chart-card-value {
+    font-size: var(--spk-text-metric-md);
+    font-weight: 500;
+    line-height: 2.125rem;
+    letter-spacing: -0.015em;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .spk-chart-card-caption {
+    color: var(--spk-text-secondary);
+    font-size: var(--spk-text-body-sm);
+  }
+
+  .spk-chart-card-actions {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: var(--spk-space-1-5);
+  }
+
+  .spk-chart-card-body {
+    min-width: 0;
+  }
+
+  .spk-chart-card-stats {
+    display: grid;
+    grid-template-columns: repeat(var(--spk-chart-card-cols, 3), minmax(0, 1fr));
+    gap: var(--spk-space-2);
+    margin: 0;
+  }
+
+  .spk-chart-card-stat {
+    min-width: 0;
+    padding: var(--spk-space-2) 0.625rem;
+    border-radius: var(--spk-radius-tile);
+    background: var(--spk-surface-raised);
+  }
+
+  .spk-chart-card[data-surface="default"] .spk-chart-card-stat {
+    background: var(--spk-surface-subtle);
+  }
+
+  .spk-chart-card-stat dt {
+    display: flex;
+    align-items: center;
+    gap: var(--spk-space-1-5);
+    overflow: hidden;
+    color: var(--spk-text-secondary);
+    font-size: var(--spk-text-body);
+    line-height: 1.25rem;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .spk-chart-card-stat dd {
+    margin: 0;
+    font-size: var(--spk-text-body);
+    font-weight: 500;
+    line-height: 1.25rem;
+  }
+
+  .spk-chart-card-swatch {
+    flex-shrink: 0;
+    width: 0.625rem;
+    height: 0.625rem;
+    border-radius: 3px;
+  }
+
+  /* Inside the well, controls sit on white like Board's date-range buttons. */
+  .spk-chart-card .spk-segmented {
+    background: var(--spk-surface-sunken);
+  }
+
+  @media (max-width: 639px) {
+    .spk-chart-card-stats {
+      grid-template-columns: repeat(min(var(--spk-chart-card-cols, 3), 2), minmax(0, 1fr));
+    }
+  }
+}

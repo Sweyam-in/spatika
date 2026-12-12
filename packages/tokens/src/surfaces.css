@@ -17,12 +17,13 @@
   .spk-surface {
     position: relative;
     color: var(--spk-text-primary);
-    border-radius: var(--spk-radius-md);
+    border-radius: var(--spk-radius-card);
   }
 
   .spk-surface--default {
     background: var(--spk-surface);
     border: 1px solid var(--spk-border);
+    box-shadow: var(--spk-shadow-card);
   }
 
   .spk-surface--raised {
@@ -31,9 +32,11 @@
     box-shadow: var(--spk-shadow-sm), var(--spk-facet);
   }
 
+  /* Board's well: a borderless #f7f7f7 field that white tiles sit inside. */
   .spk-surface--subtle {
+    --spk-chart-bg: var(--spk-surface-subtle);
     background: var(--spk-surface-subtle);
-    border: 1px solid var(--spk-border-subtle);
+    border: 1px solid transparent;
   }
 
   .spk-surface--sunken {
@@ -152,17 +155,11 @@
 
   /* Opaque: the sheen sits on a solid base, so page text never shows through a menu or popover. */
   .spk-overlay {
-    background:
-      linear-gradient(
-        180deg,
-        color-mix(in srgb, var(--spk-surface-raised) 76%, transparent),
-        var(--spk-surface-overlay)
-      )
-      var(--spk-surface-overlay);
+    background: var(--spk-surface-overlay);
     color: var(--spk-text-primary);
     border: 1px solid var(--spk-border);
     border-radius: var(--spk-radius-md);
-    box-shadow: var(--spk-shadow-lg), var(--spk-facet);
+    box-shadow: var(--spk-shadow-menu);
     outline: none;
   }
 
@@ -180,7 +177,7 @@
     gap: 0.5rem;
     min-height: var(--spk-item-h);
     padding: 0.375rem 0.5rem;
-    border-radius: calc(var(--spk-radius-md) - 0.25rem);
+    border-radius: var(--spk-radius-sm);
     color: var(--spk-text-primary);
     font-size: var(--spk-text-body);
     line-height: 1.3;

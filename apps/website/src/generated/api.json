@@ -2925,6 +2925,107 @@
    }
   ]
  },
+ "ChartCard": {
+  "description": "A chart with its headline: label, a count-up figure with a delta chip, period controls,\nthe plot, and a row of per-series totals.",
+  "extends": [
+   "HTML attributes"
+  ],
+  "props": [
+   {
+    "name": "label",
+    "type": "React.ReactNode",
+    "optional": false,
+    "description": "What the headline measures (\"Visitors\", \"Earned so far\"). Names the card for assistive tech."
+   },
+   {
+    "name": "actions",
+    "type": "React.ReactNode",
+    "optional": true,
+    "description": "Controls at the top right — a period `SegmentedControl`, a range `Select`, a menu."
+   },
+   {
+    "name": "animated",
+    "type": "boolean",
+    "optional": true,
+    "description": "Count the headline up on mount. Default true; reduced motion always skips it.",
+    "default": "true"
+   },
+   {
+    "name": "caption",
+    "type": "React.ReactNode",
+    "optional": true,
+    "description": "Quiet text after the headline (\"total steps\", \"vs last month\")."
+   },
+   {
+    "name": "children",
+    "type": "React.ReactNode",
+    "optional": true,
+    "description": "The chart. Hide its own legend when you pass `stats`."
+   },
+   {
+    "name": "currency",
+    "type": "string",
+    "optional": true,
+    "description": ""
+   },
+   {
+    "name": "delta",
+    "type": "React.ReactNode",
+    "optional": true,
+    "description": "Change vs. the comparison period, shown as a pastel chip beside the headline."
+   },
+   {
+    "name": "deltaFormat",
+    "type": "NumberFormatKind",
+    "optional": true,
+    "description": "",
+    "default": "\"percent\""
+   },
+   {
+    "name": "deltaIntent",
+    "type": "\"neutral\" | \"normal\" | \"inverse\"",
+    "optional": true,
+    "description": ""
+   },
+   {
+    "name": "format",
+    "type": "NumberFormatKind",
+    "optional": true,
+    "description": ""
+   },
+   {
+    "name": "locale",
+    "type": "string",
+    "optional": true,
+    "description": ""
+   },
+   {
+    "name": "precision",
+    "type": "number",
+    "optional": true,
+    "description": ""
+   },
+   {
+    "name": "stats",
+    "type": "ChartCardStat[]",
+    "optional": true,
+    "description": "Per-series totals as white tiles under the chart. They double as the legend."
+   },
+   {
+    "name": "surface",
+    "type": "\"default\" | \"well\"",
+    "optional": true,
+    "description": "`well` (default): Board's borderless #f7f7f7 field with white tiles inside.\n`default`: a white card with a hairline, for placing on a tinted page.",
+    "default": "\"well\""
+   },
+   {
+    "name": "value",
+    "type": "React.ReactNode",
+    "optional": true,
+    "description": "Headline figure. Numbers count up and ease between changes; nodes render as is."
+   }
+  ]
+ },
  "ChartContainer": {
   "props": [
    {
@@ -5387,8 +5488,8 @@
     "name": "showIcon",
     "type": "boolean",
     "optional": true,
-    "description": "",
-    "default": "true"
+    "description": "Arrow before the number. Off by default: the sign already reads the direction.",
+    "default": "false"
    },
    {
     "name": "variant",
@@ -11687,7 +11788,7 @@
    },
    {
     "name": "activeStyle",
-    "type": "\"soft\" | \"solid\"",
+    "type": "\"solid\" | \"soft\"",
     "optional": true,
     "description": "solid = filled primary when active (directory style); soft = tinted (default chip)",
     "default": "\"soft\""
@@ -14352,6 +14453,13 @@
     "optional": true,
     "description": "Uncontrolled initial theme. Ignored when `storageKey` already has a value.",
     "default": "DEFAULT_THEME"
+   },
+   {
+    "name": "material",
+    "type": "\"solid\" | \"liquid\"",
+    "optional": true,
+    "description": "Surface material. `solid` (default) is the 3.0 look: opaque cards, wells and hairlines.\n`liquid` turns every surface inside into translucent glass over an ambient wash.",
+    "default": "\"solid\""
    },
    {
     "name": "onThemeChange",

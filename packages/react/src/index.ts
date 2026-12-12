@@ -490,6 +490,7 @@ export {
   type DeltaProps,
 } from "./composites/Metric";
 export { AnimatedNumber, type AnimatedNumberProps } from "./composites/AnimatedNumber";
+export { ChartCard, type ChartCardProps, type ChartCardStat } from "./composites/ChartCard";
 export {
   DataTable,
   DataTableColumnsMenu,

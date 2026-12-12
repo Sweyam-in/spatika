@@ -82,7 +82,32 @@ describe("cartesian-charts", () => {
       />,
     );
     expect(container.querySelector('[data-slot="bar-background"]')).toBeTruthy();
-    expect(container.querySelectorAll('[data-slot="bar-background"] rect').length).toBe(3);
+    expect(container.querySelectorAll('[data-slot="bar-background"] path').length).toBe(3);
+  });
+
+  it("gives a single bar series rounded tracks by default and drops grid lines", () => {
+    const { container } = render(
+      <BarChart width={360} height={220} hideLegend xAxis={[{ data: months }]} series={[{ label: "Views", data: [4, 3, 5] }]} />,
+    );
+    expect(container.querySelectorAll('[data-slot="bar-background"] path').length).toBe(3);
+    expect(container.querySelector('[data-slot="chart-grid"]')).toBeNull();
+  });
+
+  it("keeps grid lines and no tracks for grouped or stacked bars", () => {
+    const { container } = render(
+      <BarChart
+        width={360}
+        height={220}
+        hideLegend
+        xAxis={[{ data: months }]}
+        series={[
+          { label: "A", data: [4, 3, 5] },
+          { label: "B", data: [2, 1, 3] },
+        ]}
+      />,
+    );
+    expect(container.querySelector('[data-slot="bar-background"]')).toBeNull();
+    expect(container.querySelector('[data-slot="chart-grid"]')).toBeTruthy();
   });
 
   it("colors individual bars from itemColors", () => {

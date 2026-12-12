@@ -14,6 +14,20 @@ export const CHART_COLOR_VARS = [
   "var(--chart-8)",
 ] as const;
 
+/**
+ * The darker partner of a series colour, used for strokes and active marks.
+ * Palette colours (`var(--chart-N)`) map to `var(--chart-N-strong)`; any other colour is used as is.
+ */
+export function strongColor(color: string): string {
+  const match = /^var\(--chart-(\d+)\)$/.exec(color.trim());
+  return match ? `var(--chart-${match[1]}-strong, ${color})` : color;
+}
+
+/** Default corner radius for a bar: Board's 10px ends on single bars, a small radius on stacked segments. */
+export function defaultBarRadius(stacked: boolean): number {
+  return stacked ? 3 : 10;
+}
+
 export type ChartCurve = "linear" | "monotone" | "step";
 
 /** How stacked series share a category. `sign` keeps +/− independent; `expand` is 100% stacked. */
