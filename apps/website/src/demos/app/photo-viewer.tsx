@@ -3,7 +3,7 @@ import { useState } from "react";
 
 const photos = [
   { src: "/og.png", alt: "Spatika preview", caption: "Mukta theme" },
-  { src: "/favicon.svg", alt: "Spatika mark", caption: "Rangoli mark" },
+  { src: "/favicon.svg", alt: "Spatika mark", caption: "Glass mark" },
 ];
 
 export default function Demo() {
