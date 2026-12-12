@@ -98,6 +98,7 @@
   --spk-ease-standard: cubic-bezier(0.2, 0, 0, 1);
   --spk-ease-enter: cubic-bezier(0.22, 1, 0.36, 1); /* ease-out-expo: fast start, long settle */
   --spk-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --spk-ease-pop: cubic-bezier(0.34, 1.56, 0.64, 1); /* overshoot: menus, toggles, badges */
   --spk-duration-chart: 900ms;
   --spk-stagger: 40ms;
   --spk-ease-exit: cubic-bezier(0.4, 0, 1, 1);
@@ -112,11 +113,11 @@
   --spk-motion-layout: var(--spk-duration-slow) var(--spk-ease-standard);
 
   /* Density — comfortable (default) */
-  --spk-control-h: 2.25rem;
-  --spk-control-h-sm: 2rem;
-  --spk-control-h-xs: 1.625rem;
-  --spk-control-h-lg: 2.5rem;
-  --spk-control-px: 0.75rem;
+  --spk-control-h: 2rem;
+  --spk-control-h-sm: 1.75rem;
+  --spk-control-h-xs: 1.5rem;
+  --spk-control-h-lg: 2.25rem;
+  --spk-control-px: 0.625rem;
   --spk-control-gap: 0.5rem;
   --spk-row-h: 2.75rem;
   --spk-cell-px: 0.75rem;
@@ -128,11 +129,11 @@
   --spk-touch-min: 2.75rem;
 
   /* Layout */
-  --spk-page-max: 80rem;
+  --spk-page-max: 76rem;
   --spk-page-px: 1rem;
-  --spk-sidebar-w: 15rem;
+  --spk-sidebar-w: 14rem;
   --spk-sidebar-w-collapsed: 3.5rem;
-  --spk-topbar-h: 3.25rem;
+  --spk-topbar-h: 3rem;
   /* Layers — mirror OVERLAY_Z_INDEX in @spatika/react. Menus and modals sit above ~9999 so
    * they clear fullscreen app chrome; toasts clear modals; tooltips clear everything. */
   --spk-z-base: 0;
@@ -534,15 +535,20 @@
     color-mix(in oklab, var(--spk-danger) 22%, transparent);
 
   /* Elevation — subtle, never dominant */
-  --spk-shadow-xs: 0 1px 1px hsl(var(--spk-shadow-color) / 0.04);
-  --spk-shadow-sm: 0 1px 2px hsl(var(--spk-shadow-color) / 0.06),
-    0 1px 3px hsl(var(--spk-shadow-color) / 0.04);
-  --spk-shadow-md: 0 4px 12px -2px hsl(var(--spk-shadow-color) / 0.08),
-    0 2px 4px -2px hsl(var(--spk-shadow-color) / 0.05);
-  --spk-shadow-lg: 0 12px 32px -8px hsl(var(--spk-shadow-color) / 0.16),
-    0 4px 8px -4px hsl(var(--spk-shadow-color) / 0.06);
-  --spk-shadow-xl: 0 24px 56px -12px hsl(var(--spk-shadow-color) / 0.24),
-    0 8px 16px -8px hsl(var(--spk-shadow-color) / 0.08);
+  --spk-shadow-xs: 0 1px 2px 0 hsl(var(--spk-shadow-color) / 0.05);
+  --spk-shadow-sm: 0 1px 2px 0 hsl(var(--spk-shadow-color) / 0.06),
+    0 1px 3px 0 hsl(var(--spk-shadow-color) / 0.09);
+  --spk-shadow-md: 0 2px 4px -1px hsl(var(--spk-shadow-color) / 0.06),
+    0 4px 8px -1px hsl(var(--spk-shadow-color) / 0.1);
+  --spk-shadow-lg: 0 4px 6px -2px hsl(var(--spk-shadow-color) / 0.05),
+    0 12px 20px -4px hsl(var(--spk-shadow-color) / 0.12);
+  --spk-shadow-xl: 0 10px 10px -5px hsl(var(--spk-shadow-color) / 0.05),
+    0 24px 40px -8px hsl(var(--spk-shadow-color) / 0.16);
+  /* Menus and popovers: a tight contact shadow plus one soft drop (Board-style). */
+  --spk-shadow-menu: 0 1px 2px 0 hsl(var(--spk-shadow-color) / 0.08),
+    0 4px 12px 0 hsl(var(--spk-shadow-color) / 0.14);
+  /* Hairline inner stroke + top light: what makes controls read as tactile, not flat. */
+  --spk-edge: inset 0 0 0 0.5px hsl(var(--spk-shadow-color) / 0.1);
 
   /* 1.x compatibility — shadcn-style names used across components & consumer apps */
   --background: var(--spk-canvas);

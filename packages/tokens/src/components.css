@@ -23,9 +23,10 @@
     border: 1px solid transparent;
     border-radius: var(--spk-radius-sm);
     font-family: inherit;
-    font-size: var(--spk-text-body);
+    font-size: var(--spk-text-body-sm);
     font-weight: 500;
     line-height: 1;
+    letter-spacing: -0.005em;
     white-space: nowrap;
     text-decoration: none;
     user-select: none;
@@ -79,30 +80,16 @@
 
   /* Variants */
   .spk-btn--primary {
-    background:
-      linear-gradient(
-        180deg,
-        var(--spk-accent),
-        color-mix(in oklab, var(--spk-accent) 55%, var(--spk-accent-active))
-      );
+    background: var(--spk-accent);
     color: var(--spk-accent-fg);
     box-shadow:
-      0 10px 20px -14px color-mix(in srgb, var(--spk-accent) 80%, transparent),
-      var(--spk-shadow-xs),
-      var(--spk-facet-strong);
+      inset 0 1px 0 0 rgb(255 255 255 / 0.28),
+      inset 0 0 0 1px color-mix(in oklab, var(--spk-accent) 82%, black),
+      0 1px 2px 0 color-mix(in srgb, var(--spk-accent) 40%, transparent);
   }
 
   .spk-btn--primary:hover {
-    background:
-      linear-gradient(
-        180deg,
-        var(--spk-accent-hover),
-        color-mix(in oklab, var(--spk-accent-hover) 55%, var(--spk-accent-active))
-      );
-    box-shadow:
-      0 14px 26px -16px color-mix(in srgb, var(--spk-accent) 88%, transparent),
-      var(--spk-shadow-sm),
-      var(--spk-facet-strong);
+    background: var(--spk-accent-hover);
   }
 
   .spk-btn--primary:active {

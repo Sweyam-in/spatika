@@ -633,7 +633,7 @@
 @keyframes spk-pop-in {
   from {
     opacity: 0;
-    transform: translateY(var(--spk-pop-y, -4px)) scale(0.98);
+    transform: translateY(var(--spk-pop-y, -6px)) scale(0.95);
   }
 }
 
@@ -707,7 +707,7 @@
 }
 
 .spk-animate-pop {
-  animation: spk-pop-in var(--spk-duration-base) var(--spk-ease-enter) both;
+  animation: spk-pop-in var(--spk-duration-base) var(--spk-ease-pop) both;
 }
 
 .spk-animate-pop[data-side="top"] {

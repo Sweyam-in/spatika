@@ -1,6 +1,6 @@
 import { Suspense, useState } from "react";
 import { NavLink, Outlet } from "react-router-dom";
-import { Github, Menu, Package, X } from "lucide-react";
+import { Github, Menu, X } from "lucide-react";
 import { SpatikaLogo } from "@/components/SpatikaLogo";
 import { DocsSidebar } from "@/components/DocsSidebar";
 import { topNav, type NavItem } from "@/data/navigation";
@@ -47,9 +47,6 @@ export function DocsLayout({ sidebar, wide }: DocsLayoutProps) {
           <div className="site-header-actions">
             <DocsSearch />
             <div className="site-header-cluster">
-              <span className="header-version">
-                <VersionSelector />
-              </span>
               <span className="header-theme">
                 <ThemeToolbar />
               </span>
@@ -62,15 +59,6 @@ export function DocsLayout({ sidebar, wide }: DocsLayoutProps) {
                 aria-label="GitHub repository"
               >
                 <Github size={16} />
-              </a>
-              <a
-                href={SITE.npmReact}
-                className="icon-link header-npm-link"
-                target="_blank"
-                rel="noreferrer"
-                aria-label="@spatika/react on npm"
-              >
-                <Package size={16} />
               </a>
             </div>
             <button
@@ -148,7 +136,9 @@ export function DocsLayout({ sidebar, wide }: DocsLayoutProps) {
               {SITE.author}
             </a>
           </span>
-          <span>
+          <span className="site-footer-links">
+            <VersionSelector />
+            {" · "}
             <a href={SITE.github}>GitHub</a>
             {" · "}
             <a href={SITE.sweyamUrl}>sweyam.com</a>

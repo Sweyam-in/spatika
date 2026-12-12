@@ -1,0 +1,327 @@
+/**
+ * Spatika 3.0 site skin — loaded after styles.css so it only restyles, never restructures.
+ * Aurora hero, live bento, springy header, lifted cards. Transform / opacity / shadow animation only.
+ */
+
+/* ── Header ───────────────────────────────────────────── */
+.site-header {
+  backdrop-filter: saturate(180%) blur(14px);
+  -webkit-backdrop-filter: saturate(180%) blur(14px);
+  background: color-mix(in srgb, var(--background) 72%, transparent);
+  border-bottom-color: color-mix(in srgb, var(--border) 70%, transparent);
+}
+
+.site-logo {
+  transition: transform var(--spk-duration-base) var(--spk-ease-pop);
+}
+.site-logo:hover {
+  transform: scale(1.03) rotate(-1deg);
+}
+
+.site-nav a {
+  position: relative;
+  transition:
+    color var(--spk-motion-hover),
+    background-color var(--spk-motion-hover),
+    transform var(--spk-duration-base) var(--spk-ease-pop);
+}
+.site-nav a:hover {
+  transform: translateY(-1px);
+}
+.site-nav a.active {
+  background: var(--spk-accent-muted, color-mix(in srgb, var(--spk-accent) 11%, transparent));
+  color: var(--spk-accent-text);
+}
+
+/* ── Hero ─────────────────────────────────────────────── */
+.home-hero {
+  position: relative;
+  overflow: clip;
+  text-align: center;
+  border-bottom: 0;
+  padding-bottom: 2rem;
+}
+
+.home-hero .home-wrap {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.home-aurora {
+  position: absolute;
+  inset: -20% -10% auto;
+  height: 38rem;
+  pointer-events: none;
+  background:
+    radial-gradient(40% 55% at 22% 30%, color-mix(in srgb, var(--spk-viz-1) 28%, transparent), transparent 70%),
+    radial-gradient(38% 50% at 52% 18%, color-mix(in srgb, var(--spk-viz-2) 24%, transparent), transparent 70%),
+    radial-gradient(36% 50% at 80% 34%, color-mix(in srgb, var(--spk-viz-3) 22%, transparent), transparent 70%),
+    radial-gradient(30% 40% at 62% 60%, color-mix(in srgb, var(--spk-viz-4) 18%, transparent), transparent 70%);
+  filter: blur(28px);
+  opacity: 0.9;
+  animation: site-aurora 18s var(--spk-ease-standard) infinite alternate;
+  mask-image: linear-gradient(to bottom, #000 40%, transparent);
+}
+
+@keyframes site-aurora {
+  from {
+    transform: translate3d(-2%, 0, 0) scale(1);
+  }
+  to {
+    transform: translate3d(2%, 3%, 0) scale(1.06);
+  }
+}
+
+.home-eyebrow {
+  padding: 0.25rem 0.75rem 0.25rem 0.25rem;
+  border-radius: var(--spk-radius-full);
+  background: color-mix(in srgb, var(--spk-surface) 80%, transparent);
+  box-shadow: var(--spk-shadow-xs), var(--spk-edge);
+}
+.home-eyebrow .home-version {
+  background: linear-gradient(120deg, var(--spk-viz-1), var(--spk-viz-2));
+  color: #fff;
+  border: 0;
+  font-weight: 600;
+}
+
+.home-title {
+  max-width: 16ch;
+  font-size: clamp(2.75rem, 7vw, 5.25rem);
+  font-weight: 650;
+  letter-spacing: -0.045em;
+  line-height: 0.98;
+}
+.home-title span {
+  display: block;
+  color: transparent;
+  background-size: 200% 100%;
+  animation: site-gradient-pan 8s var(--spk-ease-standard) infinite alternate;
+}
+@keyframes site-gradient-pan {
+  to {
+    background-position: 100% 0;
+  }
+}
+
+.home-tagline,
+.home-lead {
+  margin-inline: auto;
+  text-wrap: balance;
+}
+
+.home-actions {
+  justify-content: center;
+}
+
+.home-eyebrow,
+.home-title,
+.home-tagline,
+.home-lead,
+.home-actions {
+  animation: spk-rise-in var(--spk-duration-slower) var(--spk-ease-out) both;
+}
+.home-title { animation-delay: 60ms; }
+.home-tagline { animation-delay: 120ms; }
+.home-lead { animation-delay: 170ms; }
+.home-actions { animation-delay: 220ms; }
+
+/* ── Bento ────────────────────────────────────────────── */
+.bento {
+  display: grid;
+  width: 100%;
+  gap: 0.875rem;
+  margin-top: 3rem;
+  text-align: left;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+}
+
+.bento-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  min-width: 0;
+  padding: 1.125rem;
+  border: 1px solid var(--spk-border);
+  border-radius: var(--spk-radius-lg);
+  background: var(--spk-surface);
+  box-shadow: var(--spk-shadow-sm), var(--spk-facet);
+  transition:
+    transform var(--spk-duration-slow) var(--spk-ease-out),
+    box-shadow var(--spk-duration-slow) var(--spk-ease-out);
+}
+.bento-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--spk-shadow-lg), var(--spk-facet);
+}
+
+.bento-card header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.bento-label {
+  color: var(--spk-text-secondary);
+  font-size: var(--spk-text-body-sm);
+  font-weight: 500;
+}
+
+.bento-figure {
+  font-size: var(--spk-text-metric-lg);
+  font-weight: 650;
+  letter-spacing: -0.03em;
+}
+
+.bento-revenue { grid-column: span 12; }
+.bento-rings { grid-column: span 12; align-items: center; }
+.bento-rings .bento-label { align-self: flex-start; }
+.bento-bars,
+.bento-pie { grid-column: span 12; }
+
+@media (min-width: 720px) {
+  .bento-revenue { grid-column: span 7; }
+  .bento-rings { grid-column: span 5; }
+  .bento-bars { grid-column: span 7; }
+  .bento-pie { grid-column: span 5; }
+}
+
+.bento .spk-rings-legend {
+  min-width: 9rem;
+}
+
+/* ── Sections ─────────────────────────────────────────── */
+.home-hero + .home-section {
+  border-top: 0;
+}
+
+.home-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--spk-accent-text);
+  font-weight: 600;
+}
+.home-kicker::before {
+  content: "";
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: var(--spk-radius-full);
+  background: linear-gradient(135deg, var(--spk-viz-1), var(--spk-viz-3));
+}
+
+.home-principles {
+  gap: 0.875rem;
+  border-top: 0;
+}
+
+.home-principle,
+.home-principle + .home-principle {
+  padding: 1.25rem;
+  border: 1px solid var(--spk-border);
+  border-radius: var(--spk-radius-lg);
+  background: var(--spk-surface);
+  box-shadow: var(--spk-shadow-xs);
+  transition:
+    transform var(--spk-duration-slow) var(--spk-ease-out),
+    box-shadow var(--spk-duration-slow) var(--spk-ease-out),
+    border-color var(--spk-motion-hover);
+}
+.home-principle:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--spk-shadow-lg);
+  border-color: color-mix(in srgb, var(--hue, var(--spk-accent)) 40%, var(--spk-border));
+}
+
+.home-principle-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  margin-bottom: 0.875rem;
+  border-radius: var(--spk-radius-sm);
+  color: var(--hue);
+  background: color-mix(in srgb, var(--hue) 13%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--hue) 22%, transparent);
+  transition: transform var(--spk-duration-base) var(--spk-ease-pop);
+}
+.home-principle:hover .home-principle-icon {
+  transform: scale(1.1) rotate(-6deg);
+}
+.home-principle .home-principle-icon svg {
+  width: 1.125rem;
+  height: 1.125rem;
+  color: currentColor;
+}
+
+.home-chart-grid {
+  display: grid;
+  gap: 0.875rem;
+  grid-template-columns: 1fr;
+}
+@media (min-width: 900px) {
+  .home-chart-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.home-screen {
+  transition:
+    transform var(--spk-duration-slow) var(--spk-ease-out),
+    box-shadow var(--spk-duration-slow) var(--spk-ease-out);
+}
+.home-screen:hover {
+  transform: translateY(-4px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-aurora,
+  .home-title span,
+  .home-eyebrow,
+  .home-title,
+  .home-tagline,
+  .home-lead,
+  .home-actions {
+    animation: none;
+  }
+  .bento-card:hover,
+  .home-principle:hover,
+  .home-principle:hover .home-principle-icon,
+  .home-screen:hover,
+  .site-logo:hover,
+  .site-nav a:hover {
+    transform: none;
+  }
+}
+
+.home-hero .home-wrap > * {
+  max-width: 100%;
+}
+.home-hero .home-preview,
+.home-hero .bento {
+  width: 100%;
+  margin-top: 1rem;
+}
+
+/* ── Calmer header: logo · links · search · theme · GitHub ─────────────── */
+.site-header-inner {
+  gap: 0.5rem;
+}
+.site-header-actions {
+  gap: 0.5rem;
+}
+.site-header .docs-search-trigger {
+  width: 10.5rem;
+  min-width: 0;
+}
+.site-nav a {
+  padding-inline: 0.65rem;
+}
+.site-footer-links {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem;
+}
