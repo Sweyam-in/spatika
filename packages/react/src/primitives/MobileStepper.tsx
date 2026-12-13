@@ -47,8 +47,8 @@ function MobileStepper({
               <span
                 key={i}
                 className={cn(
-                  "size-1.5 rounded-full",
-                  i === activeStep ? "bg-primary" : "bg-border",
+                  "size-1.5 rounded-full transition-[background-color,transform] duration-[var(--spk-duration-base)] ease-[var(--spk-ease-soft)]",
+                  i === activeStep ? "scale-[1.35] bg-primary" : "bg-border",
                 )}
               />
             ))}

@@ -135,14 +135,14 @@ function StepLabel({ className, optional, error, children, ...props }: StepLabel
     >
       <span
         className={cn(
-          "flex size-7 shrink-0 items-center justify-center rounded-full text-caption font-semibold spk-numeric",
+          "flex size-7 shrink-0 items-center justify-center rounded-full text-caption font-semibold spk-numeric transition-[background-color,color,box-shadow] duration-[var(--spk-duration-base)]",
           completed && "bg-primary text-primary-foreground",
           active && !completed && "bg-primary text-primary-foreground ring-4 ring-primary/20",
           !active && !completed && "border border-border/60 bg-muted/40 text-muted-foreground",
           error && "bg-destructive text-white ring-0",
         )}
       >
-        {completed ? <Check className="size-4" /> : index + 1}
+        {completed ? <Check className="spk-animate-cell-pop size-4" /> : index + 1}
       </span>
       <div className="min-w-0">
         <div

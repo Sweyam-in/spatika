@@ -29,6 +29,7 @@ function Backdrop({
     <div
       data-slot="backdrop"
       className={cn(
+        "spk-animate-fade",
         contained ? "absolute inset-0" : "fixed inset-0",
         !invisible && "bg-[color-mix(in_srgb,var(--foreground)_28%,transparent)]",
         className,

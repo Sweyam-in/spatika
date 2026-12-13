@@ -1616,7 +1616,7 @@
      * a width change only: nothing re-centres, labels just fade out. */
     padding: 0.3125rem calc((var(--spk-nav-item-h) - 1rem) / 2);
     border: 0;
-    border-radius: var(--spk-radius-tile);
+    border-radius: var(--spk-radius-item);
     background: transparent;
     color: var(--spk-text-secondary);
     font-family: inherit;

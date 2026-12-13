@@ -148,8 +148,8 @@ fails on hex colours, raw shadow sizes and generic text sizes.
 
 ## Sidebar
 
-Board's navigation rhythm: 36px rows (`--spk-nav-item-h`), 10px corners, the current page as a solid
-accent pill with a lit top edge. Collapsing changes the rail width only (300ms, `--spk-ease-in-out`):
+Spatika's sidebar with Board's motion: 32px rows (`--spk-nav-item-h`), 8px corners, and the current
+page as a raised white pill with the prism rail (`activeStyle="solid"` fills it with the accent). Collapsing changes the rail width only (300ms, `--spk-ease-in-out`):
 row padding is fixed so icons never move, while labels, counts and the search hint fade, blur and
 drift out. Tabs widen the current tab on `--spk-ease-drawer`; sections fold on the grid-row trick.
 `layout="floating"` hangs the sidebar as a 24px-radius panel on `--spk-shadow-float`.

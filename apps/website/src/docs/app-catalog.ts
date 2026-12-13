@@ -465,9 +465,9 @@ export const APP_DOCS: AppDoc[] = [
     name: "Sidebar",
     category: "Navigation",
     importName: "Sidebar",
-    description: "Board-style app navigation: icon tabs, quick search, collapsible tree sections and a rail that folds smoothly.",
+    description: "Spatika app navigation with icon tabs, quick search, collapsible tree sections and a rail that folds smoothly.",
     intro:
-      "Sidebar fills the `AppShell` `sidebar` slot. Slots stack top to bottom: `tabs` (`SidebarTabs` switches between navigation sets — the current tab widens to show its name), `header` (a `WorkspaceSwitcher` or `UserMenu`, sharing a row with the collapse `toggle`), `search` (`SidebarSearch`, a pill that folds to a round button), the `NavSection`s, and `footer` (`SidebarCard`, help, account). The current page is a solid accent pill by default (`activeStyle=\"raised\"` for a quieter white pill). `NavSection` takes `collapsible` and `tree`. Collapsing animates the rail width only: labels fade and blur out while icons stay where they are. Pair with `AppShell layout=\"floating\"` for the panel that hovers beside the content.",
+      "Sidebar fills the `AppShell` `sidebar` slot. Slots stack top to bottom: `tabs` (`SidebarTabs` switches between navigation sets — the current tab widens to show its name), `header` (a `WorkspaceSwitcher` or `UserMenu`, sharing a row with the collapse `toggle`), `search` (`SidebarSearch`, a pill that folds to a round button), the `NavSection`s, and `footer` (`SidebarCard`, help, account). The current page is Spatika's raised white pill with the prism rail; `activeStyle=\"solid\"` fills it with the accent instead. `NavSection` takes `collapsible` and `tree`. Collapsing animates the rail width only: labels fade and blur out while icons stay where they are. Every addition is opt-in, so an existing sidebar looks the same until you use them; `AppShell layout=\"floating\"` hangs the sidebar as a panel beside the content.",
     accessibility: [
       "The navigation is a `nav` landmark; the current page carries `aria-current=\"page\"`.",
       "`SidebarTabs` is a tablist: Left / Right / Home / End move between tabs, and only the selected tab is in the tab order.",

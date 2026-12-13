@@ -185,8 +185,8 @@ export type SidebarProps = {
   /** Show a collapse toggle beside the header (above it in the collapsed rail). */
   toggle?: boolean;
   /**
-   * How the current page is marked. `solid` (default) — an accent pill with white text, as in Board.
-   * `raised` — a white pill with an accent rail, quieter for dense consoles.
+   * How the current page is marked. `raised` (default) — Spatika's white pill with the prism rail.
+   * `solid` — a filled accent pill with white text, for a bolder, Board-style rail.
    */
   activeStyle?: "solid" | "raised";
   children: ReactNode;
@@ -200,7 +200,7 @@ export function Sidebar({
   search,
   footer,
   toggle = false,
-  activeStyle = "solid",
+  activeStyle = "raised",
   children,
   className,
   "aria-label": ariaLabel = "Main",

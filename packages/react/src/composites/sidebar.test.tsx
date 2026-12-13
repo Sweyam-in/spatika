@@ -24,9 +24,9 @@ function Shell({ defaultCollapsed = false, children }: { defaultCollapsed?: bool
 }
 
 describe("Sidebar", () => {
-  it("marks the current page with the solid style by default", () => {
+  it("marks the current page with Spatika's raised pill by default", () => {
     const { container } = render(<Shell />);
-    expect(container.querySelector('[data-slot="sidebar"]')).toHaveAttribute("data-active-style", "solid");
+    expect(container.querySelector('[data-slot="sidebar"]')).toHaveAttribute("data-active-style", "raised");
     expect(screen.getByRole("button", { name: /Home/ })).toHaveAttribute("aria-current", "page");
   });
 

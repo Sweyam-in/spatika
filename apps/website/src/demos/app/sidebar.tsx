@@ -22,7 +22,6 @@ export default function Demo() {
   return (
     <div className="sidebar-demo-frame">
       <AppShell
-        layout="floating"
         sidebar={
           <Sidebar
             toggle

@@ -1364,6 +1364,12 @@
     --spk-u-scale-z: 100%;
     scale: var(--spk-u-scale-x) var(--spk-u-scale-y);
   }
+  .scale-\[1\.35\] {
+    --spk-u-scale-x: 1.35;
+    --spk-u-scale-y: 1.35;
+    --spk-u-scale-z: 1.35;
+    scale: var(--spk-u-scale-x) var(--spk-u-scale-y);
+  }
   .-rotate-45 {
     rotate: calc(45deg * -1);
   }
@@ -2925,6 +2931,16 @@
     transition-timing-function: var(--spk-u-ease, cubic-bezier(0.4, 0, 0.2, 1));
     transition-duration: var(--spk-u-duration, 150ms);
   }
+  .transition-\[background-color\,color\,box-shadow\] {
+    transition-property: background-color,color,box-shadow;
+    transition-timing-function: var(--spk-u-ease, cubic-bezier(0.4, 0, 0.2, 1));
+    transition-duration: var(--spk-u-duration, 150ms);
+  }
+  .transition-\[background-color\,transform\] {
+    transition-property: background-color,transform;
+    transition-timing-function: var(--spk-u-ease, cubic-bezier(0.4, 0, 0.2, 1));
+    transition-duration: var(--spk-u-duration, 150ms);
+  }
   .transition-\[border-color\,background-color\,box-shadow\] {
     transition-property: border-color,background-color,box-shadow;
     transition-timing-function: var(--spk-u-ease, cubic-bezier(0.4, 0, 0.2, 1));
@@ -3031,6 +3047,14 @@
   .duration-\[var\(--spk-duration-slow\)\] {
     --spk-u-duration: var(--spk-duration-slow);
     transition-duration: var(--spk-duration-slow);
+  }
+  .ease-\[var\(--spk-ease-pop\)\] {
+    --spk-u-ease: var(--spk-ease-pop);
+    transition-timing-function: var(--spk-ease-pop);
+  }
+  .ease-\[var\(--spk-ease-soft\)\] {
+    --spk-u-ease: var(--spk-ease-soft);
+    transition-timing-function: var(--spk-ease-soft);
   }
   .ease-\[var\(--spk-ease-spring\)\] {
     --spk-u-ease: var(--spk-ease-spring);

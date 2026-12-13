@@ -642,7 +642,6 @@ const columns: DataTableColumn<Customer>[] = [
   sidebar: `import { AppShell, NavItem, NavSection, Sidebar, SidebarCard, SidebarSearch, SidebarTabs, UserMenu } from "@spatika/react";
 
 <AppShell
-  layout="floating"
   sidebar={
     <Sidebar
       toggle

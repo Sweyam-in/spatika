@@ -276,7 +276,6 @@ function AdminScreen() {
     <>
       <AppShell
         density="compact"
-        layout="floating"
         sidebar={
           <Sidebar
             toggle

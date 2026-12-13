@@ -14176,8 +14176,8 @@
     "name": "activeStyle",
     "type": "\"solid\" | \"raised\"",
     "optional": true,
-    "description": "How the current page is marked. `solid` (default) — an accent pill with white text, as in Board.\n`raised` — a white pill with an accent rail, quieter for dense consoles.",
-    "default": "\"solid\""
+    "description": "How the current page is marked. `raised` (default) — Spatika's white pill with the prism rail.\n`solid` — a filled accent pill with white text, for a bolder, Board-style rail.",
+    "default": "\"raised\""
    },
    {
     "name": "aria-label",
