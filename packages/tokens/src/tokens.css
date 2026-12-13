@@ -125,6 +125,10 @@
   --spk-motion-select: var(--spk-duration-base) var(--spk-ease-spring);
   --spk-motion-expand: var(--spk-duration-slow) var(--spk-ease-standard);
   --spk-motion-layout: var(--spk-duration-slow) var(--spk-ease-standard);
+  /* Sidebar: Board moves the rail, section and tab changes over 300ms. */
+  --spk-duration-nav: 300ms;
+  --spk-motion-nav: var(--spk-duration-nav) var(--spk-ease-in-out);
+  --spk-ease-drawer: cubic-bezier(0.32, 0.72, 0, 1); /* sidebar tabs and rail */
 
   /* Density — comfortable (default) */
   --spk-control-h: 2rem;
@@ -165,8 +169,11 @@
   /* Layout */
   --spk-page-max: 76rem;
   --spk-page-px: 1rem;
-  --spk-sidebar-w: 14rem;
-  --spk-sidebar-w-collapsed: 3.5rem;
+  --spk-nav-item-h: 2.25rem; /* 36px rows, Board's sidebar rhythm */
+  --spk-sidebar-pad: calc((var(--spk-sidebar-w-collapsed) - var(--spk-nav-item-h)) / 2);
+  --spk-sidebar-w: 15rem;
+  --spk-sidebar-w-collapsed: calc(var(--spk-nav-item-h) + 1.25rem);
+  --spk-sidebar-radius: 1.5rem; /* floating panel */
   --spk-topbar-h: 3rem;
   /* Layers — mirror OVERLAY_Z_INDEX in @spatika/react. Menus and modals sit above ~9999 so
    * they clear fullscreen app chrome; toasts clear modals; tooltips clear everything. */
@@ -228,6 +235,7 @@
     --spk-control-h-sm: 2.25rem;
     --spk-control-h-lg: 3rem;
     --spk-item-h: 2.75rem;
+    --spk-nav-item-h: 2.75rem;
     --spk-row-h: 3rem;
   }
 }
@@ -253,6 +261,7 @@
   --spk-card-header-py: 0.5rem;
   --spk-modal-p: 1.25rem;
   --spk-modal-gap: 0.75rem;
+  --spk-nav-item-h: 2rem;
 }
 
 [data-density="comfortable"] {
@@ -273,6 +282,7 @@
   --spk-cell-px: 1rem;
   --spk-cell-py: 0.875rem;
   --spk-item-h: 2.75rem;
+  --spk-nav-item-h: 2.75rem;
   --spk-card-p: 1.5rem;
   --spk-stack-gap: 1.25rem;
   --spk-section-gap: 3rem;

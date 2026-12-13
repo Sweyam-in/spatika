@@ -1611,10 +1611,12 @@
     align-items: center;
     gap: 0.625rem;
     width: 100%;
-    min-height: var(--spk-item-h);
-    padding: 0.3125rem 0.5rem;
+    min-height: var(--spk-nav-item-h);
+    /* Fixed inline padding keeps the icon centred in the collapsed rail, so collapsing is
+     * a width change only: nothing re-centres, labels just fade out. */
+    padding: 0.3125rem calc((var(--spk-nav-item-h) - 1rem) / 2);
     border: 0;
-    border-radius: var(--spk-radius-sm);
+    border-radius: var(--spk-radius-tile);
     background: transparent;
     color: var(--spk-text-secondary);
     font-family: inherit;
@@ -1626,11 +1628,15 @@
     cursor: pointer;
     outline: none;
     transition:
-      background var(--spk-motion-hover),
-      background-color var(--spk-motion-hover),
-      color var(--spk-motion-hover),
-      box-shadow var(--spk-motion-hover),
-      transform var(--spk-motion-hover);
+      background-color var(--spk-motion-nav),
+      color var(--spk-motion-nav),
+      box-shadow var(--spk-motion-nav),
+      transform var(--spk-motion-release);
+  }
+
+  .spk-nav-item:active {
+    transform: scale(var(--spk-press-scale));
+    transition-duration: var(--spk-duration-press);
   }
 
   .spk-nav-item :where(svg) {
@@ -1683,11 +1689,7 @@
   }
 
   .spk-nav-item[data-collapsed="true"] {
-    justify-content: center;
-    padding: 0;
-    width: var(--spk-item-h);
-    min-height: var(--spk-item-h);
-    height: var(--spk-item-h);
+    height: var(--spk-nav-item-h);
   }
 
   .spk-nav-item-label {
@@ -1699,24 +1701,155 @@
   }
 
   .spk-nav-item-meta {
+    display: inline-flex;
+    align-items: center;
     margin-left: auto;
     color: var(--spk-text-tertiary);
     font-size: var(--spk-text-caption);
     font-variant-numeric: tabular-nums;
-    padding: 0.0625rem 0.3125rem;
-    border-radius: var(--spk-radius-xs);
+    min-width: 1.375rem;
+    height: 1.25rem;
+    justify-content: center;
+    padding: 0 0.375rem;
+    border-radius: var(--spk-radius-chip);
     background: var(--spk-surface-sunken);
-    font-weight: 600;
+    font-weight: 500;
+    transition: background-color var(--spk-motion-nav), color var(--spk-motion-nav);
+  }
+
+  /* Text that leaves when the rail collapses: fades, softens and drifts, never reflows. */
+  .spk-nav-item-label,
+  .spk-nav-item-meta,
+  .spk-nav-fade {
+    transition-property: opacity, filter, transform, background-color, color;
+    transition-duration: var(--spk-duration-nav);
+    transition-timing-function: var(--spk-ease-in-out);
+  }
+
+  .spk-sidebar[data-collapsed="true"] :is(.spk-nav-item-label, .spk-nav-item-meta, .spk-nav-fade) {
+    opacity: 0;
+    filter: blur(4px);
+    transform: translateX(-0.25rem);
+    pointer-events: none;
   }
 
   .spk-nav-section-title {
     display: flex;
     align-items: center;
+    gap: 0.25rem;
+    width: 100%;
     height: 1.75rem;
-    padding: 0 0.5rem;
+    padding: 0 calc((var(--spk-nav-item-h) - 1rem) / 2);
+    border: 0;
+    border-radius: var(--spk-radius-tile);
+    background: transparent;
     color: var(--spk-text-tertiary);
-    font-size: var(--spk-text-caption);
+    font-family: inherit;
+    font-size: var(--spk-text-overline);
     font-weight: 500;
+    letter-spacing: 0.04em;
+    text-align: left;
+    text-transform: uppercase;
+    outline: none;
+  }
+
+  button.spk-nav-section-title {
+    cursor: pointer;
+    transition: color var(--spk-motion-hover), background-color var(--spk-motion-hover);
+  }
+
+  button.spk-nav-section-title:hover {
+    color: var(--spk-text-secondary);
+  }
+
+  button.spk-nav-section-title:focus-visible {
+    box-shadow: var(--spk-focus-ring-inset);
+  }
+
+  .spk-nav-section-chevron {
+    width: 0.875rem;
+    height: 0.875rem;
+    margin-left: auto;
+    transition: transform var(--spk-duration-nav) var(--spk-ease-soft);
+  }
+
+  .spk-nav-section[data-open="false"] .spk-nav-section-chevron {
+    transform: rotate(-90deg);
+  }
+
+  /* Collapsible sections open on the grid-row trick: the row animates 0fr ↔ 1fr. */
+  .spk-nav-section-panel {
+    display: grid;
+    grid-template-rows: 1fr;
+    transition:
+      grid-template-rows var(--spk-duration-nav) var(--spk-ease-soft),
+      opacity var(--spk-duration-nav) var(--spk-ease-soft);
+  }
+
+  .spk-nav-section[data-open="false"] .spk-nav-section-panel {
+    grid-template-rows: 0fr;
+    opacity: 0;
+  }
+
+  .spk-nav-section-panel > * {
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  /* Tree sections hang their rows off a hairline guide, as in a file tree. */
+  .spk-nav-section[data-tree="true"] .spk-nav-section-list {
+    position: relative;
+    margin-left: calc(var(--spk-nav-item-h) / 2);
+    padding-left: 0.375rem;
+  }
+
+  .spk-nav-section[data-tree="true"] .spk-nav-section-list::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.25rem;
+    bottom: 0.25rem;
+    width: 1px;
+    background: var(--spk-border);
+  }
+
+  .spk-sidebar[data-collapsed="true"] .spk-nav-section[data-tree="true"] .spk-nav-section-list {
+    margin-left: 0;
+    padding-left: 0;
+  }
+
+  .spk-sidebar[data-collapsed="true"] .spk-nav-section[data-tree="true"] .spk-nav-section-list::before {
+    opacity: 0;
+  }
+
+  /* Board: the current page is a solid accent pill — gradient fill, accent ring, lit top edge. */
+  .spk-sidebar[data-active-style="solid"] .spk-nav-item:is([aria-current="page"], [data-active="true"]) {
+    background: var(--spk-accent-gradient);
+    color: var(--spk-accent-fg);
+    box-shadow:
+      0 0 0 1px var(--spk-accent),
+      inset 0 1px 0 rgb(255 255 255 / 0.25);
+  }
+
+  .spk-sidebar[data-active-style="solid"] .spk-nav-item:is([aria-current="page"], [data-active="true"]) :where(svg) {
+    color: currentColor;
+  }
+
+  .spk-sidebar[data-active-style="solid"] .spk-nav-item:is([aria-current="page"], [data-active="true"]) .spk-nav-item-meta {
+    background: rgb(255 255 255 / 0.2);
+    color: var(--spk-accent-fg);
+  }
+
+  .spk-sidebar[data-active-style="solid"] .spk-nav-item {
+    overflow: hidden;
+  }
+
+  .spk-sidebar[data-active-style="solid"] .spk-nav-item::before {
+    display: none;
+  }
+
+  .spk-sidebar[data-active-style="solid"] .spk-nav-item:is([aria-current="page"], [data-active="true"]):focus-visible {
+    box-shadow: var(--spk-focus-ring);
   }
 
   /* ── Alert ────────────────────────────────────────────────────────────── */
@@ -1960,6 +2093,13 @@
     box-shadow: var(--spk-elevation-overlay), var(--spk-focus-ring);
   }
 
+  .spk-app-shell,
+  .spk-sidebar {
+    /* Re-derived here so a density region (compact rows) also narrows the rail. */
+    --spk-sidebar-w-collapsed: calc(var(--spk-nav-item-h) + 1.25rem);
+    --spk-sidebar-pad: 0.625rem;
+  }
+
   .spk-app-shell {
     position: relative;
     display: grid;
@@ -2001,7 +2141,7 @@
   @media (min-width: 1024px) {
     .spk-app-shell:has(> .spk-app-sidebar) {
       grid-template-columns: var(--spk-shell-sidebar-w, var(--spk-sidebar-w)) minmax(0, 1fr);
-      transition: grid-template-columns var(--spk-motion-layout);
+      transition: grid-template-columns var(--spk-duration-nav) var(--spk-ease-in-out);
     }
 
     .spk-app-shell[data-collapsed="true"] {
@@ -2043,7 +2183,7 @@
   @media (min-width: 768px) {
     .spk-app-shell[data-mobile-nav-bp="md"]:has(> .spk-app-sidebar) {
       grid-template-columns: var(--spk-shell-sidebar-w, var(--spk-sidebar-w)) minmax(0, 1fr);
-      transition: grid-template-columns var(--spk-motion-layout);
+      transition: grid-template-columns var(--spk-duration-nav) var(--spk-ease-in-out);
     }
 
     .spk-app-shell[data-mobile-nav-bp="md"][data-collapsed="true"] {
@@ -2086,57 +2226,254 @@
     width: 100%;
     height: 100%;
     min-width: 0;
-    padding: 0.5rem;
+    padding: var(--spk-sidebar-pad);
+    overflow: hidden;
     background: var(--spk-canvas);
     color: var(--spk-text-primary);
   }
 
-  .spk-sidebar[data-collapsed="true"] {
-    --spk-nav-rail-offset: calc((var(--spk-sidebar-w-collapsed) - var(--spk-item-h)) / 2 - 0.25rem);
-    align-items: center;
-    padding-inline: 0;
-  }
-
   .spk-sidebar-header {
     display: flex;
-    flex-direction: column;
+    align-items: center;
     gap: 0.25rem;
     width: 100%;
+    min-width: 0;
   }
 
-  .spk-sidebar[data-collapsed="true"] .spk-sidebar-header,
-  .spk-sidebar[data-collapsed="true"] .spk-sidebar-footer {
-    align-items: center;
+  .spk-sidebar-header-main {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    gap: 0.25rem;
+    min-width: 0;
+  }
+
+  /* Collapsed, the toggle moves above the header, as in Board's rail. */
+  .spk-sidebar[data-collapsed="true"] .spk-sidebar-header {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+
+  .spk-sidebar-toggle {
+    flex-shrink: 0;
+    color: var(--spk-text-tertiary);
+  }
+
+  .spk-sidebar[data-collapsed="true"] .spk-sidebar-toggle {
+    width: var(--spk-nav-item-h);
+    height: var(--spk-nav-item-h);
   }
 
   .spk-sidebar-body {
     display: flex;
     flex: 1 1 auto;
     flex-direction: column;
-    gap: 1.25rem;
-    width: calc(100% + 1rem);
+    gap: 1rem;
+    width: calc(100% + 2 * var(--spk-sidebar-pad));
     min-height: 0;
-    margin: 0 -0.5rem;
-    padding: 0.25rem 0.5rem;
+    margin: 0 calc(-1 * var(--spk-sidebar-pad));
+    padding: 0.25rem var(--spk-sidebar-pad);
     overflow-x: hidden;
     overflow-y: auto;
     scrollbar-width: thin;
   }
 
   .spk-sidebar[data-collapsed="true"] .spk-sidebar-body {
-    width: 100%;
-    margin: 0;
-    padding-inline: 0;
-    align-items: center;
+    gap: 0.5rem;
   }
 
   .spk-sidebar-footer {
     display: flex;
     flex-direction: column;
-    gap: 1px;
+    gap: 0.5rem;
     width: 100%;
     padding-top: 0.5rem;
     border-top: 1px solid var(--spk-border-subtle);
+  }
+
+  /* ── Sidebar tabs: icon tabs; the current one widens to show its name ──── */
+  .spk-sidebar-tabs {
+    display: flex;
+    gap: 0.125rem;
+    padding: 0.125rem;
+    border-radius: var(--spk-radius-full);
+    background: var(--spk-surface-sunken);
+  }
+
+  .spk-sidebar[data-collapsed="true"] .spk-sidebar-tabs {
+    display: none;
+  }
+
+  .spk-sidebar-tab {
+    display: inline-flex;
+    flex: 1 1 0%;
+    align-items: center;
+    justify-content: center;
+    gap: 0.375rem;
+    min-width: 0;
+    height: 2rem;
+    padding: 0 0.625rem;
+    border: 0;
+    border-radius: var(--spk-radius-full);
+    background: transparent;
+    color: var(--spk-text-tertiary);
+    font-family: inherit;
+    font-size: var(--spk-text-body-sm);
+    font-weight: 500;
+    cursor: pointer;
+    outline: none;
+    transition:
+      flex-grow var(--spk-duration-nav) var(--spk-ease-drawer),
+      background-color var(--spk-duration-nav) var(--spk-ease-drawer),
+      box-shadow var(--spk-duration-nav) var(--spk-ease-drawer),
+      color var(--spk-motion-hover);
+  }
+
+  .spk-sidebar-tab :where(svg) {
+    width: 1rem;
+    height: 1rem;
+    flex-shrink: 0;
+  }
+
+  .spk-sidebar-tab:hover {
+    color: var(--spk-text-primary);
+  }
+
+  .spk-sidebar-tab[aria-selected="true"] {
+    flex-grow: 2.4;
+    background: var(--spk-surface);
+    color: var(--spk-text-primary);
+    box-shadow: var(--spk-shadow-card), var(--spk-edge);
+  }
+
+  .spk-sidebar-tab:focus-visible {
+    box-shadow: var(--spk-focus-ring-inset);
+  }
+
+  .spk-sidebar-tab-label {
+    max-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    opacity: 0;
+    transition:
+      max-width var(--spk-duration-nav) var(--spk-ease-drawer),
+      opacity var(--spk-duration-nav) var(--spk-ease-drawer);
+  }
+
+  .spk-sidebar-tab[aria-selected="true"] .spk-sidebar-tab-label {
+    max-width: 8rem;
+    opacity: 1;
+  }
+
+  /* ── Sidebar search: a sunken pill that folds to a round button ───────── */
+  .spk-sidebar-search.spk-field {
+    max-width: none;
+    height: var(--spk-nav-item-h);
+    padding-inline: calc((var(--spk-nav-item-h) - 0.875rem) / 2 - 1px);
+    border-color: transparent;
+    border-radius: var(--spk-radius-full);
+    background: var(--spk-surface-sunken);
+    overflow: hidden;
+  }
+
+  .spk-sidebar-search.spk-field:hover {
+    border-color: var(--spk-border);
+  }
+
+  /* ── Sidebar card: a dismissible notice pinned above the footer ───────── */
+  .spk-sidebar-card {
+    position: relative;
+    display: grid;
+    gap: 0.5rem;
+    padding: var(--spk-popover-p);
+    border: 1px solid var(--spk-border);
+    border-radius: var(--spk-radius-overlay);
+    background:
+      radial-gradient(120% 70% at 50% 0%, color-mix(in srgb, var(--spk-accent) 12%, transparent), transparent 70%),
+      var(--spk-surface);
+    box-shadow: var(--spk-elevation-card);
+    animation: spk-fade-in var(--spk-duration-nav) var(--spk-ease-soft) both;
+  }
+
+  .spk-sidebar[data-collapsed="true"] .spk-sidebar-card {
+    display: none;
+  }
+
+  /* ── Floating layout: the sidebar is a panel hovering over the canvas ──── */
+  @media (min-width: 1024px) {
+    .spk-app-shell[data-layout="floating"] {
+      --spk-shell-gap: 0.625rem;
+      background: var(--spk-surface);
+    }
+
+    .spk-app-shell[data-layout="floating"]:has(> .spk-app-sidebar) {
+      grid-template-columns:
+        calc(var(--spk-shell-sidebar-w, var(--spk-sidebar-w)) + var(--spk-shell-gap)) minmax(0, 1fr);
+    }
+
+    .spk-app-shell[data-layout="floating"] .spk-app-sidebar {
+      padding: var(--spk-shell-gap) 0 var(--spk-shell-gap) var(--spk-shell-gap);
+    }
+
+    .spk-app-shell[data-layout="floating"] .spk-sidebar {
+      border-radius: var(--spk-sidebar-radius);
+      box-shadow: var(--spk-shadow-float);
+    }
+
+    .spk-app-shell[data-layout="floating"] .spk-app-main {
+      background: var(--spk-surface);
+    }
+  }
+
+  @media (min-width: 768px) {
+    .spk-app-shell[data-layout="floating"][data-mobile-nav-bp="md"] {
+      --spk-shell-gap: 0.625rem;
+      background: var(--spk-surface);
+    }
+
+    .spk-app-shell[data-layout="floating"][data-mobile-nav-bp="md"]:has(> .spk-app-sidebar) {
+      grid-template-columns:
+        calc(var(--spk-shell-sidebar-w, var(--spk-sidebar-w)) + var(--spk-shell-gap)) minmax(0, 1fr);
+    }
+
+    .spk-app-shell[data-layout="floating"][data-mobile-nav-bp="md"] .spk-app-sidebar {
+      padding: var(--spk-shell-gap) 0 var(--spk-shell-gap) var(--spk-shell-gap);
+    }
+
+    .spk-app-shell[data-layout="floating"][data-mobile-nav-bp="md"] .spk-sidebar {
+      border-radius: var(--spk-sidebar-radius);
+      box-shadow: var(--spk-shadow-float);
+    }
+
+    .spk-app-shell[data-layout="floating"][data-mobile-nav-bp="md"] .spk-app-main {
+      background: var(--spk-surface);
+    }
+  }
+
+  /* A sidebar with its own toggle owns collapsing on desktop; the top bar keeps its button for the phone drawer. */
+  @media (min-width: 1024px) {
+    .spk-app-shell:has(.spk-sidebar-toggle) .spk-topbar-toggle {
+      display: none;
+    }
+  }
+
+  @media (min-width: 768px) {
+    .spk-app-shell[data-mobile-nav-bp="md"]:has(.spk-sidebar-toggle) .spk-topbar-toggle {
+      display: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .spk-app-shell,
+    .spk-sidebar-tab,
+    .spk-sidebar-tab-label,
+    .spk-nav-section-panel,
+    .spk-nav-section-chevron,
+    .spk-nav-item-label,
+    .spk-nav-item-meta,
+    .spk-nav-fade {
+      transition-duration: 0.01ms !important;
+    }
   }
 
   .spk-topbar {

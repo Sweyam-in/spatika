@@ -1,6 +1,6 @@
 import * as React from "react";
 import type { ReactNode } from "react";
-import { Check, ChevronsUpDown, PanelLeft, Plus, Search } from "lucide-react";
+import { Check, ChevronDown, ChevronsUpDown, PanelLeft, Plus, Search, X } from "lucide-react";
 import { cn } from "../lib/cn";
 import { Slot } from "../lib/slot";
 import { getInitials } from "../lib/avatar-utils";
@@ -65,8 +65,9 @@ export type AppShellProps = {
   /**
    * `inset` — content sits on a raised panel beside the sidebar (the Spatika default).
    * `flush` — sidebar and content share the canvas, separated by a hairline.
+   * `floating` — the sidebar is a rounded panel hovering beside the content (Board style).
    */
-  layout?: "inset" | "flush";
+  layout?: "inset" | "flush" | "floating";
   collapsed?: boolean;
   defaultCollapsed?: boolean;
   onCollapsedChange?: (collapsed: boolean) => void;
@@ -173,21 +174,55 @@ export function AppShell({
 /* ─── Sidebar ───────────────────────────────────────────────────────────── */
 
 export type SidebarProps = {
-  /** Top slot — `WorkspaceSwitcher` or a brand mark. */
+  /** Top slot — `WorkspaceSwitcher`, `UserMenu` or a brand mark. Shares its row with the collapse toggle. */
   header?: ReactNode;
-  /** Bottom slot — `UserMenu`, help, settings. */
+  /** Above the header — usually `SidebarTabs` to switch between navigation sets. Hidden in the collapsed rail. */
+  tabs?: ReactNode;
+  /** Below the header — usually `SidebarSearch`. */
+  search?: ReactNode;
+  /** Bottom slot — `SidebarCard`, `UserMenu`, help, settings. */
   footer?: ReactNode;
+  /** Show a collapse toggle beside the header (above it in the collapsed rail). */
+  toggle?: boolean;
+  /**
+   * How the current page is marked. `solid` (default) — an accent pill with white text, as in Board.
+   * `raised` — a white pill with an accent rail, quieter for dense consoles.
+   */
+  activeStyle?: "solid" | "raised";
   children: ReactNode;
   className?: string;
   "aria-label"?: string;
 };
 
-export function Sidebar({ header, footer, children, className, "aria-label": ariaLabel = "Main" }: SidebarProps) {
+export function Sidebar({
+  header,
+  tabs,
+  search,
+  footer,
+  toggle = false,
+  activeStyle = "solid",
+  children,
+  className,
+  "aria-label": ariaLabel = "Main",
+}: SidebarProps) {
   const shell = useAppShell();
   const collapsed = shell?.collapsed ?? false;
+  const showToggle = toggle && shell != null && !shell.inSheet;
   return (
-    <div data-slot="sidebar" data-collapsed={collapsed ? "true" : "false"} className={cn("spk-sidebar", className)}>
-      {header ? <div className="spk-sidebar-header">{header}</div> : null}
+    <div
+      data-slot="sidebar"
+      data-collapsed={collapsed ? "true" : "false"}
+      data-active-style={activeStyle}
+      className={cn("spk-sidebar", className)}
+    >
+      {tabs}
+      {header || showToggle ? (
+        <div className="spk-sidebar-header">
+          {header ? <div className="spk-sidebar-header-main">{header}</div> : <div className="flex-1" />}
+          {showToggle ? <SidebarToggle /> : null}
+        </div>
+      ) : null}
+      {search}
       <nav aria-label={ariaLabel} className="spk-sidebar-body">
         {children}
       </nav>
@@ -196,32 +231,102 @@ export function Sidebar({ header, footer, children, className, "aria-label": ari
   );
 }
 
+/** Collapses the sidebar to its icon rail (opens the sheet on small screens). Renders nothing outside an `AppShell`. */
+export function SidebarToggle({ className }: { className?: string }) {
+  const shell = useAppShell();
+  if (!shell || shell.inSheet) return null;
+  return (
+    <button
+      type="button"
+      data-slot="sidebar-toggle"
+      aria-label={shell.collapsed ? "Expand sidebar" : "Collapse sidebar"}
+      aria-expanded={!shell.collapsed}
+      className={cn("spk-btn spk-btn--ghost spk-btn--icon-sm spk-sidebar-toggle", className)}
+      onClick={() => shell.setCollapsed(!shell.collapsed)}
+    >
+      <PanelLeft className="size-4" aria-hidden />
+    </button>
+  );
+}
+
 export type NavSectionProps = {
   title?: ReactNode;
   children: ReactNode;
   className?: string;
-  /** Trailing action on the section title (add, filter). */
+  /** Trailing action on the section title (add, filter). Not shown on collapsible sections. */
   action?: ReactNode;
+  /** The title becomes a button that folds the section away. */
+  collapsible?: boolean;
+  /** Initial state of a collapsible section. */
+  defaultOpen?: boolean;
+  open?: boolean;
+  onOpenChange?: (open: boolean) => void;
+  /** Hang the rows off a hairline guide, like a file tree. */
+  tree?: boolean;
 };
 
 /** True inside a NavSection's `<ul>` — NavItem only renders an `<li>` there. */
 const NavListContext = React.createContext(false);
 
-export function NavSection({ title, children, className, action }: NavSectionProps) {
+export function NavSection({
+  title,
+  children,
+  className,
+  action,
+  collapsible = false,
+  defaultOpen = true,
+  open: openProp,
+  onOpenChange,
+  tree = false,
+}: NavSectionProps) {
   const shell = useAppShell();
   const collapsed = shell?.collapsed ?? false;
   const id = React.useId();
+  const [innerOpen, setInnerOpen] = React.useState(defaultOpen);
+  // The icon rail always shows every item: there is no title to unfold it from.
+  const open = collapsed || !collapsible ? true : (openProp ?? innerOpen);
+  const panelRef = React.useRef<HTMLDivElement>(null);
+  React.useEffect(() => {
+    // A folded section keeps its rows mounted for the animation; `inert` takes them out of tab order.
+    if (panelRef.current) panelRef.current.inert = !open;
+  }, [open]);
+  const toggle = () => {
+    const next = !open;
+    if (openProp === undefined) setInnerOpen(next);
+    onOpenChange?.(next);
+  };
+  const list = (
+    <ul aria-labelledby={title && !collapsed ? id : undefined} className="spk-nav-section-list flex flex-col gap-px">
+      <NavListContext.Provider value>{children}</NavListContext.Provider>
+    </ul>
+  );
   return (
-    <div data-slot="nav-section" className={cn("flex flex-col gap-px", className)}>
+    <div
+      data-slot="nav-section"
+      data-open={open ? "true" : "false"}
+      data-tree={tree ? "true" : undefined}
+      className={cn("spk-nav-section flex flex-col gap-px", className)}
+    >
       {title && !collapsed ? (
-        <div className="spk-nav-section-title justify-between">
-          <span id={id}>{title}</span>
-          {action}
-        </div>
+        collapsible ? (
+          <button type="button" className="spk-nav-section-title" aria-expanded={open} onClick={toggle}>
+            <span id={id}>{title}</span>
+            <ChevronDown className="spk-nav-section-chevron" aria-hidden />
+          </button>
+        ) : (
+          <div className="spk-nav-section-title justify-between">
+            <span id={id}>{title}</span>
+            {action}
+          </div>
+        )
       ) : null}
-      <ul aria-labelledby={title && !collapsed ? id : undefined} className="flex flex-col gap-px">
-        <NavListContext.Provider value>{children}</NavListContext.Provider>
-      </ul>
+      {collapsible ? (
+        <div ref={panelRef} className="spk-nav-section-panel">
+          <div>{list}</div>
+        </div>
+      ) : (
+        list
+      )}
     </div>
   );
 }
@@ -255,8 +360,12 @@ export const NavItem = React.forwardRef<HTMLButtonElement, NavItemProps>(functio
   const content = (
     <>
       {icon}
-      {collapsed ? <span className="sr-only">{label}</span> : <span className="spk-nav-item-label">{label}</span>}
-      {!collapsed && meta != null ? <span className="spk-nav-item-meta">{meta}</span> : null}
+      <span className="spk-nav-item-label">{label}</span>
+      {meta != null ? (
+        <span className="spk-nav-item-meta" aria-hidden={collapsed || undefined}>
+          {meta}
+        </span>
+      ) : null}
     </>
   );
 
@@ -323,7 +432,7 @@ export function TopBar({ title, leading, children, actions, className, hideSideb
         (shell && !hideSidebarToggle ? (
           <button
             type="button"
-            className="spk-btn spk-btn--ghost spk-btn--icon-sm -ml-1 text-fg-secondary hover:text-fg"
+            className="spk-btn spk-btn--ghost spk-btn--icon-sm spk-topbar-toggle -ml-1 text-fg-secondary hover:text-fg"
             aria-label={shell.collapsed ? "Expand sidebar" : "Toggle sidebar"}
             onClick={shell.toggleSidebar}
           >
@@ -346,14 +455,14 @@ export type SearchTriggerProps = Omit<React.ComponentPropsWithoutRef<"button">, 
   hotkey?: boolean;
 };
 
-/** Field-shaped button that opens a command palette. */
-export function SearchTrigger({ placeholder = "Search…", onOpen, hotkey = true, className, ...props }: SearchTriggerProps) {
+/** ⌘K / Ctrl+K opens the palette. Returns whether the platform is a Mac, for the key hint. */
+function useSearchHotkey(onOpen: () => void, enabled: boolean) {
   const [mac, setMac] = React.useState(true);
   React.useEffect(() => {
     setMac(typeof navigator !== "undefined" && /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent));
   }, []);
   React.useEffect(() => {
-    if (!hotkey) return;
+    if (!enabled) return;
     const onKey = (event: KeyboardEvent) => {
       if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
         event.preventDefault();
@@ -362,7 +471,13 @@ export function SearchTrigger({ placeholder = "Search…", onOpen, hotkey = true
     };
     document.addEventListener("keydown", onKey);
     return () => document.removeEventListener("keydown", onKey);
-  }, [hotkey, onOpen]);
+  }, [enabled, onOpen]);
+  return mac;
+}
+
+/** Field-shaped button that opens a command palette. */
+export function SearchTrigger({ placeholder = "Search…", onOpen, hotkey = true, className, ...props }: SearchTriggerProps) {
+  const mac = useSearchHotkey(onOpen, hotkey);
 
   return (
     <button
@@ -381,6 +496,137 @@ export function SearchTrigger({ placeholder = "Search…", onOpen, hotkey = true
       <span className="flex-1 truncate text-left">{placeholder}</span>
       {hotkey ? <Kbd className="max-sm:hidden">{mac ? "⌘K" : "Ctrl K"}</Kbd> : null}
     </button>
+  );
+}
+
+/* ─── Sidebar search, tabs and card ─────────────────────────────────────── */
+
+export type SidebarSearchProps = SearchTriggerProps;
+
+/**
+ * Board's "Quick Search" row for the `Sidebar` `search` slot: a sunken pill with the ⌘K hint that
+ * folds to a round search button in the collapsed rail.
+ */
+export function SidebarSearch({ placeholder = "Quick search", onOpen, hotkey = true, className, ...props }: SidebarSearchProps) {
+  const shell = useAppShell();
+  const collapsed = shell?.collapsed ?? false;
+  const mac = useSearchHotkey(onOpen, hotkey);
+  const button = (
+    <button
+      type="button"
+      data-slot="sidebar-search"
+      aria-label={placeholder}
+      aria-keyshortcuts={hotkey ? (mac ? "Meta+K" : "Control+K") : undefined}
+      className={cn("spk-field spk-sidebar-search w-full cursor-pointer gap-2 text-fg-tertiary shadow-none hover:text-fg-secondary", className)}
+      onClick={onOpen}
+      {...props}
+    >
+      <Search className="size-3.5 shrink-0" aria-hidden />
+      <span className="spk-nav-fade flex-1 truncate text-left text-body">{placeholder}</span>
+      {hotkey ? <Kbd className="spk-nav-fade">{mac ? "⌘K" : "Ctrl K"}</Kbd> : null}
+    </button>
+  );
+  if (!collapsed) return button;
+  return (
+    <Tooltip delayDuration={100}>
+      <TooltipTrigger asChild>{button}</TooltipTrigger>
+      <TooltipContent side="right">{placeholder}</TooltipContent>
+    </Tooltip>
+  );
+}
+
+export type SidebarTab = { value: string; label: string; icon: ReactNode };
+
+export type SidebarTabsProps = {
+  items: SidebarTab[];
+  value: string;
+  onValueChange: (value: string) => void;
+  /** Names the tab row for assistive tech. */
+  "aria-label"?: string;
+  className?: string;
+};
+
+/**
+ * Icon tabs for the `Sidebar` `tabs` slot — switch between navigation sets (Home, Chat, Team).
+ * The current tab widens to show its name; the others stay icons. Arrow keys move between tabs.
+ */
+export function SidebarTabs({ items, value, onValueChange, "aria-label": ariaLabel = "Sections", className }: SidebarTabsProps) {
+  const refs = React.useRef<Array<HTMLButtonElement | null>>([]);
+  const onKeyDown = (event: React.KeyboardEvent, index: number) => {
+    const last = items.length - 1;
+    const next =
+      event.key === "ArrowRight" ? (index === last ? 0 : index + 1)
+      : event.key === "ArrowLeft" ? (index === 0 ? last : index - 1)
+      : event.key === "Home" ? 0
+      : event.key === "End" ? last
+      : -1;
+    if (next < 0) return;
+    event.preventDefault();
+    onValueChange(items[next].value);
+    refs.current[next]?.focus();
+  };
+  return (
+    <div role="tablist" aria-label={ariaLabel} data-slot="sidebar-tabs" className={cn("spk-sidebar-tabs", className)}>
+      {items.map((item, index) => {
+        const selected = item.value === value;
+        return (
+          <button
+            key={item.value}
+            ref={(node) => {
+              refs.current[index] = node;
+            }}
+            type="button"
+            role="tab"
+            aria-selected={selected}
+            tabIndex={selected ? 0 : -1}
+            className="spk-sidebar-tab"
+            onClick={() => onValueChange(item.value)}
+            onKeyDown={(event) => onKeyDown(event, index)}
+          >
+            {item.icon}
+            <span className="spk-sidebar-tab-label">{item.label}</span>
+          </button>
+        );
+      })}
+    </div>
+  );
+}
+
+export type SidebarCardProps = {
+  title: ReactNode;
+  description?: ReactNode;
+  /** Leading artwork or icon. */
+  icon?: ReactNode;
+  /** Usually one `Button`. */
+  action?: ReactNode;
+  /** Shows a dismiss button. */
+  onDismiss?: () => void;
+  className?: string;
+};
+
+/** A notice pinned above the sidebar footer — an upgrade, a trial, a new feature. Hidden in the collapsed rail. */
+export function SidebarCard({ title, description, icon, action, onDismiss, className }: SidebarCardProps) {
+  const shell = useAppShell();
+  const collapsed = shell?.collapsed ?? false;
+  return (
+    <section data-slot="sidebar-card" aria-hidden={collapsed || undefined} className={cn("spk-sidebar-card", className)}>
+      {icon ? <div className="text-accent-text">{icon}</div> : null}
+      <div className="min-w-0 pr-5">
+        <p className="text-body font-medium text-fg">{title}</p>
+        {description ? <p className="mt-0.5 text-body-sm text-fg-secondary">{description}</p> : null}
+      </div>
+      {action ? <div className="grid">{action}</div> : null}
+      {onDismiss ? (
+        <button
+          type="button"
+          aria-label="Dismiss"
+          className="spk-btn spk-btn--ghost spk-btn--icon-xs absolute top-2 right-2 text-fg-tertiary"
+          onClick={onDismiss}
+        >
+          <X className="size-3.5" aria-hidden />
+        </button>
+      ) : null}
+    </section>
   );
 }
 
@@ -429,16 +675,12 @@ export function WorkspaceSwitcher({
           type="button"
           data-slot="workspace-switcher"
           aria-label={`Workspace: ${current?.name ?? ""}`}
-          className={cn("spk-nav-item text-fg before:hidden", collapsed && "justify-center", className)}
+          className={cn("spk-nav-item text-fg before:hidden", className)}
           data-collapsed={collapsed ? "true" : undefined}
         >
           <WorkspaceMark workspace={current} />
-          {!collapsed ? (
-            <>
-              <span className="spk-nav-item-label font-semibold">{current?.name}</span>
-              <ChevronsUpDown className="ml-auto size-3.5" aria-hidden />
-            </>
-          ) : null}
+          <span className="spk-nav-item-label font-semibold">{current?.name}</span>
+          <ChevronsUpDown className="spk-nav-fade ml-auto size-3.5" aria-hidden />
         </button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="start" className="w-64">
@@ -482,7 +724,8 @@ export type UserMenuProps = {
 
 export function UserMenu({ name, email, avatarSrc, children, className, variant = "row" }: UserMenuProps) {
   const shell = useAppShell();
-  const compact = variant === "avatar" || (shell?.collapsed ?? false);
+  const compact = variant === "avatar";
+  const collapsed = shell?.collapsed ?? false;
   const avatar = (
     <Avatar size="sm">
       {avatarSrc ? <AvatarImage src={avatarSrc} alt="" /> : null}
@@ -496,7 +739,7 @@ export function UserMenu({ name, email, avatarSrc, children, className, variant 
           type="button"
           data-slot="user-menu"
           aria-label={`Account: ${name}`}
-          data-collapsed={compact ? "true" : undefined}
+          data-collapsed={compact || collapsed ? "true" : undefined}
           className={cn(
             variant === "avatar" ? "spk-btn spk-btn--ghost spk-btn--icon rounded-full" : "spk-nav-item before:hidden",
             className,
@@ -504,7 +747,7 @@ export function UserMenu({ name, email, avatarSrc, children, className, variant 
         >
           {avatar}
           {!compact ? (
-            <span className="min-w-0 flex-1 text-left leading-tight">
+            <span className="spk-nav-fade min-w-0 flex-1 text-left leading-tight">
               <span className="block truncate text-body font-medium text-fg">{name}</span>
               {email ? <span className="block truncate text-caption text-fg-tertiary">{email}</span> : null}
             </span>

@@ -639,6 +639,31 @@ const columns: DataTableColumn<Customer>[] = [
   bulkActions={(rows, clear) => <Button size="xs" variant="secondary" onClick={clear}>Export {rows.length}</Button>}
 />`,
 
+  sidebar: `import { AppShell, NavItem, NavSection, Sidebar, SidebarCard, SidebarSearch, SidebarTabs, UserMenu } from "@spatika/react";
+
+<AppShell
+  layout="floating"
+  sidebar={
+    <Sidebar
+      toggle
+      tabs={<SidebarTabs value={tab} onValueChange={setTab} items={[{ value: "home", label: "Home", icon: <Home /> }, { value: "inbox", label: "Inbox", icon: <Inbox /> }]} />}
+      header={<UserMenu name="Mira Kapoor" email="mira@northwind.io" />}
+      search={<SidebarSearch onOpen={() => setPaletteOpen(true)} />}
+      footer={<SidebarCard title="Try the planner" description="See capacity live." onDismiss={dismiss} />}
+    >
+      <NavSection>
+        <NavItem icon={<Home />} label="Home" meta="152" active />
+        <NavItem icon={<CalendarDays />} label="Calendar" />
+      </NavSection>
+      <NavSection title="Workspace" collapsible tree>
+        <NavItem icon={<Settings />} label="Settings" />
+      </NavSection>
+    </Sidebar>
+  }
+>
+  {children}
+</AppShell>`,
+
   "app-shell": `import { AppShell, NavItem, NavSection, SearchTrigger, Sidebar, TopBar, UserMenu, WorkspaceSwitcher } from "@spatika/react";
 
 <AppShell

@@ -1825,6 +1825,7 @@ a.docs-sidebar-all.active {
 .demo-block-preview:has(.spk-editor-shell),
 .demo-block-preview:has(.spk-chart),
 .demo-block-preview:has(.home-shell-frame),
+.demo-block-preview:has(.sidebar-demo-frame),
 .demo-block-preview:has([data-slot="data-table"]),
 .demo-block-preview:has([data-slot="event-calendar"]),
 .demo-block-preview:has([data-slot="event-timeline"]),
@@ -4590,4 +4591,26 @@ pre {
   min-height: 12rem;
   border-radius: var(--spk-radius-md);
   background: var(--spk-surface-sunken);
+}
+
+/* Sidebar demo: a full AppShell framed inside the preview. */
+.sidebar-demo-frame {
+  height: 38rem;
+  border: 1px solid var(--spk-border);
+  border-radius: var(--spk-radius-lg);
+  overflow: hidden;
+}
+
+.sidebar-demo-frame .spk-app-shell {
+  min-height: 100%;
+  height: 100%;
+}
+
+.sidebar-demo-frame .spk-app-sidebar {
+  height: 100%;
+}
+
+.sidebar-demo-frame .spk-app-main {
+  min-height: 0;
+  overflow-y: auto;
 }

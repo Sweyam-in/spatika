@@ -2334,6 +2334,9 @@
   .pr-3\.5 {
     padding-right: calc(0.25rem * 3.5);
   }
+  .pr-5 {
+    padding-right: calc(0.25rem * 5);
+  }
   .pr-8 {
     padding-right: calc(0.25rem * 8);
   }
@@ -2493,6 +2496,9 @@
   .text-xs {
     font-size: var(--spk-text-caption);
     line-height: var(--spk-u-leading, var(--spk-text-caption-lh));
+  }
+  .text-\[0\.5rem\] {
+    font-size: 0.5rem;
   }
   .text-\[0\.625rem\] {
     font-size: 0.625rem;

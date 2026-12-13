@@ -23,6 +23,7 @@ const PAGES = [
   "/components/meter",
   "/components/contribution-graph",
   "/components/carousel",
+  "/components/sidebar",
   "/components/theme-toggle",
   "/showcase/admin",
   "/showcase/finance",

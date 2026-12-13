@@ -8,12 +8,14 @@ import {
   Download,
   FileText,
   Gauge,
+  Inbox,
   KeyRound,
   LayoutDashboard,
   MoreHorizontal,
   Plus,
   Search,
   Settings,
+  Sparkles,
   Users,
   Zap,
 } from "lucide-react";
@@ -67,6 +69,9 @@ import {
   SelectTrigger,
   SelectValue,
   Sidebar,
+  SidebarCard,
+  SidebarSearch,
+  SidebarTabs,
   SparkLineChart,
   Tabs,
   TabsList,
@@ -95,6 +100,20 @@ const STATUS: Record<CustomerStatus, { label: string; variant: "success" | "info
   past_due: { label: "Past due", variant: "warning" },
   churned: { label: "Churned", variant: "neutral" },
 };
+
+const INBOX = [
+  { id: "renewal", emoji: "🧾", title: "Copperline renewal", unread: 2 },
+  { id: "sso", emoji: "🔐", title: "SSO for Pixelwright", unread: 0 },
+  { id: "limits", emoji: "📈", title: "Usage limits — Q4", unread: 5 },
+  { id: "refund", emoji: "💸", title: "Refund request #4821", unread: 0 },
+];
+
+const TEAM = [
+  { name: "Priya Nair", initials: "PN", role: "Owner" },
+  { name: "Marcus Webb", initials: "MW", role: "Admin" },
+  { name: "Hana Sato", initials: "HS", role: "Billing" },
+  { name: "Diego Alvarez", initials: "DA", role: "Support" },
+];
 
 const NAV_LABEL: Record<string, string> = {
   overview: "Overview",
@@ -146,6 +165,8 @@ export function AdminConsole() {
 function AdminScreen() {
   const [workspace, setWorkspace] = useState("sweyam");
   const [nav, setNav] = useState("customers");
+  const [sideTab, setSideTab] = useState("console");
+  const [promoOpen, setPromoOpen] = useState(true);
   const [customerList, setCustomerList] = useState(seedCustomers);
   const [addOpen, setAddOpen] = useState(false);
   const [suspendTarget, setSuspendTarget] = useState<Customer | null>(null);
@@ -255,8 +276,22 @@ function AdminScreen() {
     <>
       <AppShell
         density="compact"
+        layout="floating"
         sidebar={
           <Sidebar
+            toggle
+            tabs={
+              <SidebarTabs
+                aria-label="Sidebar sections"
+                value={sideTab}
+                onValueChange={setSideTab}
+                items={[
+                  { value: "console", label: "Console", icon: <LayoutDashboard /> },
+                  { value: "inbox", label: "Inbox", icon: <Inbox /> },
+                  { value: "team", label: "Team", icon: <Users /> },
+                ]}
+              />
+            }
             header={
               <WorkspaceSwitcher
                 value={workspace}
@@ -268,26 +303,66 @@ function AdminScreen() {
                 ]}
               />
             }
+            search={<SidebarSearch placeholder="Quick search" hotkey={false} onOpen={() => setPaletteOpen(true)} />}
             footer={
               <>
+                {promoOpen ? (
+                  <SidebarCard
+                    icon={<Sparkles className="size-5" />}
+                    title="Usage alerts are here"
+                    description="Get pinged before a customer hits their plan limit."
+                    action={<Button size="sm" onClick={() => setNav("usage")}>Set up alerts</Button>}
+                    onDismiss={() => setPromoOpen(false)}
+                  />
+                ) : null}
                 <NavItem icon={<CircleHelp />} label="Help & docs" active={nav === "help"} onClick={() => setNav("help")} />
                 <ScreenUserMenu name="Priya Nair" email="priya@sweyam.cloud" />
               </>
             }
           >
-            <NavSection>
-              <NavItem icon={<LayoutDashboard />} label="Overview" active={nav === "overview"} onClick={() => setNav("overview")} />
-              <NavItem icon={<Users />} label="Customers" meta="1,284" active={nav === "customers"} onClick={() => setNav("customers")} />
-              <NavItem icon={<CreditCard />} label="Subscriptions" active={nav === "subscriptions"} onClick={() => setNav("subscriptions")} />
-              <NavItem icon={<FileText />} label="Invoices" meta="3" active={nav === "invoices"} onClick={() => setNav("invoices")} />
-              <NavItem icon={<Gauge />} label="Usage" active={nav === "usage"} onClick={() => setNav("usage")} />
-              <NavItem icon={<Activity />} label="Events" active={nav === "events"} onClick={() => setNav("events")} />
-            </NavSection>
-            <NavSection title="Configure">
-              <NavItem icon={<Building2 />} label="Team" active={nav === "team"} onClick={() => setNav("team")} />
-              <NavItem icon={<KeyRound />} label="API keys" active={nav === "keys"} onClick={() => setNav("keys")} />
-              <NavItem icon={<Settings />} label="Settings" active={nav === "settings"} onClick={() => setNav("settings")} />
-            </NavSection>
+            {sideTab === "console" ? (
+              <>
+                <NavSection>
+                  <NavItem icon={<LayoutDashboard />} label="Overview" active={nav === "overview"} onClick={() => setNav("overview")} />
+                  <NavItem icon={<Users />} label="Customers" meta="1,284" active={nav === "customers"} onClick={() => setNav("customers")} />
+                  <NavItem icon={<CreditCard />} label="Subscriptions" active={nav === "subscriptions"} onClick={() => setNav("subscriptions")} />
+                  <NavItem icon={<FileText />} label="Invoices" meta="3" active={nav === "invoices"} onClick={() => setNav("invoices")} />
+                  <NavItem icon={<Gauge />} label="Usage" active={nav === "usage"} onClick={() => setNav("usage")} />
+                  <NavItem icon={<Activity />} label="Events" active={nav === "events"} onClick={() => setNav("events")} />
+                </NavSection>
+                <NavSection title="Configure" collapsible tree>
+                  <NavItem icon={<Building2 />} label="Team" active={nav === "team"} onClick={() => setNav("team")} />
+                  <NavItem icon={<KeyRound />} label="API keys" meta={<span className="text-accent-text">New</span>} active={nav === "keys"} onClick={() => setNav("keys")} />
+                  <NavItem icon={<Settings />} label="Settings" active={nav === "settings"} onClick={() => setNav("settings")} />
+                </NavSection>
+              </>
+            ) : sideTab === "inbox" ? (
+              <NavSection title="Conversations" collapsible>
+                {INBOX.map((thread) => (
+                  <NavItem
+                    key={thread.id}
+                    icon={<span aria-hidden className="grid size-4 place-items-center text-body-sm">{thread.emoji}</span>}
+                    label={thread.title}
+                    meta={thread.unread ? String(thread.unread) : undefined}
+                    active={nav === `inbox-${thread.id}`}
+                    onClick={() => setNav(`inbox-${thread.id}`)}
+                  />
+                ))}
+              </NavSection>
+            ) : (
+              <NavSection title="Admins" collapsible tree>
+                {TEAM.map((person) => (
+                  <NavItem
+                    key={person.name}
+                    icon={<Avatar size="xs"><AvatarFallback className="text-[0.5rem]">{person.initials}</AvatarFallback></Avatar>}
+                    label={person.name}
+                    meta={person.role}
+                    active={nav === `team-${person.initials}`}
+                    onClick={() => setNav(`team-${person.initials}`)}
+                  />
+                ))}
+              </NavSection>
+            )}
           </Sidebar>
         }
         topbar={

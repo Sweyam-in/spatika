@@ -52,6 +52,7 @@ and `useIsMobile` / `useBreakpoint`. Guide: https://spatika.sweyam.com/customize
 | Need | Component |
 |---|---|
 | Application frame | `AppShell` + `Sidebar` / `NavSection` / `NavItem` / `TopBar` |
+| Board-style sidebar (tabs, quick search, folding sections, promo card) | `Sidebar` `tabs` / `search` / `toggle` + `SidebarTabs`, `SidebarSearch`, `SidebarCard`; `AppShell layout="floating"` |
 | Workspace + account menus | `WorkspaceSwitcher`, `UserMenu` |
 | ⌘K palette | `SearchTrigger` + `CommandPalette` |
 | Page title block | `PageHeader` |

@@ -642,9 +642,9 @@
    },
    {
     "name": "layout",
-    "type": "\"inset\" | \"flush\"",
+    "type": "\"inset\" | \"flush\" | \"floating\"",
     "optional": true,
-    "description": "`inset` — content sits on a raised panel beside the sidebar (the Spatika default).\n`flush` — sidebar and content share the canvas, separated by a hairline.",
+    "description": "`inset` — content sits on a raised panel beside the sidebar (the Spatika default).\n`flush` — sidebar and content share the canvas, separated by a hairline.\n`floating` — the sidebar is a rounded panel hovering beside the content (Board style).",
     "default": "\"inset\""
    },
    {
@@ -10178,7 +10178,7 @@
     "name": "action",
     "type": "React.ReactNode",
     "optional": true,
-    "description": "Trailing action on the section title (add, filter)."
+    "description": "Trailing action on the section title (add, filter). Not shown on collapsible sections."
    },
    {
     "name": "className",
@@ -10187,10 +10187,43 @@
     "description": ""
    },
    {
+    "name": "collapsible",
+    "type": "boolean",
+    "optional": true,
+    "description": "The title becomes a button that folds the section away.",
+    "default": "false"
+   },
+   {
+    "name": "defaultOpen",
+    "type": "boolean",
+    "optional": true,
+    "description": "Initial state of a collapsible section.",
+    "default": "true"
+   },
+   {
+    "name": "onOpenChange",
+    "type": "((open: boolean) => void)",
+    "optional": true,
+    "description": ""
+   },
+   {
+    "name": "open",
+    "type": "boolean",
+    "optional": true,
+    "description": ""
+   },
+   {
     "name": "title",
     "type": "React.ReactNode",
     "optional": true,
     "description": ""
+   },
+   {
+    "name": "tree",
+    "type": "boolean",
+    "optional": true,
+    "description": "Hang the rows off a hairline guide, like a file tree.",
+    "default": "false"
    }
   ]
  },
@@ -14140,6 +14173,13 @@
     "description": ""
    },
    {
+    "name": "activeStyle",
+    "type": "\"solid\" | \"raised\"",
+    "optional": true,
+    "description": "How the current page is marked. `solid` (default) — an accent pill with white text, as in Board.\n`raised` — a white pill with an accent rail, quieter for dense consoles.",
+    "default": "\"solid\""
+   },
+   {
     "name": "aria-label",
     "type": "string",
     "optional": true,
@@ -14156,13 +14196,148 @@
     "name": "footer",
     "type": "React.ReactNode",
     "optional": true,
-    "description": "Bottom slot — `UserMenu`, help, settings."
+    "description": "Bottom slot — `SidebarCard`, `UserMenu`, help, settings."
    },
    {
     "name": "header",
     "type": "React.ReactNode",
     "optional": true,
-    "description": "Top slot — `WorkspaceSwitcher` or a brand mark."
+    "description": "Top slot — `WorkspaceSwitcher`, `UserMenu` or a brand mark. Shares its row with the collapse toggle."
+   },
+   {
+    "name": "search",
+    "type": "React.ReactNode",
+    "optional": true,
+    "description": "Below the header — usually `SidebarSearch`."
+   },
+   {
+    "name": "tabs",
+    "type": "React.ReactNode",
+    "optional": true,
+    "description": "Above the header — usually `SidebarTabs` to switch between navigation sets. Hidden in the collapsed rail."
+   },
+   {
+    "name": "toggle",
+    "type": "boolean",
+    "optional": true,
+    "description": "Show a collapse toggle beside the header (above it in the collapsed rail).",
+    "default": "false"
+   }
+  ]
+ },
+ "SidebarCard": {
+  "description": "A notice pinned above the sidebar footer — an upgrade, a trial, a new feature. Hidden in the collapsed rail.",
+  "props": [
+   {
+    "name": "title",
+    "type": "React.ReactNode",
+    "optional": false,
+    "description": ""
+   },
+   {
+    "name": "action",
+    "type": "React.ReactNode",
+    "optional": true,
+    "description": "Usually one `Button`."
+   },
+   {
+    "name": "className",
+    "type": "string",
+    "optional": true,
+    "description": ""
+   },
+   {
+    "name": "description",
+    "type": "React.ReactNode",
+    "optional": true,
+    "description": ""
+   },
+   {
+    "name": "icon",
+    "type": "React.ReactNode",
+    "optional": true,
+    "description": "Leading artwork or icon."
+   },
+   {
+    "name": "onDismiss",
+    "type": "(() => void)",
+    "optional": true,
+    "description": "Shows a dismiss button."
+   }
+  ]
+ },
+ "SidebarSearch": {
+  "description": "Board's \"Quick Search\" row for the `Sidebar` `search` slot: a sunken pill with the ⌘K hint that\nfolds to a round search button in the collapsed rail.",
+  "extends": [
+   "HTML attributes"
+  ],
+  "props": [
+   {
+    "name": "onOpen",
+    "type": "() => void",
+    "optional": false,
+    "description": "Opens the palette. Also fired by the ⌘K / Ctrl+K hotkey when `hotkey` is on."
+   },
+   {
+    "name": "hotkey",
+    "type": "boolean",
+    "optional": true,
+    "description": "",
+    "default": "true"
+   },
+   {
+    "name": "placeholder",
+    "type": "string",
+    "optional": true,
+    "description": "",
+    "default": "\"Quick search\""
+   }
+  ]
+ },
+ "SidebarTabs": {
+  "description": "Icon tabs for the `Sidebar` `tabs` slot — switch between navigation sets (Home, Chat, Team).\nThe current tab widens to show its name; the others stay icons. Arrow keys move between tabs.",
+  "props": [
+   {
+    "name": "items",
+    "type": "SidebarTab[]",
+    "optional": false,
+    "description": ""
+   },
+   {
+    "name": "onValueChange",
+    "type": "(value: string) => void",
+    "optional": false,
+    "description": ""
+   },
+   {
+    "name": "value",
+    "type": "string",
+    "optional": false,
+    "description": ""
+   },
+   {
+    "name": "aria-label",
+    "type": "string",
+    "optional": true,
+    "description": "Names the tab row for assistive tech.",
+    "default": "\"Sections\""
+   },
+   {
+    "name": "className",
+    "type": "string",
+    "optional": true,
+    "description": ""
+   }
+  ]
+ },
+ "SidebarToggle": {
+  "description": "Collapses the sidebar to its icon rail (opens the sheet on small screens). Renders nothing outside an `AppShell`.",
+  "props": [
+   {
+    "name": "className",
+    "type": "string",
+    "optional": true,
+    "description": ""
    }
   ]
  },
