@@ -213,7 +213,7 @@ const DropdownMenuContent = React.forwardRef<
           data-state="open"
           data-side={position?.side ?? side}
           className={cn(
-            "spk-overlay spk-animate-pop max-h-[min(24rem,var(--dropdown-available-height,24rem))] min-w-[10rem] overflow-x-hidden overflow-y-auto p-1 outline-none",
+            "spk-overlay spk-animate-pop max-h-[min(24rem,var(--dropdown-available-height,24rem))] min-w-[10rem] overflow-x-hidden overflow-y-auto spk-overlay--menu outline-none",
             className,
           )}
           {...props}
@@ -657,7 +657,7 @@ const DropdownMenuSubContent = React.forwardRef<
       data-state="open"
       data-side={position?.side ?? "right"}
       className={cn(
-        "spk-overlay spk-animate-pop min-w-[10rem] overflow-hidden p-1 outline-none",
+        "spk-overlay spk-overlay--menu spk-animate-pop min-w-[10rem] overflow-hidden outline-none",
         className,
       )}
       {...props}

@@ -73,7 +73,7 @@ function Menu({
         tabIndex={-1}
         data-slot="menu"
         onKeyDown={handleKeyDown}
-        className="spk-overlay spk-animate-pop min-w-40 overflow-hidden p-1 outline-none"
+        className="spk-overlay spk-overlay--menu spk-animate-pop min-w-40 overflow-hidden outline-none"
         style={{
           position: "fixed",
           top: position?.top ?? 0,

@@ -31,7 +31,7 @@ describe("utilities", () => {
   it("maps type, radius and shadow scales onto Spatika tokens", () => {
     expect(css("text-title-2")).toContain("font-size: var(--spk-text-title-2);");
     expect(css("rounded-lg")).toContain("border-radius: var(--spk-radius-sm);");
-    expect(css("shadow-md")).toContain("--spk-u-shadow: var(--spk-shadow-md);");
+    expect(css("shadow-md")).toContain("--spk-u-shadow: var(--spk-elevation-overlay);");
   });
 
   it("ignores anything that is not a utility", () => {

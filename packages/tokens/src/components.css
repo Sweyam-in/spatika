@@ -21,7 +21,7 @@
     height: var(--spk-btn-h);
     padding: 0 var(--spk-btn-px);
     border: 1px solid transparent;
-    border-radius: var(--spk-radius-sm);
+    border-radius: var(--spk-radius-control);
     font-family: inherit;
     font-size: var(--spk-text-body-sm);
     font-weight: 500;
@@ -159,7 +159,7 @@
 
   .spk-btn--destructive {
     background: var(--spk-danger-gradient);
-    color: #ffffff;
+    color: var(--spk-accent-fg);
     box-shadow:
       inset 0 1px 0 0 rgb(255 255 255 / 0.2),
       inset 0 0 0 1px color-mix(in oklab, var(--spk-danger) 84%, black),
@@ -330,7 +330,7 @@
     height: var(--spk-control-h);
     padding: 0 var(--spk-control-px);
     border: 1px solid var(--spk-control-border);
-    border-radius: var(--spk-radius-sm);
+    border-radius: var(--spk-radius-control);
     background:
       linear-gradient(
         180deg,
@@ -668,8 +668,8 @@
     background:
       linear-gradient(
         180deg,
-        #ffffff,
-        color-mix(in srgb, #ffffff 82%, var(--spk-surface-sunken))
+        var(--spk-knob),
+        color-mix(in srgb, var(--spk-knob) 82%, var(--spk-surface-sunken))
       );
     box-shadow:
       0 1px 2px hsl(var(--spk-shadow-color) / 0.2),
@@ -742,8 +742,8 @@
     background:
       linear-gradient(
         180deg,
-        #ffffff,
-        color-mix(in srgb, #ffffff 84%, var(--spk-surface-sunken))
+        var(--spk-knob),
+        color-mix(in srgb, var(--spk-knob) 84%, var(--spk-surface-sunken))
       );
     box-shadow: var(--spk-shadow-sm), inset 0 1px 0 rgba(255, 255, 255, 0.72);
     pointer-events: none;
@@ -789,7 +789,7 @@
     gap: 0.25rem;
     width: fit-content;
     height: 1.375rem;
-    padding: 0 0.375rem;
+    padding: 0 calc(var(--spk-chip-px) - 0.125rem);
     overflow: hidden;
     border: 1px solid transparent;
     border-radius: var(--spk-radius-chip);
@@ -853,7 +853,7 @@
 
   .spk-badge--danger-solid {
     background: var(--spk-danger);
-    color: #ffffff;
+    color: var(--spk-accent-fg);
   }
 
   .spk-badge--info {
@@ -995,7 +995,7 @@
     display: inline-flex;
     gap: 2px;
     padding: 2px;
-    border-radius: var(--spk-radius-sm);
+    border-radius: var(--spk-radius-control);
     background: color-mix(in oklab, var(--spk-surface-sunken) 55%, var(--spk-surface-subtle));
   }
 
@@ -1727,7 +1727,7 @@
     display: flex;
     gap: 0.625rem;
     width: 100%;
-    padding: 0.75rem 0.875rem;
+    padding: var(--spk-tile-py) var(--spk-tile-px);
     border: 1px solid var(--spk-border);
     border-radius: var(--spk-radius-tile);
     background: var(--spk-surface);
@@ -1821,8 +1821,11 @@
     overflow-y: auto;
     overscroll-behavior: contain;
     transform: translate(-50%, -50%);
+    display: grid;
+    gap: var(--spk-modal-gap);
+    padding: var(--spk-modal-p);
     border: 1px solid var(--spk-border);
-    border-radius: var(--spk-radius-lg);
+    border-radius: var(--spk-radius-modal);
     background:
       linear-gradient(
         180deg,
@@ -1830,7 +1833,7 @@
         var(--spk-surface-overlay)
       );
     color: var(--spk-text-primary);
-    box-shadow: var(--spk-shadow-xl), var(--spk-facet);
+    box-shadow: var(--spk-elevation-modal), var(--spk-facet);
     outline: none;
     animation: spk-dialog-in var(--spk-duration-slow) var(--spk-ease-enter) both;
   }
@@ -1853,8 +1856,8 @@
       max-height: 92dvh;
       transform: none;
       border-bottom: 0;
-      border-radius: var(--spk-radius-lg) var(--spk-radius-lg) 0 0;
-      padding-bottom: max(1.25rem, env(safe-area-inset-bottom));
+      border-radius: var(--spk-radius-modal) var(--spk-radius-modal) 0 0;
+      padding-bottom: max(var(--spk-modal-p), env(safe-area-inset-bottom));
       animation: spk-sheet-in-bottom var(--spk-duration-slower) var(--spk-ease-enter) both;
     }
 
@@ -1892,7 +1895,7 @@
     background: var(--spk-surface-overlay);
     color: var(--spk-text-primary);
     border: 0 solid var(--spk-border);
-    box-shadow: var(--spk-shadow-xl);
+    box-shadow: var(--spk-elevation-modal);
     outline: none;
     overflow-y: auto;
     overscroll-behavior: contain;
@@ -1919,7 +1922,7 @@
     top: 0;
     max-height: 90dvh;
     border-bottom-width: 1px;
-    border-radius: 0 0 var(--spk-radius-lg) var(--spk-radius-lg);
+    border-radius: 0 0 var(--spk-radius-modal) var(--spk-radius-modal);
     animation: spk-sheet-in-top var(--spk-duration-slower) var(--spk-ease-enter) both;
   }
 
@@ -1928,7 +1931,7 @@
     bottom: 0;
     max-height: 90dvh;
     border-top-width: 1px;
-    border-radius: var(--spk-radius-lg) var(--spk-radius-lg) 0 0;
+    border-radius: var(--spk-radius-modal) var(--spk-radius-modal) 0 0;
     padding-bottom: env(safe-area-inset-bottom);
     animation: spk-sheet-in-bottom var(--spk-duration-slower) var(--spk-ease-enter) both;
   }
@@ -1946,7 +1949,7 @@
     background: var(--spk-surface-overlay);
     color: var(--spk-text-primary);
     font-size: var(--spk-text-body);
-    box-shadow: var(--spk-shadow-lg);
+    box-shadow: var(--spk-elevation-overlay);
     transform: translateY(-200%);
     transition: transform var(--spk-motion-hover);
   }
@@ -1954,7 +1957,7 @@
   .spk-skip-link:focus {
     transform: none;
     outline: none;
-    box-shadow: var(--spk-shadow-lg), var(--spk-focus-ring);
+    box-shadow: var(--spk-elevation-overlay), var(--spk-focus-ring);
   }
 
   .spk-app-shell {
@@ -2174,7 +2177,7 @@
     font-size: var(--spk-text-caption);
     font-weight: 500;
     line-height: 1.35;
-    box-shadow: var(--spk-shadow-md);
+    box-shadow: var(--spk-elevation-overlay);
     pointer-events: none;
     animation: spk-fade-in var(--spk-duration-fast) var(--spk-ease-standard) both;
   }

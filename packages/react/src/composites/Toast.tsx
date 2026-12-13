@@ -128,7 +128,7 @@ export function Toaster({ children, className, position = "bottom-right" }: Toas
               data-tone={tone}
               // The persistent section is the polite live region; only danger interrupts.
               role={tone === "danger" ? "alert" : undefined}
-              className="spk-overlay spk-animate-toast pointer-events-auto flex items-start gap-2.5 p-3"
+              className="spk-overlay spk-overlay--content spk-animate-toast pointer-events-auto flex items-start gap-2.5"
             >
               {toneIcon[tone] ? <span className="mt-0.5 shrink-0">{toneIcon[tone]}</span> : null}
               <div className="min-w-0 flex-1">

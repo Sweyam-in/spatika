@@ -168,7 +168,7 @@ export function CoverHero({
                   aria-label={backLabel}
                   data-cover-ink={scene.headerInk}
                   className={cn(
-                    "cover-floating-shell flex items-center gap-1 px-3 py-1.5 text-xs font-semibold transition-colors active:scale-[0.96]",
+                    "cover-floating-shell flex items-center gap-1 px-3 py-1.5 text-caption font-semibold transition-colors active:scale-[0.96]",
                     onDarkCover ? "text-white hover:bg-black/60" : "text-zinc-900 hover:bg-white/90",
                   )}
                 >
@@ -263,7 +263,7 @@ export function CoverHero({
                             width: "var(--story-avatar-size)",
                             height: "var(--story-avatar-size)",
                           }}
-                          className="relative z-0 flex items-center justify-center rounded-full border-[3px] border-white bg-zinc-900/80 text-base font-semibold text-white dark:border-white/30"
+                          className="relative z-0 flex items-center justify-center rounded-full border-[3px] border-white bg-zinc-900/80 text-body-lg font-semibold text-white dark:border-white/30"
                         >
                           +{extra}
                         </span>
@@ -317,7 +317,7 @@ export function CoverHero({
                             </dt>
                             <dd
                               className={cn(
-                                "truncate text-[11px] font-bold sm:text-xs",
+                                "truncate text-[11px] font-bold sm:text-caption",
                                 coverTitleClass(scene.headerInk),
                                 fact.muted && "opacity-60",
                               )}

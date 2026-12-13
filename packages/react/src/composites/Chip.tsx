@@ -13,11 +13,11 @@ const chipVariants = cva(
     variants: {
       variant: {
         /** Pill filter toggle. */
-        filter: "h-7 rounded-full px-2.5 text-body-sm",
+        filter: "h-[var(--spk-control-h-sm)] rounded-full px-2.5 text-body-sm",
         /** Settings preference toggle. */
-        preference: "h-8 rounded-[var(--spk-radius-sm)] px-3 text-body-sm",
+        preference: "h-[var(--spk-control-h)] rounded-[var(--spk-radius-control)] px-3 text-body-sm",
         /** Layout mode (grid / list). */
-        layout: "h-[var(--spk-control-h)] rounded-[var(--spk-radius-sm)] px-3 text-body",
+        layout: "h-[var(--spk-control-h)] rounded-[var(--spk-radius-control)] px-3 text-body",
       },
       active: {
         true: "border-accent-border bg-accent-muted text-accent-text",

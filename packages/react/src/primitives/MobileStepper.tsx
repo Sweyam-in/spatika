@@ -36,7 +36,7 @@ function MobileStepper({
       {backButton}
       <div className="min-w-0 flex-1">
         {variant === "text" ? (
-          <p className="text-center text-xs font-bold text-muted-foreground">
+          <p className="text-center text-caption font-bold text-muted-foreground">
             {activeStep + 1} / {steps}
           </p>
         ) : variant === "progress" ? (

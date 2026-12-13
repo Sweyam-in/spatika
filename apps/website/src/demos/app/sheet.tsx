@@ -3,6 +3,7 @@ import {
   FormField,
   Input,
   Sheet,
+  SheetBody,
   SheetContent,
   SheetDescription,
   SheetFooter,
@@ -22,14 +23,14 @@ export default function Demo() {
           <SheetTitle>Edit customer</SheetTitle>
           <SheetDescription>Changes apply to every open invoice.</SheetDescription>
         </SheetHeader>
-        <div className="grid gap-4 p-5">
+        <SheetBody>
           <FormField label="Company">
             <Input defaultValue="Copperline" />
           </FormField>
           <FormField label="Billing email">
             <Input type="email" defaultValue="ap@copperline.io" />
           </FormField>
-        </div>
+        </SheetBody>
         <SheetFooter>
           <Button>Save changes</Button>
         </SheetFooter>

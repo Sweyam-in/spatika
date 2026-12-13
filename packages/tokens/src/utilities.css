@@ -1487,6 +1487,9 @@
   .place-items-center {
     place-items: center;
   }
+  .content-start {
+    align-content: flex-start;
+  }
   .items-baseline {
     align-items: baseline;
   }
@@ -1662,7 +1665,7 @@
     overflow-y: auto;
   }
   .rounded {
-    border-radius: 0.25rem;
+    border-radius: var(--spk-radius-xs);
   }
   .rounded-2xl {
     border-radius: var(--spk-radius-md);
@@ -1678,6 +1681,9 @@
   }
   .rounded-\[var\(--spk-radius-card\)\] {
     border-radius: var(--spk-radius-card);
+  }
+  .rounded-\[var\(--spk-radius-control\)\] {
+    border-radius: var(--spk-radius-control);
   }
   .rounded-\[var\(--spk-radius-lg\)\] {
     border-radius: var(--spk-radius-lg);
@@ -2154,9 +2160,6 @@
   .p-1 {
     padding: calc(0.25rem * 1);
   }
-  .p-1\.5 {
-    padding: calc(0.25rem * 1.5);
-  }
   .p-2 {
     padding: calc(0.25rem * 2);
   }
@@ -2226,6 +2229,9 @@
   .px-\[var\(--spk-card-p\)\] {
     padding-inline: var(--spk-card-p);
   }
+  .px-\[var\(--spk-modal-p\)\] {
+    padding-inline: var(--spk-modal-p);
+  }
   .py-0 {
     padding-block: calc(0.25rem * 0);
   }
@@ -2271,6 +2277,9 @@
   .py-14 {
     padding-block: calc(0.25rem * 14);
   }
+  .py-\[var\(--spk-card-header-py\)\] {
+    padding-block: var(--spk-card-header-py);
+  }
   .pt-0 {
     padding-top: calc(0.25rem * 0);
   }
@@ -2295,14 +2304,14 @@
   .pt-3\.5 {
     padding-top: calc(0.25rem * 3.5);
   }
-  .pt-5 {
-    padding-top: calc(0.25rem * 5);
-  }
   .pt-6 {
     padding-top: calc(0.25rem * 6);
   }
   .pt-28 {
     padding-top: calc(0.25rem * 28);
+  }
+  .pt-\[var\(--spk-modal-p\)\] {
+    padding-top: var(--spk-modal-p);
   }
   .pr-0 {
     padding-right: calc(0.25rem * 0);
@@ -2457,10 +2466,6 @@
     font-size: 1.875rem;
     line-height: var(--spk-u-leading, calc(2.25 / 1.875));
   }
-  .text-base {
-    font-size: 1rem;
-    line-height: var(--spk-u-leading, calc(1.5 / 1));
-  }
   .text-body {
     font-size: var(--spk-text-body);
     line-height: var(--spk-u-leading, var(--spk-text-body-lh));
@@ -2478,16 +2483,16 @@
     line-height: var(--spk-u-leading, calc(1.75 / 1.125));
   }
   .text-sm {
-    font-size: 0.875rem;
-    line-height: var(--spk-u-leading, calc(1.25 / 0.875));
+    font-size: var(--spk-text-body);
+    line-height: var(--spk-u-leading, var(--spk-text-body-lh));
   }
   .text-xl {
     font-size: 1.25rem;
     line-height: var(--spk-u-leading, calc(1.75 / 1.25));
   }
   .text-xs {
-    font-size: 0.75rem;
-    line-height: var(--spk-u-leading, calc(1 / 0.75));
+    font-size: var(--spk-text-caption);
+    line-height: var(--spk-u-leading, var(--spk-text-caption-lh));
   }
   .text-\[0\.625rem\] {
     font-size: 0.625rem;
@@ -2794,11 +2799,11 @@
     opacity: 100%;
   }
   .shadow {
-    --spk-u-shadow: var(--spk-shadow-sm);
+    --spk-u-shadow: var(--spk-elevation-card);
     box-shadow: var(--spk-u-inset-shadow), var(--spk-u-inset-ring-shadow), var(--spk-u-ring-offset-shadow), var(--spk-u-ring-shadow), var(--spk-u-shadow);
   }
   .shadow-2xl {
-    --spk-u-shadow: var(--spk-shadow-xl);
+    --spk-u-shadow: var(--spk-elevation-modal);
     box-shadow: var(--spk-u-inset-shadow), var(--spk-u-inset-ring-shadow), var(--spk-u-ring-offset-shadow), var(--spk-u-ring-shadow), var(--spk-u-shadow);
   }
   .shadow-\[inset_2px_0_0_var\(--spk-accent\)\] {
@@ -2810,11 +2815,11 @@
     box-shadow: var(--spk-u-inset-shadow), var(--spk-u-inset-ring-shadow), var(--spk-u-ring-offset-shadow), var(--spk-u-ring-shadow), var(--spk-u-shadow);
   }
   .shadow-lg {
-    --spk-u-shadow: var(--spk-shadow-lg);
+    --spk-u-shadow: var(--spk-elevation-overlay);
     box-shadow: var(--spk-u-inset-shadow), var(--spk-u-inset-ring-shadow), var(--spk-u-ring-offset-shadow), var(--spk-u-ring-shadow), var(--spk-u-shadow);
   }
   .shadow-md {
-    --spk-u-shadow: var(--spk-shadow-md);
+    --spk-u-shadow: var(--spk-elevation-overlay);
     box-shadow: var(--spk-u-inset-shadow), var(--spk-u-inset-ring-shadow), var(--spk-u-ring-offset-shadow), var(--spk-u-ring-shadow), var(--spk-u-shadow);
   }
   .shadow-none {
@@ -2826,11 +2831,11 @@
     box-shadow: var(--spk-u-inset-shadow), var(--spk-u-inset-ring-shadow), var(--spk-u-ring-offset-shadow), var(--spk-u-ring-shadow), var(--spk-u-shadow) !important;
   }
   .shadow-sm {
-    --spk-u-shadow: var(--spk-shadow-sm);
+    --spk-u-shadow: var(--spk-elevation-card);
     box-shadow: var(--spk-u-inset-shadow), var(--spk-u-inset-ring-shadow), var(--spk-u-ring-offset-shadow), var(--spk-u-ring-shadow), var(--spk-u-shadow);
   }
   .shadow-xl {
-    --spk-u-shadow: var(--spk-shadow-lg);
+    --spk-u-shadow: var(--spk-elevation-modal);
     box-shadow: var(--spk-u-inset-shadow), var(--spk-u-inset-ring-shadow), var(--spk-u-ring-offset-shadow), var(--spk-u-ring-shadow), var(--spk-u-shadow);
   }
   .shadow-xs {
@@ -3086,7 +3091,7 @@
   }
   @media (hover: hover) {
     .group-hover\:shadow-md:is(:where(.group):hover *) {
-      --spk-u-shadow: var(--spk-shadow-md);
+      --spk-u-shadow: var(--spk-elevation-overlay);
       box-shadow: var(--spk-u-inset-shadow), var(--spk-u-inset-ring-shadow), var(--spk-u-ring-offset-shadow), var(--spk-u-ring-shadow), var(--spk-u-shadow);
     }
   }
@@ -3307,13 +3312,13 @@
   }
   @media (hover: hover) {
     .hover\:shadow-lg:hover {
-      --spk-u-shadow: var(--spk-shadow-lg);
+      --spk-u-shadow: var(--spk-elevation-overlay);
       box-shadow: var(--spk-u-inset-shadow), var(--spk-u-inset-ring-shadow), var(--spk-u-ring-offset-shadow), var(--spk-u-ring-shadow), var(--spk-u-shadow);
     }
   }
   @media (hover: hover) {
     .hover\:shadow-md:hover {
-      --spk-u-shadow: var(--spk-shadow-md);
+      --spk-u-shadow: var(--spk-elevation-overlay);
       box-shadow: var(--spk-u-inset-shadow), var(--spk-u-inset-ring-shadow), var(--spk-u-ring-offset-shadow), var(--spk-u-ring-shadow), var(--spk-u-shadow);
     }
   }
@@ -3779,11 +3784,6 @@
     }
   }
   @media (width >= 40rem) {
-    .sm\:p-6 {
-      padding: calc(0.25rem * 6);
-    }
-  }
-  @media (width >= 40rem) {
     .sm\:px-2 {
       padding-inline: calc(0.25rem * 2);
     }
@@ -3852,6 +3852,13 @@
     }
   }
   @media (width >= 40rem) {
+    .sm\:text-caption {
+      font-size: var(--spk-text-caption);
+      line-height: var(--spk-u-leading, var(--spk-text-caption-lh));
+      letter-spacing: var(--spk-u-tracking, var(--spk-tracking-caption));
+    }
+  }
+  @media (width >= 40rem) {
     .sm\:text-2xl {
       font-size: 1.5rem;
       line-height: var(--spk-u-leading, calc(2 / 1.5));
@@ -3864,15 +3871,9 @@
     }
   }
   @media (width >= 40rem) {
-    .sm\:text-base {
-      font-size: 1rem;
-      line-height: var(--spk-u-leading, calc(1.5 / 1));
-    }
-  }
-  @media (width >= 40rem) {
-    .sm\:text-xs {
-      font-size: 0.75rem;
-      line-height: var(--spk-u-leading, calc(1 / 0.75));
+    .sm\:text-body-lg {
+      font-size: var(--spk-text-body-lg);
+      line-height: var(--spk-u-leading, var(--spk-text-body-lg-lh));
     }
   }
   @media (width >= 40rem) {

@@ -233,7 +233,7 @@ const PopoverContent = React.forwardRef<
           data-state="open"
           data-side={position?.side ?? side}
           className={cn(
-            "spk-overlay spk-animate-pop w-72 p-3 outline-none",
+            "spk-overlay spk-overlay--content spk-animate-pop w-72 outline-none",
             className,
           )}
           {...props}

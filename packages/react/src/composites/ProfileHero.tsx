@@ -160,12 +160,12 @@ export function ProfileHero({
                   {statusBadges}
                 </div>
                 {alias ? (
-                  <p className={cn("mt-0.5 truncate text-sm font-medium", coverMutedClass(ink))}>
+                  <p className={cn("mt-0.5 truncate text-body font-medium", coverMutedClass(ink))}>
                     {alias}
                   </p>
                 ) : null}
                 {metaLines ? (
-                  <div className={cn("mt-2 space-y-1 text-sm", coverMutedClass(ink))}>{metaLines}</div>
+                  <div className={cn("mt-2 space-y-1 text-body", coverMutedClass(ink))}>{metaLines}</div>
                 ) : null}
                 {stats ? <div className="mt-3">{stats}</div> : null}
                 {tags ? <div className="profile-identity__tags">{tags}</div> : null}

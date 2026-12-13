@@ -133,7 +133,7 @@ const AlertDialogContent = React.forwardRef<
         data-slot="alert-dialog-content"
         data-state="open"
         tabIndex={-1}
-        className={cn("spk-dialog grid gap-4 p-5 sm:max-w-[28rem] sm:p-6", className)}
+        className={cn("spk-dialog sm:max-w-[28rem]", className)}
         {...props}
         style={fixedLayerStyle(OVERLAY_Z_INDEX.modal, style)}
       >

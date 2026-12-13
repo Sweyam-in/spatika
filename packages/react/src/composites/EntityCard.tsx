@@ -58,7 +58,7 @@ export function EntityCardTitle({ className, ...props }: EntityCardTitleProps) {
     <p
       data-slot="entity-card-title"
       className={cn(
-        "truncate text-sm font-semibold text-foreground sm:text-[15px]",
+        "truncate text-body font-semibold text-foreground sm:text-[15px]",
         className,
       )}
       {...props}
@@ -74,7 +74,7 @@ export function EntityCardMeta({ className, ...props }: EntityCardMetaProps) {
     <p
       data-slot="entity-card-meta"
       className={cn(
-        "mt-0.5 line-clamp-2 text-xs text-muted-foreground sm:text-[13px]",
+        "mt-0.5 line-clamp-2 text-caption text-muted-foreground sm:text-[13px]",
         className,
       )}
       {...props}

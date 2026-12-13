@@ -92,7 +92,7 @@ export function Panel({
       {...props}
     >
       {title || actions ? (
-        <header className="flex min-h-12 items-center justify-between gap-3 border-b border-line-subtle px-[var(--spk-card-p)] py-2.5">
+        <header className="flex min-h-12 items-center justify-between gap-3 border-b border-line-subtle px-[var(--spk-card-p)] py-[var(--spk-card-header-py)]">
           <div className="min-w-0">
             {title ? (
               <h3 id={headingId} className="truncate text-title-3 text-fg">
@@ -106,7 +106,7 @@ export function Panel({
       ) : null}
       <div className={cn("min-w-0 flex-1", !flush && "p-[var(--spk-card-p)]")}>{children}</div>
       {footer ? (
-        <footer className="flex items-center justify-between gap-3 border-t border-line-subtle px-[var(--spk-card-p)] py-2.5 text-body-sm text-fg-secondary">
+        <footer className="flex items-center justify-between gap-3 border-t border-line-subtle px-[var(--spk-card-p)] py-[var(--spk-card-header-py)] text-body-sm text-fg-secondary">
           {footer}
         </footer>
       ) : null}

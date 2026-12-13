@@ -78,7 +78,7 @@ export function PhotoViewer({
         style={{ zIndex: OVERLAY_Z_INDEX.modal }}
       >
         <div className="flex items-center justify-between gap-2 px-3 py-2 text-white">
-          <p className="truncate text-sm font-bold">
+          <p className="truncate text-body font-bold">
             {index + 1} / {items.length}
             {item?.caption ? ` · ${item.caption}` : ""}
           </p>

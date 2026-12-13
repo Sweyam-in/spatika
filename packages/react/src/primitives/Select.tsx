@@ -351,7 +351,7 @@ const SelectContent = React.forwardRef<
       >
         <div
           className={cn(
-            "p-1",
+            "spk-overlay--menu",
             position === "popper" && "w-full min-w-full",
           )}
         >

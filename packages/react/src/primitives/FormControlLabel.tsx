@@ -42,7 +42,7 @@ function FormControlLabel({
       {...props}
     >
       {React.cloneElement(control, { disabled: controlDisabled })}
-      <span className="text-sm font-medium">{label}</span>
+      <span className="text-body font-medium">{label}</span>
     </Label>
   );
 }

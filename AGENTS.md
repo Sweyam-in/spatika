@@ -36,6 +36,7 @@ imports; app colours and fonts go in the plugin's `theme` option. See `packages/
 - Structure pages with `PageSection` / `PageHeader`; reach for a `Card` only when the thing *is* an object
 - Solid surfaces by default — `surface="glass"` only for chrome floating over content or media
 - Set density with `data-density="compact"` (or `<AppShell density>`) instead of resizing controls by hand
+- Size things by role, not by value: `rounded-control` / `rounded-overlay` / `rounded-card` / `rounded-modal`, `shadow-card` / `shadow-overlay` / `shadow-modal`, the type scale (`text-caption`, `text-body`, `text-title-3`) — see DESIGN.md › Roles
 - Numbers people compare get `.spk-numeric` (tables, metrics and charts already do)
 - Animate colour, shadow and transform only
 
@@ -68,7 +69,7 @@ and `useIsMobile` / `useBreakpoint`. Guide: https://spatika.sweyam.com/customize
 | Filters | `FilterSheet` + `ChipGroup`, or `DataTable` `toolbar` |
 | Empty list | `EmptyState` |
 | Titled modal | `Dialog` (bottom sheet on phones) · destructive confirm: `AlertDialog` |
-| Side panel | `Sheet` · mobile drawer: `BottomSheet` |
+| Side panel | `Sheet` (+ `SheetHeader` / `SheetBody` / `SheetFooter`) · mobile drawer: `BottomSheet` |
 | Toast stack | `Toaster` + `useToast` |
 | Mobile navigation | `MobileTabBar` (pass to `AppShell mobileNav`) |
 | Charts | `BarChart`, `LineChart`, `AreaChart`, `SparkLineChart`, `PieChart`, `ChartContainer` from `@spatika/charts` |

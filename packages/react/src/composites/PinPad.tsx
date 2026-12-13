@@ -58,7 +58,7 @@ export function PinPad({
     >
       <div className="space-y-2 text-center">
         <h2 className="text-2xl font-semibold uppercase tracking-tighter text-foreground">{title}</h2>
-        {error ? <p className="text-sm font-bold text-destructive">{error}</p> : null}
+        {error ? <p className="text-body font-bold text-destructive">{error}</p> : null}
       </div>
       <div className="flex gap-3">
         {Array.from({ length }, (_, i) => (

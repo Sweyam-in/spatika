@@ -100,8 +100,8 @@ function ImageListItemBar({
       {...props}
     >
       <div className="min-w-0">
-        <div className="truncate text-sm font-bold">{title}</div>
-        {subtitle ? <div className="truncate text-xs opacity-80">{subtitle}</div> : null}
+        <div className="truncate text-body font-bold">{title}</div>
+        {subtitle ? <div className="truncate text-caption opacity-80">{subtitle}</div> : null}
       </div>
       {actionIcon}
     </div>

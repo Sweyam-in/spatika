@@ -17,8 +17,8 @@ const fabVariants = cva(
         default: "bg-card text-foreground border border-border/50 hover:bg-muted/60",
       },
       size: {
-        sm: "size-10 text-sm",
-        md: "size-14 text-base",
+        sm: "size-10 text-body",
+        md: "size-14 text-body-lg",
         lg: "size-16 text-lg",
       },
     },

@@ -13978,6 +13978,13 @@
    }
   ]
  },
+ "SheetBody": {
+  "description": "Sheet content area. Matches the header and footer inset, so fields line up with the title.",
+  "extends": [
+   "HTML attributes"
+  ],
+  "props": []
+ },
  "SheetClose": {
   "extends": [
    "HTML attributes"

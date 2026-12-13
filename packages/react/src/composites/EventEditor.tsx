@@ -142,7 +142,7 @@ export function EventEditor({
                 autoFocus={!locked}
               />
             </FormField>
-            <label className="flex items-center gap-2 text-sm font-medium">
+            <label className="flex items-center gap-2 text-body font-medium">
               <Checkbox
                 checked={allDay}
                 onCheckedChange={(value) => {

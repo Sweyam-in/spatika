@@ -330,7 +330,7 @@ export function ResourceLegend({
             onClick={() => onToggle(resource.id)}
             aria-pressed={active}
             className={cn(
-              "inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-semibold transition-colors",
+              "inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-caption font-semibold transition-colors",
               active
                 ? "border-border/60 bg-background/80 text-foreground"
                 : "border-transparent bg-muted/30 text-muted-foreground line-through",
@@ -365,18 +365,18 @@ export function EventPopover({
     <Popover onOpenChange={onOpenChange}>
       <PopoverTrigger asChild>{children}</PopoverTrigger>
       <PopoverContent align="start" sideOffset={6} className="w-72 p-3">
-        <p className="text-sm font-bold text-foreground">{event.title}</p>
-        <p className="mt-1 text-xs text-muted-foreground">
+        <p className="text-body font-bold text-foreground">{event.title}</p>
+        <p className="mt-1 text-caption text-muted-foreground">
           {formatDateRange(event.start, event.end, event.allDay)}
         </p>
         {resource ? (
-          <p className="mt-2 inline-flex items-center gap-1.5 text-xs font-semibold text-foreground">
+          <p className="mt-2 inline-flex items-center gap-1.5 text-caption font-semibold text-foreground">
             <span className="size-2 rounded-full" style={eventColorStyle(event.color, "dot")} />
             {resource.title}
           </p>
         ) : null}
         {event.description ? (
-          <p className="mt-2 text-xs leading-relaxed text-muted-foreground">{event.description}</p>
+          <p className="mt-2 text-caption leading-relaxed text-muted-foreground">{event.description}</p>
         ) : null}
       </PopoverContent>
     </Popover>

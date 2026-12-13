@@ -142,6 +142,26 @@
   --spk-section-gap: 2.5rem;
   --spk-touch-min: 2.75rem;
 
+  /* Roles — one value per job, so every component of a kind measures the same.
+   * Recipes and components read these, never raw rem values. Radii nest: an item inside
+   * an overlay is the overlay radius minus the overlay padding, so corners stay concentric. */
+  --spk-item-px: 0.5rem; /* menu rows, options, command items, nav items */
+  --spk-item-py: 0.375rem;
+  --spk-item-gap: 0.5rem;
+  --spk-menu-p: 0.25rem; /* list overlays: menus, selects, comboboxes, command lists */
+  --spk-popover-p: 0.75rem; /* content overlays: popovers, toasts, hover cards */
+  --spk-tile-px: 0.875rem; /* alerts, callouts, stat tiles inside a card */
+  --spk-tile-py: 0.75rem;
+  --spk-chip-px: 0.5rem; /* badges, chips, tags */
+  --spk-card-header-py: 0.625rem; /* Panel / Sheet header and footer bars */
+  --spk-modal-p: 1.5rem; /* dialogs, alert dialogs, sheets */
+  --spk-modal-gap: 1rem;
+  --spk-radius-control: var(--spk-radius-sm); /* buttons, fields, selects, segmented */
+  --spk-radius-item: var(--spk-radius-sm); /* rows inside an overlay or nav */
+  --spk-radius-overlay: var(--spk-radius-md); /* menus, popovers, toasts */
+  --spk-radius-surface: var(--spk-radius-card); /* cards, panels, wells */
+  --spk-radius-modal: var(--spk-radius-lg); /* dialogs, sheets */
+
   /* Layout */
   --spk-page-max: 76rem;
   --spk-page-px: 1rem;
@@ -179,6 +199,12 @@
 
   --font-weight-medium: 500;
   --font-weight-normal: 400;
+}
+
+@media (max-width: 639px) {
+  :root {
+    --spk-modal-p: 1.25rem; /* dialogs become bottom sheets; keep the content wide */
+  }
 }
 
 @media (min-width: 640px) {
@@ -220,6 +246,13 @@
   --spk-card-p: 1rem;
   --spk-stack-gap: 0.75rem;
   --spk-section-gap: 1.75rem;
+  --spk-item-py: 0.25rem;
+  --spk-popover-p: 0.625rem;
+  --spk-tile-px: 0.75rem;
+  --spk-tile-py: 0.625rem;
+  --spk-card-header-py: 0.5rem;
+  --spk-modal-p: 1.25rem;
+  --spk-modal-gap: 0.75rem;
 }
 
 [data-density="comfortable"] {
@@ -243,6 +276,14 @@
   --spk-card-p: 1.5rem;
   --spk-stack-gap: 1.25rem;
   --spk-section-gap: 3rem;
+  --spk-item-px: 0.75rem;
+  --spk-item-py: 0.5rem;
+  --spk-popover-p: 1rem;
+  --spk-tile-px: 1rem;
+  --spk-tile-py: 0.875rem;
+  --spk-card-header-py: 0.75rem;
+  --spk-modal-p: 2rem;
+  --spk-modal-gap: 1.25rem;
 }
 
 /* ─────────────────────────────────────────────────────────────────────────────
@@ -631,6 +672,16 @@
   --spk-shadow-float: 0 1px 0 0 hsl(var(--spk-shadow-color) / calc(0.02 * var(--spk-shadow-strength, 1))),
     0 1px 12px 0 hsl(var(--spk-shadow-color) / calc(0.06 * var(--spk-shadow-strength, 1))),
     0 0 1px 0 hsl(var(--spk-shadow-color) / calc(0.32 * var(--spk-shadow-strength, 1)));
+  /* Elevation roles — three levels and nothing else: resting surfaces, things that float
+   * over content, and modal layers. Components pick a role, never a size. */
+  --spk-elevation-card: var(--spk-shadow-card);
+  --spk-elevation-overlay: var(--spk-shadow-menu);
+  --spk-elevation-modal: var(--spk-shadow-xl);
+  /* Ink over photos and covers: fixed, because the media underneath does not follow the theme. */
+  --spk-media-ink-light: #f8fafc;
+  --spk-media-ink-dark: #18181b;
+  /* Switch and slider knobs stay white in every theme: a physical part, not a surface. */
+  --spk-knob: #ffffff;
   /* Hairline inner stroke: what makes controls read as tactile, not flat. */
   --spk-edge: inset 0 0 0 0.5px hsl(var(--spk-shadow-color) / 0.1);
 

@@ -118,7 +118,7 @@ export function EntityMediaCard({
           <div className="min-w-0">
             <h3 className="truncate font-bold tracking-tight group-hover:text-primary">{title}</h3>
             {subtitle ? (
-              <p className="truncate text-xs font-medium text-muted-foreground">{subtitle}</p>
+              <p className="truncate text-caption font-medium text-muted-foreground">{subtitle}</p>
             ) : null}
             {statusLine ? (
               <p className="mt-0.5 text-caption font-medium text-fg-tertiary">

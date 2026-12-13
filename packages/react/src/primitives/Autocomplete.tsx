@@ -197,7 +197,7 @@ function Autocomplete({
           ref={listRef}
           role="listbox"
           data-slot="autocomplete-list"
-          className="spk-overlay spk-animate-pop absolute z-50 mt-1 max-h-60 w-full overflow-auto p-1"
+          className="spk-overlay spk-animate-pop absolute z-50 mt-1 max-h-60 w-full overflow-auto spk-overlay--menu"
         >
           {filtered.length === 0 ? (
             <div className="px-2 py-2 text-body text-fg-secondary">{noOptionsText}</div>

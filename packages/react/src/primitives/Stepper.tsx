@@ -147,7 +147,7 @@ function StepLabel({ className, optional, error, children, ...props }: StepLabel
       <div className="min-w-0">
         <div
           className={cn(
-            "text-sm font-bold",
+            "text-body font-bold",
             active || completed ? "text-foreground" : "text-muted-foreground",
             error && "text-destructive",
           )}
@@ -155,7 +155,7 @@ function StepLabel({ className, optional, error, children, ...props }: StepLabel
           {children}
         </div>
         {optional ? (
-          <div className="text-xs font-medium text-muted-foreground">{optional}</div>
+          <div className="text-caption font-medium text-muted-foreground">{optional}</div>
         ) : null}
       </div>
     </div>
@@ -172,7 +172,7 @@ function StepContent({ className, children, ...props }: React.ComponentPropsWith
   return (
     <div
       data-slot="step-content"
-      className={cn("ml-4 border-l border-border/40 py-3 pl-7 text-sm", className)}
+      className={cn("ml-4 border-l border-border/40 py-3 pl-7 text-body", className)}
       {...props}
     >
       {children}

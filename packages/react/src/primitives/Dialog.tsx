@@ -215,7 +215,7 @@ const DialogContent = React.forwardRef<
           data-mobile={mobileLayout}
           data-position={position}
           tabIndex={-1}
-          className={cn("spk-dialog grid gap-4 p-5 sm:p-6", sizeClass[size], className)}
+          className={cn("spk-dialog", sizeClass[size], className)}
           {...props}
           // Inline fixed + z-index beat consumer `position: relative` rules.
           style={fixedLayerStyle(OVERLAY_Z_INDEX.modal, style)}

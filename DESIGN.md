@@ -127,6 +127,25 @@ computed per theme root, so a `createTheme` brand override flows into hover, mut
 
 Recipes for non-React markup: `.spk-surface--*`, `.spk-overlay`, `.spk-item`, `.spk-glass`.
 
+## Roles
+
+Components pick a role, never a size, so things of a kind match and follow density together.
+
+| Role | Spacing | Radius | Elevation |
+|---|---|---|---|
+| Control (button, field, select, segmented, chip) | `--spk-control-h`, `--spk-control-px` | `--spk-radius-control` 8px | none |
+| Item (menu row, option, nav) | `--spk-item-px/py/gap` | `--spk-radius-item` 8px | none |
+| List overlay (menu, select, command) | `--spk-menu-p` 4px · `.spk-overlay--menu` | `--spk-radius-overlay` 12px | `--spk-elevation-overlay` |
+| Content overlay (popover, toast, tooltip) | `--spk-popover-p` 12px · `.spk-overlay--content` | `--spk-radius-overlay` | `--spk-elevation-overlay` |
+| Tile (alert, callout, stat) | `--spk-tile-px/py` | `--spk-radius-tile` 10px | none |
+| Surface (card, panel, well) | `--spk-card-p`, `--spk-card-header-py` | `--spk-radius-surface` 16px | `--spk-elevation-card` |
+| Modal (dialog, alert dialog, sheet) | `--spk-modal-p` 24px (20 on phones), `--spk-modal-gap` | `--spk-radius-modal` 20px | `--spk-elevation-modal` |
+
+Radii nest: overlay 12px − menu inset 4px = item 8px, so corners stay concentric. In utilities use
+`rounded-control`, `rounded-overlay`, `rounded-card`, `rounded-modal` and `shadow-card`, `shadow-overlay`,
+`shadow-modal`; generic steps (`shadow-lg`, `text-sm`) fold onto the same roles. `visual-consistency.test.ts`
+fails on hex colours, raw shadow sizes and generic text sizes.
+
 ## Density
 
 ```tsx

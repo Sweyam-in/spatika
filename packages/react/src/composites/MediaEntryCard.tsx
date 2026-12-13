@@ -70,18 +70,18 @@ export function MediaEntryCard({
       <div className="flex min-h-[160px] min-w-0 flex-1 flex-col gap-3 p-4 sm:p-5">
         <div className="flex items-start justify-between gap-2">
           <div className="min-w-0">
-            <h3 className="text-base font-semibold tracking-tight text-foreground">{title}</h3>
+            <h3 className="text-body-lg font-semibold tracking-tight text-foreground">{title}</h3>
             {chips ? <div className="mt-1.5 flex flex-wrap gap-1.5">{chips}</div> : null}
           </div>
           {menu}
         </div>
         {meta ? (
-          <div className="flex flex-wrap items-center gap-2 text-xs font-medium text-muted-foreground">
+          <div className="flex flex-wrap items-center gap-2 text-caption font-medium text-muted-foreground">
             {meta}
           </div>
         ) : null}
         {body ? (
-          <p className="line-clamp-3 text-sm leading-relaxed text-muted-foreground">{body}</p>
+          <p className="line-clamp-3 text-body leading-relaxed text-muted-foreground">{body}</p>
         ) : null}
         {(footerLeft || footerRight) && (
           <div className="mt-auto flex items-center justify-between gap-2 border-t border-border/20 pt-2">

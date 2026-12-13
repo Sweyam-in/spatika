@@ -271,7 +271,7 @@ export function EventTimeline({
               {range.ticks.map((tick) => (
                 <div
                   key={tick.date.toISOString()}
-                  className="border-l border-border/40 px-2 py-2 text-center text-xs font-bold text-foreground first:border-l-0"
+                  className="border-l border-border/40 px-2 py-2 text-center text-caption font-bold text-foreground first:border-l-0"
                 >
                   {tick.label}
                 </div>
@@ -295,7 +295,7 @@ export function EventTimeline({
                     style={{ minHeight: height }}
                   >
                     <span className="size-2.5 shrink-0 rounded-full" style={eventColorStyle(tone, "dot")} />
-                    <span className="truncate text-sm font-semibold text-foreground">{resource.title}</span>
+                    <span className="truncate text-body font-semibold text-foreground">{resource.title}</span>
                   </div>
                   <div
                     data-scheduler-grid

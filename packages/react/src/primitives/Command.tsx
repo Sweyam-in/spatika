@@ -67,7 +67,7 @@ function CommandList({ className, ...props }: React.ComponentProps<typeof Comman
   return (
     <CommandPrimitive.List
       data-slot="command-list"
-      className={cn("max-h-[min(24rem,60dvh)] scroll-py-1.5 overflow-x-hidden overflow-y-auto p-1.5", className)}
+      className={cn("max-h-[min(24rem,60dvh)] scroll-py-1.5 overflow-x-hidden overflow-y-auto spk-overlay--menu", className)}
       {...props}
     />
   );

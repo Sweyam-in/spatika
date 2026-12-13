@@ -32,7 +32,7 @@ const TextareaAutosize = React.forwardRef<HTMLTextAreaElement, TextareaAutosizeP
         data-slot="textarea-autosize"
         rows={minRows}
         className={cn(
-          "border-input placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-ring/50 flex w-full rounded-md border bg-input-background px-3 py-2 text-sm outline-none focus-visible:ring-[3px]",
+          "border-input placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-ring/50 flex w-full rounded-md border bg-input-background px-3 py-2 text-body outline-none focus-visible:ring-[3px]",
           className,
         )}
         style={{ overflow: "hidden", resize: "none", ...style }}
