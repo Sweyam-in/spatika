@@ -1,3 +1,4 @@
+import { usePresence } from "../lib/use-presence";
 import * as React from "react";
 import { XIcon } from "lucide-react";
 import { composeRefs } from "../lib/compose-refs";
@@ -129,11 +130,14 @@ DialogClose.displayName = "DialogClose";
 const DialogOverlay = React.forwardRef<HTMLDivElement, React.ComponentPropsWithoutRef<"div">>(
   ({ className, onClick, style, ...props }, ref) => {
     const { open, setOpen } = useDialogContext("DialogOverlay");
-    if (!open) return null;
+    const nodeRef = React.useRef<HTMLDivElement>(null);
+    const { present, state } = usePresence(open, nodeRef);
+    if (!present) return null;
     return (
       <div
-        ref={ref}
+        ref={composeRefs(ref, nodeRef)}
         data-slot="dialog-overlay"
+        data-state={state}
         className={cn("spk-scrim", className)}
         {...props}
         style={fixedLayerStyle(OVERLAY_Z_INDEX.modal, style)}
@@ -200,7 +204,8 @@ const DialogContent = React.forwardRef<
       },
     });
 
-    if (!open) return null;
+    const { present, state } = usePresence(open, contentRef);
+    if (!present) return null;
 
     return (
       <DialogPortal>
@@ -212,6 +217,7 @@ const DialogContent = React.forwardRef<
           aria-labelledby={labelledBy}
           aria-describedby={describedBy}
           data-slot="dialog-content"
+          data-state={state}
           data-mobile={mobileLayout}
           data-position={position}
           tabIndex={-1}

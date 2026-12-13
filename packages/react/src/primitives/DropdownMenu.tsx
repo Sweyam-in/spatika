@@ -1,3 +1,4 @@
+import { usePresence } from "../lib/use-presence";
 import * as React from "react";
 import { CheckIcon, ChevronRightIcon, CircleIcon } from "lucide-react";
 
@@ -199,7 +200,8 @@ const DropdownMenuContent = React.forwardRef<
       refs: [triggerRef, contentRef],
     });
 
-    if (!open) return null;
+    const { present, state } = usePresence(open, contentRef);
+    if (!present) return null;
 
     return (
       <Portal>
@@ -210,7 +212,7 @@ const DropdownMenuContent = React.forwardRef<
           aria-labelledby={triggerId}
           tabIndex={-1}
           data-slot="dropdown-menu-content"
-          data-state="open"
+          data-state={state}
           data-side={position?.side ?? side}
           className={cn(
             "spk-overlay spk-animate-pop max-h-[min(24rem,var(--dropdown-available-height,24rem))] min-w-[10rem] overflow-x-hidden overflow-y-auto spk-overlay--menu outline-none",
@@ -645,7 +647,8 @@ const DropdownMenuSubContent = React.forwardRef<
     sideOffset: 2,
   });
 
-  if (!sub.open) return null;
+  const { present, state } = usePresence(sub.open, sub.contentRef);
+  if (!present) return null;
 
   return (
     <div
@@ -654,7 +657,7 @@ const DropdownMenuSubContent = React.forwardRef<
       tabIndex={-1}
       data-submenu=""
       data-slot="dropdown-menu-sub-content"
-      data-state="open"
+      data-state={state}
       data-side={position?.side ?? "right"}
       className={cn(
         "spk-overlay spk-overlay--menu spk-animate-pop min-w-[10rem] overflow-hidden outline-none",

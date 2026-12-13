@@ -712,6 +712,125 @@
   animation: spk-toast-in 360ms var(--spk-ease-soft) both;
 }
 
+/* ── Exit motion ─────────────────────────────────────────────────────────
+ * Overlays stay mounted with data-state="closed" until their exit animation ends
+ * (usePresence in @spatika/react). Exits are shorter than entrances and accelerate away;
+ * a closing layer ignores the pointer so a fast second click lands on the page. */
+
+@keyframes spk-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes spk-pop-out {
+  to {
+    opacity: 0;
+    transform: translateY(var(--spk-pop-y, -4px)) scale(0.97);
+  }
+}
+
+@keyframes spk-dialog-out {
+  to {
+    opacity: 0;
+    transform: translate(-50%, calc(-50% + 4px)) scale(0.985);
+  }
+}
+
+@keyframes spk-dialog-top-out {
+  to {
+    opacity: 0;
+    transform: translate(-50%, 4px) scale(0.985);
+  }
+}
+
+@keyframes spk-sheet-out-right {
+  to {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes spk-sheet-out-left {
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+@keyframes spk-sheet-out-bottom {
+  to {
+    transform: translateY(100%);
+  }
+}
+
+@keyframes spk-sheet-out-top {
+  to {
+    transform: translateY(-100%);
+  }
+}
+
+@keyframes spk-toast-out {
+  to {
+    opacity: 0;
+    transform: translateY(4px) scale(0.97);
+  }
+}
+
+[data-state="closed"]:is(.spk-scrim, .spk-animate-fade, .spk-tooltip, .spk-animate-pop, .spk-dialog, .spk-sheet, .spk-animate-toast) {
+  pointer-events: none;
+}
+
+.spk-scrim[data-state="closed"],
+.spk-animate-fade[data-state="closed"],
+.spk-tooltip[data-state="closed"] {
+  animation: spk-fade-out var(--spk-duration-exit) var(--spk-ease-exit) both;
+}
+
+.spk-animate-pop[data-state="closed"] {
+  animation: spk-pop-out var(--spk-duration-exit) var(--spk-ease-exit) both;
+}
+
+.spk-dialog[data-state="closed"] {
+  animation: spk-dialog-out var(--spk-duration-exit) var(--spk-ease-exit) both;
+}
+
+@media (min-width: 640px) {
+  .spk-dialog[data-position="top"][data-state="closed"] {
+    animation-name: spk-dialog-top-out;
+  }
+}
+
+@media (max-width: 639px) {
+  .spk-dialog:not([data-mobile="dialog"])[data-state="closed"] {
+    animation: spk-sheet-out-bottom var(--spk-duration-base) var(--spk-ease-exit) both;
+  }
+}
+
+.spk-sheet[data-state="closed"] {
+  animation-duration: var(--spk-duration-base);
+  animation-timing-function: var(--spk-ease-exit);
+  animation-fill-mode: both;
+}
+
+.spk-sheet[data-side="right"][data-state="closed"] {
+  animation-name: spk-sheet-out-right;
+}
+
+.spk-sheet[data-side="left"][data-state="closed"] {
+  animation-name: spk-sheet-out-left;
+}
+
+.spk-sheet[data-side="bottom"][data-state="closed"] {
+  animation-name: spk-sheet-out-bottom;
+}
+
+.spk-sheet[data-side="top"][data-state="closed"] {
+  animation-name: spk-sheet-out-top;
+}
+
+.spk-animate-toast[data-state="closed"] {
+  animation: spk-toast-out var(--spk-duration-exit) var(--spk-ease-exit) both;
+}
+
 /* Skeleton: a flat placeholder with a soft sheen sweeping across (transform only). */
 .animate-shimmer {
   position: relative;

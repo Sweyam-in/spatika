@@ -196,6 +196,7 @@ Board's rhythm: quick colour, a soft squeeze on press, a long settle on everythi
 | Segmented thumb | 320ms | soft, clip-path glide | — |
 | Rows, bars, meters | 400–700ms | soft | `--spk-ease-soft` |
 | Toggles, checks, chips | 200–380ms | pop / check-draw | `--spk-ease-pop` |
+| Closing overlays | 160ms (sheets 180ms) | exit | `--spk-duration-exit`, `--spk-ease-exit` |
 
 Nothing lifts on hover — interactive cards deepen their shadow instead. Animate opacity, colour,
 shadow, transform and clip-path only; never width, height or position. Reusable motions:
@@ -203,6 +204,13 @@ shadow, transform and clip-path only; never width, height or position. Reusable 
 `.spk-animate-row-in` (a new row slides down), `.spk-animate-cell-pop`, `.spk-animate-check`
 (stroke draw, `pathLength="1"`), `[data-spk-stagger]`. Skeletons are flat with a sweeping sheen
 (`--spk-skeleton-sheen`). Everything collapses under `prefers-reduced-motion`.
+
+Overlays leave the way they came, only faster. Dialog, AlertDialog, Sheet, Popover, DropdownMenu,
+Menu, Select, Tooltip and toasts stay mounted for one short exit after closing: the element gets
+`data-state="closed"`, the recipe plays the reverse motion (fade, pop out, slide back to its edge),
+and the component unmounts on `animationend`. A closing overlay ignores the pointer and keeps its
+position. Under reduced motion, or with no exit animation, it unmounts at once. Inside the library,
+new overlays use `usePresence(open, ref)` from `lib/use-presence.ts` rather than `if (!open) return null`.
 
 ## Typography
 

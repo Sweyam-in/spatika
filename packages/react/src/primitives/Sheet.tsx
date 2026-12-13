@@ -1,3 +1,4 @@
+import { usePresence } from "../lib/use-presence";
 import * as React from "react";
 import { XIcon } from "lucide-react";
 import { composeRefs } from "../lib/compose-refs";
@@ -94,12 +95,14 @@ SheetClose.displayName = "SheetClose";
 const SheetOverlay = React.forwardRef<HTMLDivElement, React.ComponentPropsWithoutRef<"div">>(
   ({ className, onClick, style, ...props }, ref) => {
     const { open, setOpen } = useSheetContext("SheetOverlay");
-    if (!open) return null;
+    const nodeRef = React.useRef<HTMLDivElement>(null);
+    const { present, state } = usePresence(open, nodeRef);
+    if (!present) return null;
     return (
       <div
-        ref={ref}
+        ref={composeRefs(ref, nodeRef)}
         data-slot="sheet-overlay"
-        data-state="open"
+        data-state={state}
         className={cn("spk-scrim", className)}
         {...props}
         style={fixedLayerStyle(OVERLAY_Z_INDEX.modal, style)}
@@ -152,7 +155,8 @@ const SheetContent = React.forwardRef<
       },
     });
 
-    if (!open) return null;
+    const { present, state } = usePresence(open, contentRef);
+    if (!present) return null;
 
     return (
       <Portal>
@@ -163,7 +167,7 @@ const SheetContent = React.forwardRef<
           aria-modal="true"
           aria-labelledby={titleId}
           data-slot="sheet-content"
-          data-state="open"
+          data-state={state}
           data-side={side}
           tabIndex={-1}
           className={cn("spk-sheet gap-4", className)}

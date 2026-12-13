@@ -1,4 +1,5 @@
 
+import { usePresence } from "../lib/use-presence";
 import * as React from "react";
 
 import { composeRefs } from "../lib/compose-refs";
@@ -209,7 +210,8 @@ const PopoverContent = React.forwardRef<
       refs: [triggerRef, contentRef, anchorRef],
     });
 
-    if (!open) return null;
+    const { present, state } = usePresence(open, contentRef);
+    if (!present) return null;
 
     // Measure trigger on first paint so consumers using
     // `w-[var(--radix-popover-trigger-width)]` get a real width before
@@ -230,7 +232,7 @@ const PopoverContent = React.forwardRef<
           role="dialog"
           tabIndex={-1}
           data-slot="popover-content"
-          data-state="open"
+          data-state={state}
           data-side={position?.side ?? side}
           className={cn(
             "spk-overlay spk-overlay--content spk-animate-pop w-72 outline-none",

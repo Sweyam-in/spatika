@@ -102,6 +102,7 @@
   --spk-duration-press: 220ms;
   --spk-duration-release: 420ms;
   --spk-duration-base: 180ms;
+  --spk-duration-exit: 160ms; /* overlays leave faster than they arrive */
   --spk-duration-slow: 260ms;
   --spk-duration-slower: 360ms;
   --spk-ease-standard: cubic-bezier(0.2, 0, 0, 1);
