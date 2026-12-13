@@ -10,6 +10,7 @@ coverage
 test-results
 .env
 .env.*
+!.env.local.example
 deploy.env
 prod-deploy/atlas.deploy.env
 prod-deploy/.env.production
@@ -24,3 +25,9 @@ scripts/build-push-ghcr.env
 .cursor/skills/*
 !.cursor/skills/spatika-ui/
 !.cursor/skills/spatika-ui/SKILL.md
+
+# Production deployment lives in the dev-console repo (dev-console/spatika)
+prod-deploy/
+scripts/build-push-ghcr.sh
+scripts/build-push-ghcr.env
+scripts/build-push-ghcr.env.example

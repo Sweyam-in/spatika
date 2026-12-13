@@ -133,7 +133,7 @@ describe.each(Object.keys(THEME_BLOCKS))("%s theme contrast", (name) => {
     }
   });
 
-  it("draws control boundaries at 3:1 against the surface (WCAG 1.4.11)", () => {
+  it("draws opt-in high-contrast control boundaries at 3:1 against the surface (WCAG 1.4.11)", () => {
     const controlBorder = mix(t["text-tertiary"], t.border, 0.8);
     expect(contrast(controlBorder, t.surface)).toBeGreaterThanOrEqual(3);
     expect(contrast(controlBorder, t.canvas)).toBeGreaterThanOrEqual(3);
@@ -144,8 +144,9 @@ describe("derived token formulas", () => {
   it("derives focus, control border and hovers from the values checked above", () => {
     expect(tokensCss).toContain("--spk-focus: var(--spk-accent-text);");
     expect(tokensCss).toContain("--spk-focus-ring: 0 0 0 2px var(--spk-surface), 0 0 0 4px var(--spk-focus);");
-    expect(tokensCss).toContain(
-      "--spk-control-border: color-mix(in oklab, var(--spk-text-tertiary) 80%, var(--spk-border));",
+    expect(tokensCss).toContain("--spk-control-border: var(--spk-border);");
+    expect(tokensCss).toMatch(
+      /\[data-contrast="more"\][^{]*\{\s*--spk-control-border: color-mix\(in oklab, var\(--spk-text-tertiary\) 80%, var\(--spk-border\)\);/,
     );
     expect(tokensCss).toContain("--spk-accent-hover: color-mix(in oklab, var(--spk-accent) 90%, black);");
     expect(tokensCss).toContain("--spk-danger-hover: color-mix(in oklab, var(--spk-danger) 88%, black);");
@@ -154,6 +155,58 @@ describe("derived token formulas", () => {
   it("defines a complete overlay layer scale", () => {
     for (const layer of ["sticky", "chrome", "popover", "select", "menu", "modal", "toast", "tooltip"]) {
       expect(tokensCss).toMatch(new RegExp(`--spk-z-${layer}: \\d+;`));
+    }
+  });
+});
+
+/** Liquid glass must stay legible over the worst backdrop: pure black or pure white after blur. */
+describe.each(["mukta", "neelam", "usha"])("%s liquid glass legibility", (name) => {
+  const t = themeValues(name);
+  const block = tokensCss.match(THEME_BLOCKS[name])![1];
+  const glass = block.match(/--spk-glass-tint:\s*rgb\((\d+) (\d+) (\d+) \/ ([\d.]+)\)/)!;
+  const tintRgb = [glass[1], glass[2], glass[3]].map((v) => Number(v) / 255) as Rgb;
+  const alpha = Number(glass[4]);
+  const secondary = mix(t["text-secondary"], t["text-primary"], 0.45);
+
+  it.each([
+    ["black", BLACK],
+    ["white", WHITE],
+  ] as const)("keeps text at 4.5:1 over a %s backdrop", (_label, backdrop) => {
+    const fill = tint(tintRgb, alpha, backdrop);
+    expect(contrast(t["text-primary"], fill), "primary").toBeGreaterThanOrEqual(4.5);
+    expect(contrast(secondary, fill), "secondary/tertiary").toBeGreaterThanOrEqual(4.5);
+  });
+});
+
+describe("clear glass", () => {
+  it("keeps white text at 4.5:1 over a white backdrop under the dim layer", () => {
+    for (const [name, re] of [["mukta", THEME_BLOCKS.mukta], ["neelam", THEME_BLOCKS.neelam]] as const) {
+      const m = tokensCss.match(re)![1].match(/--spk-glass-clear-tint:\s*rgb\((\d+) (\d+) (\d+) \/ ([\d.]+)\)/)!;
+      const dim = [m[1], m[2], m[3]].map((v) => Number(v) / 255) as Rgb;
+      expect(contrast(WHITE, tint(dim, Number(m[4]), WHITE)), name).toBeGreaterThanOrEqual(4.5);
+    }
+  });
+});
+
+/** Content and control glass sit over the ambient canvas wash: keep every text tier at 4.5:1. */
+describe.each(["mukta", "neelam", "usha"])("%s content glass legibility", (name) => {
+  const t = themeValues(name);
+  const liquid = readFileSync(
+    join(dirname(fileURLToPath(import.meta.url)), "../../../tokens/src/liquid.css"),
+    "utf8",
+  );
+  const content = Number(liquid.match(/--spk-lg-content:\s*(\d+)%/)![1]) / 100;
+  const control = Number(liquid.match(/--spk-lg-control:\s*(\d+)%/)![1]) / 100;
+  const panel = Number(liquid.match(/--spk-lg-panel:\s*(\d+)%/)![1]) / 100;
+  // Worst case wash: the accent at 25% over the canvas, far past the 13% actually painted.
+  const washed = mix(t.accent, t.canvas, 0.25);
+
+  it.each(["surface", "surface-raised", "surface-subtle"])("keeps all tiers at 4.5:1 for %s glass", (s) => {
+    for (const [alpha, label] of [[content, "content"], [control, "control"], ...(s === "surface" ? [[panel, "panel"] as const] : [])] as const) {
+      const fill = tint(t[s], alpha, washed);
+      for (const text of ["text-primary", "text-secondary", "text-tertiary"]) {
+        expect(contrast(t[text], fill), `${text} on ${label} ${s}`).toBeGreaterThanOrEqual(4.5);
+      }
     }
   });
 });
