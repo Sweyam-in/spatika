@@ -1,5 +1,12 @@
 # @spatika/editor
 
+## 3.1.0
+
+### Patch Changes
+
+- Updated dependencies [5de6767]
+  - @spatika/tokens@3.1.0
+
 ## 3.0.0
 
 ### Major Changes

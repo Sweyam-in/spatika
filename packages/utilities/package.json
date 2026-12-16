@@ -1,6 +1,6 @@
 {
   "name": "@spatika/utilities",
-  "version": "3.0.0",
+  "version": "3.1.0",
   "license": "MIT",
   "description": "Spatika UI — on-demand utility class compiler driven by Spatika tokens. Vite and PostCSS plugins; no Tailwind required.",
   "homepage": "https://spatika.sweyam.com",
