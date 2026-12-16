@@ -51,7 +51,7 @@
   }
 
   .spk-number-stepper:last-child {
-    border-radius: 0 calc(var(--spk-radius-sm) - 1px) calc(var(--spk-radius-sm) - 1px) 0;
+    border-radius: 0 calc(var(--spk-radius-control) - 1px) calc(var(--spk-radius-control) - 1px) 0;
   }
 
   .spk-number-stepper:hover:not(:disabled) {
@@ -101,9 +101,9 @@
     max-width: 100%;
     height: calc(var(--spk-control-h) - 0.75rem);
     min-height: 1.5rem;
-    padding: 0 0.25rem 0 0.5rem;
+    padding: 0 0.25rem 0 0.625rem;
     border: 1px solid var(--spk-border);
-    border-radius: var(--spk-radius-xs);
+    border-radius: var(--spk-radius-pill);
     background: var(--spk-surface-subtle);
     color: var(--spk-text-primary);
     font-size: var(--spk-text-body-sm);
@@ -130,7 +130,7 @@
     height: 1.125rem;
     padding: 0;
     border: 0;
-    border-radius: 0.1875rem;
+    border-radius: var(--spk-radius-pill);
     background: transparent;
     color: var(--spk-text-tertiary);
     cursor: pointer;
@@ -197,7 +197,7 @@
     gap: var(--spk-space-2);
     padding: var(--spk-space-6) var(--spk-space-4);
     border: 1px dashed var(--spk-control-border);
-    border-radius: var(--spk-radius-md);
+    border-radius: var(--spk-radius-card);
     background: var(--spk-surface-subtle);
     color: var(--spk-text-secondary);
     text-align: center;
@@ -240,7 +240,7 @@
     width: 2.25rem;
     height: 2.25rem;
     border: 1px solid var(--spk-border);
-    border-radius: var(--spk-radius-sm);
+    border-radius: var(--spk-radius-control);
     background: var(--spk-surface);
     color: var(--spk-text-tertiary);
     box-shadow: var(--spk-shadow-xs);
@@ -278,7 +278,7 @@
     gap: var(--spk-space-3);
     padding: var(--spk-space-2) var(--spk-space-3);
     border: 1px solid var(--spk-border);
-    border-radius: var(--spk-radius-sm);
+    border-radius: var(--spk-radius-control);
     background: var(--spk-surface);
   }
 
@@ -309,7 +309,7 @@
     height: 3px;
     margin-top: 0.375rem;
     overflow: hidden;
-    border-radius: var(--spk-radius-full);
+    border-radius: var(--spk-radius-pill);
     background: var(--spk-surface-sunken);
   }
 
@@ -378,7 +378,7 @@
     height: 2.25rem;
     padding: 0;
     border: 0;
-    border-radius: var(--spk-radius-sm);
+    border-radius: var(--spk-radius-pill);
     background: transparent;
     color: var(--spk-text-primary);
     font-family: inherit;
@@ -423,7 +423,7 @@
     left: 50%;
     width: 0.25rem;
     height: 0.25rem;
-    border-radius: var(--spk-radius-full);
+    border-radius: var(--spk-radius-pill);
     background: var(--spk-accent);
     transform: translateX(-50%);
   }
@@ -442,12 +442,26 @@
     font-weight: var(--spk-weight-semibold);
   }
 
+  /* A range reads as one pill: round caps on its two ends, flush in between. */
   .spk-calendar-day[data-range-start]:not([data-range-end]) {
-    border-radius: var(--spk-radius-sm) 0 0 var(--spk-radius-sm);
+    border-radius: var(--spk-radius-pill) 0 0 var(--spk-radius-pill);
   }
 
   .spk-calendar-day[data-range-end]:not([data-range-start]) {
-    border-radius: 0 var(--spk-radius-sm) var(--spk-radius-sm) 0;
+    border-radius: 0 var(--spk-radius-pill) var(--spk-radius-pill) 0;
+  }
+
+  /* Weeks wrap: the band rounds off at the start and end of each row too. */
+  .spk-calendar-cell:first-child > .spk-calendar-day[data-in-range],
+  .spk-calendar-cell:first-child > .spk-calendar-day[data-range-end] {
+    border-start-start-radius: var(--spk-radius-pill);
+    border-end-start-radius: var(--spk-radius-pill);
+  }
+
+  .spk-calendar-cell:last-child > .spk-calendar-day[data-in-range],
+  .spk-calendar-cell:last-child > .spk-calendar-day[data-range-start] {
+    border-start-end-radius: var(--spk-radius-pill);
+    border-end-end-radius: var(--spk-radius-pill);
   }
 
   .spk-calendar-day[data-selected][data-today]::after,
@@ -535,7 +549,7 @@
     padding: 0;
     border: 0;
     border-left: 1px solid var(--spk-border);
-    border-radius: 0 calc(var(--spk-radius-sm) - 1px) calc(var(--spk-radius-sm) - 1px) 0;
+    border-radius: 0 calc(var(--spk-radius-control) - 1px) calc(var(--spk-radius-control) - 1px) 0;
     background: transparent;
     color: var(--spk-text-secondary);
     cursor: pointer;
@@ -617,7 +631,7 @@
     gap: 0.375rem;
     min-height: var(--spk-item-h);
     padding: 0 var(--spk-space-2) 0 calc(var(--spk-space-2) + var(--spk-tree-level, 0) * 1.125rem);
-    border-radius: var(--spk-radius-sm);
+    border-radius: var(--spk-radius-control);
     color: var(--spk-text-primary);
     font-size: var(--spk-text-body);
     cursor: pointer;
@@ -858,7 +872,7 @@
 
   .spk-scroll-area::-webkit-scrollbar-thumb {
     border: 3px solid transparent;
-    border-radius: var(--spk-radius-full);
+    border-radius: var(--spk-radius-pill);
     background: var(--spk-border-strong) padding-box;
   }
 
@@ -920,7 +934,7 @@
     padding: var(--spk-space-4);
     border: 1px solid color-mix(in oklab, var(--spk-danger) 45%, var(--spk-border));
     border-left-width: 3px;
-    border-radius: var(--spk-radius-sm);
+    border-radius: var(--spk-radius-card);
     background: var(--spk-danger-muted);
     outline: none;
   }
@@ -955,7 +969,7 @@
   }
 
   .spk-error-summary-list a:focus-visible {
-    border-radius: 2px;
+    border-radius: var(--spk-radius-mark);
     outline: 2px solid var(--spk-focus);
     outline-offset: 2px;
   }
@@ -991,7 +1005,7 @@
     height: 2.5rem;
     margin-bottom: var(--spk-space-3);
     border: 1px solid var(--spk-border);
-    border-radius: var(--spk-radius-sm);
+    border-radius: var(--spk-radius-control);
     background: var(--spk-surface);
     color: var(--spk-text-tertiary);
     box-shadow: var(--spk-shadow-xs);

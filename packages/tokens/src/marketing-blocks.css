@@ -279,7 +279,7 @@
     max-width: 100%;
     padding: 0.3125rem 0.375rem 0.3125rem 0.75rem;
     border: 1px solid var(--spk-border);
-    border-radius: var(--spk-radius-full);
+    border-radius: var(--spk-radius-pill);
     background: var(--spk-surface-raised);
     box-shadow: var(--spk-shadow-xs), inset 0 1px 0 0 var(--spk-facet);
     font-size: var(--spk-text-body-sm);
@@ -307,7 +307,7 @@
     align-items: center;
     height: 1.25rem;
     padding-inline: 0.5rem;
-    border-radius: var(--spk-radius-full);
+    border-radius: var(--spk-radius-pill);
     background: var(--spk-accent);
     color: var(--spk-accent-fg);
     font-size: var(--spk-text-overline);
@@ -392,7 +392,7 @@
   .spk-mk-feature[data-variant="card"],
   .spk-mk-feature[data-variant="outline"] {
     padding: var(--spk-card-p);
-    border-radius: var(--spk-radius-md);
+    border-radius: var(--spk-radius-card);
     border: 1px solid var(--spk-border-subtle);
   }
 
@@ -438,7 +438,7 @@
     grid-column: span 2;
     padding: var(--spk-card-p);
     border: 1px solid var(--spk-border-subtle);
-    border-radius: var(--spk-radius-md);
+    border-radius: var(--spk-radius-card);
     background: var(--spk-surface);
     overflow: hidden;
     transition:
@@ -479,7 +479,7 @@
     height: 100%;
     padding: 1.5rem;
     border: 1px solid var(--spk-border-subtle);
-    border-radius: var(--spk-radius-md);
+    border-radius: var(--spk-radius-card);
     background: var(--spk-surface);
   }
 
@@ -554,7 +554,7 @@
     height: 100%;
     padding: var(--spk-card-p);
     border: 1px solid var(--spk-border-subtle);
-    border-radius: var(--spk-radius-md);
+    border-radius: var(--spk-radius-card);
     background: var(--spk-surface);
   }
 
@@ -661,7 +661,7 @@
     width: 2.25rem;
     height: 2.25rem;
     border: 1px solid var(--spk-accent-border);
-    border-radius: var(--spk-radius-full);
+    border-radius: var(--spk-radius-pill);
     background: var(--spk-accent-subtle);
     color: var(--spk-accent-text);
     font-size: var(--spk-text-body-sm);
@@ -705,7 +705,7 @@
     flex-direction: column;
     gap: 1.5rem;
     padding: 2rem;
-    border-radius: var(--spk-radius-lg);
+    border-radius: var(--spk-radius-sheet);
     border: 1px solid var(--spk-border-subtle);
     background: var(--spk-surface);
   }
@@ -810,7 +810,7 @@
     min-width: 0;
     overflow: hidden;
     border: 1px solid var(--spk-border);
-    border-radius: var(--spk-radius-lg);
+    border-radius: var(--spk-radius-sheet);
     background: var(--spk-surface);
     box-shadow: var(--spk-shadow-lg), inset 0 1px 0 0 var(--spk-facet);
   }
@@ -835,7 +835,7 @@
   .spk-mk-frame__dot {
     width: 0.5rem;
     height: 0.5rem;
-    border-radius: var(--spk-radius-full);
+    border-radius: var(--spk-radius-pill);
     background: var(--spk-border-strong);
   }
 
@@ -848,7 +848,7 @@
     height: 1.5rem;
     padding-inline: 0.75rem;
     border: 1px solid var(--spk-border-subtle);
-    border-radius: var(--spk-radius-full);
+    border-radius: var(--spk-radius-pill);
     background: var(--spk-canvas);
     font-size: var(--spk-text-caption);
     color: var(--spk-text-tertiary);
@@ -884,8 +884,8 @@
     transform: translateX(-50%);
     width: 40%;
     height: 1.25rem;
-    border-bottom-left-radius: var(--spk-radius-md);
-    border-bottom-right-radius: var(--spk-radius-md);
+    border-bottom-left-radius: var(--spk-radius-card);
+    border-bottom-right-radius: var(--spk-radius-card);
     background: var(--spk-surface-inverse);
   }
 
@@ -917,7 +917,7 @@
   .spk-mk-article[data-variant="card"] {
     padding: var(--spk-card-p);
     border: 1px solid var(--spk-border-subtle);
-    border-radius: var(--spk-radius-md);
+    border-radius: var(--spk-radius-card);
     background: var(--spk-surface);
   }
 
@@ -941,7 +941,7 @@
     position: relative;
     min-width: 0;
     overflow: hidden;
-    border-radius: var(--spk-radius-sm);
+    border-radius: var(--spk-radius-control);
     background: var(--spk-surface-sunken);
   }
 
@@ -1015,7 +1015,7 @@
     max-width: 100%;
     overflow-x: auto;
     border: 1px solid var(--spk-border-subtle);
-    border-radius: var(--spk-radius-md);
+    border-radius: var(--spk-radius-card);
     background: var(--spk-surface);
     /* Sideways scroll stays inside the table, never on the page. */
     overscroll-behavior-x: contain;
@@ -1199,7 +1199,7 @@
   .spk-prose :where(pre) {
     padding: 1rem 1.125rem;
     border: 1px solid var(--spk-border-subtle);
-    border-radius: var(--spk-radius-md);
+    border-radius: var(--spk-radius-card);
     background: var(--spk-surface-sunken);
     overflow-x: auto;
   }
@@ -1211,7 +1211,7 @@
   }
 
   .spk-prose :where(img, video) {
-    border-radius: var(--spk-radius-md);
+    border-radius: var(--spk-radius-card);
   }
 
   .spk-prose :where(hr) {

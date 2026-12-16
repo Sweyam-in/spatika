@@ -218,7 +218,7 @@ export function EventTimeline({
     const button = (
       <button
         type="button"
-        className="flex h-6 w-full items-center truncate rounded-md px-2 text-left text-[11px] font-semibold shadow-sm"
+        className="flex h-6 w-full items-center truncate rounded-full px-2.5 text-left text-[11px] font-semibold shadow-sm"
         style={eventColorStyle(event.color, "bar")}
         onClick={() => {
           if (dragRef.current?.active) return;

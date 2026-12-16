@@ -83,7 +83,7 @@ export function ProfileHero({
       )}
     >
       <div
-        className={cn("cover-media cover-media--profile", bleed && "sm:rounded-b-[2rem]")}
+        className={cn("cover-media cover-media--profile", bleed && "sm:rounded-b-[var(--spk-radius-lg)]")}
         aria-hidden
       >
         {!hideImages && coverUrl ? (

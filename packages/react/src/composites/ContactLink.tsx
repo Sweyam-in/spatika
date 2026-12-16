@@ -41,7 +41,7 @@ export function ContactLink({
         className="flex items-center gap-4 p-4 group-hover:border-primary/25 group-hover:shadow-md"
       >
         <div
-          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl transition-transform duration-200 group-hover:scale-110"
+          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg transition-transform duration-200 group-hover:scale-110"
           style={{ background: iconBg, color: iconColor }}
         >
           {icon}

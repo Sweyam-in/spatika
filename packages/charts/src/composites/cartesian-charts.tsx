@@ -17,6 +17,9 @@ import {
   pointScale,
   rangeAreaPath,
   roundedRectPath,
+  barValueSide,
+  isOuterStackSegment,
+  CHART_SHAPE,
   stackSeries,
   waterfallBars,
   seriesHasPlottableData,
@@ -344,7 +347,7 @@ export function BarChart({
   width,
   layout = "vertical",
   stacked = false,
-  borderRadius = 3,
+  borderRadius = CHART_SHAPE.mark,
   colors,
   hideLegend,
   hideGrid,
@@ -464,7 +467,7 @@ function HorizontalBarChart({
   height,
   width,
   stacked,
-  borderRadius = 3,
+  borderRadius = CHART_SHAPE.mark,
   colors,
   hideLegend,
   hideGrid,
@@ -593,7 +596,16 @@ function HorizontalBarChart({
                 return (
                   <g key={`${info.id}-${i}`}>
                     <path
-                      d={roundedRectPath(x, y, barW, stacked ? yScale.bandwidth : barH, borderRadius)}
+                      d={roundedRectPath(
+                        x,
+                        y,
+                        barW,
+                        stacked ? yScale.bandwidth : barH,
+                        borderRadius,
+                        stacks && !isOuterStackSegment(stacks, s, i, (t) => hidden.has(meta[t]!.id))
+                          ? "none"
+                          : barValueSide("horizontal", stacks ? stacks[s]![i]!.end < stacks[s]![i]!.start : value < 0),
+                      )}
                       fill={color}
                       style={{ fill: color }}
                       {...bindChartMark({
@@ -810,7 +822,7 @@ export function SparkLineChart({
                     width={barW}
                     height={Math.max(1, plot.bottom - y)}
                     fill={color}
-                    rx={1}
+                    rx={Math.min(CHART_SHAPE.markSm, barW / 2)}
                     {...bindChartMark({
                       event: bind.event,
                       hover: bind.hover,
@@ -1138,7 +1150,7 @@ export function RangeBarChart({
                   y={y}
                   width={barW * 0.86}
                   height={h}
-                  rx={5}
+                  rx={CHART_SHAPE.mark}
                   fill={info.color}
                   className="spk-chart-mark"
                   {...hoverMark({
@@ -1312,7 +1324,7 @@ export function WaterfallChart({
                   y={y}
                   width={bandwidth}
                   height={h}
-                  rx={5}
+                  rx={CHART_SHAPE.mark}
                   fill={fill}
                   className="spk-chart-mark"
                   {...hoverMark({
@@ -1440,7 +1452,7 @@ export function BoxPlotChart({
                     fill={info.color}
                     fillOpacity={0.22}
                     stroke={info.color}
-                    rx={3}
+                    rx={CHART_SHAPE.markSm}
                   />
                   <line
                     x1={x}
@@ -1550,7 +1562,7 @@ export function CandlestickChart({
                     <line x1={cx} x2={cx + bodyW / 2} y1={yAt(candle.close)} y2={yAt(candle.close)} stroke={color} strokeWidth={2} />
                   </>
                 ) : (
-                  <rect x={cx - bodyW / 2} y={bodyTop} width={bodyW} height={bodyH} fill={color} rx={2} />
+                  <rect x={cx - bodyW / 2} y={bodyTop} width={bodyW} height={bodyH} fill={color} rx={CHART_SHAPE.markSm} />
                 )}
               </g>
             );

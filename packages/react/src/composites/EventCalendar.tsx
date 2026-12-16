@@ -407,7 +407,7 @@ export function EventCalendar({
           variant === "agenda"
             ? eventColorStyle(event.color, "wash")
             : painted
-              ? eventColorStyle(event.color, resolvedView === "month" ? "bar" : "block")
+              ? eventColorStyle(event.color, variant === "time-grid" ? "block" : "bar")
               : undefined
         }
         onClick={() => {
@@ -688,7 +688,7 @@ function MonthGrid({
                         >
                           {renderEventTrigger(
                             slot.event,
-                            "flex min-h-6 w-full items-center truncate rounded-[var(--spk-radius-xs)] px-1.5 text-caption font-medium leading-none",
+                            "flex min-h-6 w-full items-center truncate rounded-full px-2 text-caption font-medium leading-none",
                             slot.event.title,
                             { variant: "month-bar" },
                           )}
@@ -723,7 +723,7 @@ function MonthGrid({
                           <div key={occurrenceKey(event)} className="min-w-0">
                             {renderEventTrigger(
                               event,
-                              "flex min-h-6 w-full min-w-0 items-center gap-1.5 rounded-[var(--spk-radius-xs)] px-1 py-0.5 text-left text-caption leading-tight text-fg transition-colors hover:bg-hover",
+                              "flex min-h-6 w-full min-w-0 items-center gap-1.5 rounded-full px-1.5 py-0.5 text-left text-caption leading-tight text-fg transition-colors hover:bg-hover",
                               <>
                                 <span
                                   className="size-1.5 shrink-0 rounded-full"
@@ -861,7 +861,7 @@ function TimeGrid({
                 <div key={occurrenceKey(event)}>
                   {renderEventTrigger(
                     event,
-                    "flex h-5 w-full items-center truncate rounded-[var(--spk-radius-xs)] px-1.5 text-caption font-medium",
+                    "flex h-5 w-full items-center truncate rounded-full px-2 text-caption font-medium",
                     event.title,
                     { variant: "all-day" },
                   )}

@@ -47,9 +47,38 @@ theme base values   (--spk-canvas, --spk-surface, --spk-accent … per theme)
 | Facet edge | 1px inner top highlight (`--spk-facet`) on raised material | Buttons, raised cards, overlays |
 | Prism rail | 2px accent indicator with a spring settle | Active nav item, tabs, selected row, docs sidebar |
 | Crystal focus | 2px ring offset by 2px of surface colour (`--spk-focus-ring`) | Every focusable control |
-| Measured radii | 4 · 6 · 10 · 14px; full rounding only for tags, avatars, switches | Everywhere |
+| Soft shapes | 5 · 10 · 16 · 22px + pill, used by role (see Shape below) | Everywhere |
 | Tabular numerals | `tnum` + slashed zero (`.spk-numeric`) | Metrics, tables, charts |
 | Inset shell | Content framed as a panel beside the sidebar | `AppShell layout="inset"` |
+
+## Shape
+
+One shape language across components, charts and the calendar, taken from the Sweyam board:
+soft, concentric, never sharp.
+
+| Role token | Value | Used for |
+|---|---|---|
+| `--spk-radius-pill` | full | Anything one line tall: tags, badges, chips, deltas, legend items, calendar event bars, timeline bars, date picker days and ranges, switches, sliders, radios, progress and gauge tracks, scrollbars, colour swatches, mentions |
+| `--spk-radius-mark` | 5px (`xs`) | Checkbox, kbd, inline code, highlights, resize handles, small data marks |
+| `--spk-radius-control` | 10px (`sm`) | Buttons, fields, segmented controls, menu and nav items, tree rows, file rows, icon tiles up to 40px, tooltips, timed calendar blocks |
+| `--spk-radius-card` / `-overlay` | 16px (`md`) | Cards, panels, alerts, tables, dropzones, toolbars, code blocks and images in prose, the editor, menus, popovers, chart tooltips |
+| `--spk-radius-sheet` | 22px (`lg`) | Dialogs, sheets, the bottom tab bar, the inset shell, the bottom edge of cover images |
+
+Rules:
+
+1. **One line tall is a pill.** If it holds a single line of text, round it fully.
+2. **Blocks take the control radius; containers take the card radius.**
+3. **Nested shapes are concentric.** Inner radius = outer radius − the gap between them.
+4. **Bars sit on their baseline.** Bars are square where they meet the axis and round at the value
+   end; only the outer segment of a stack is rounded. Gauge and radial-bar arcs have round caps.
+5. **Series markers are dots** — chart legend swatches and calendar event dots share one shape.
+6. **Use the role, not the size.** Component CSS reads the role tokens above, so a theme that
+   changes `--spk-radius-control` changes every button, field and menu item at once. In JSX,
+   `rounded-full` is a pill, `rounded-sm` a mark, `rounded-md`/`rounded-lg` a control and
+   `rounded-xl`/`rounded-2xl` a card. Device mockups (the phone frame) are the one exception.
+
+SVG attributes cannot read CSS variables, so `@spatika/charts` mirrors the scale as `CHART_SHAPE`
+(`mark` 6, `markSm` 3, `tile` 10 clamped to a quarter of the cell).
 
 ## Tokens
 

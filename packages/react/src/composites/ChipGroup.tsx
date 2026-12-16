@@ -60,7 +60,7 @@ export function ChipGroup({
             <p className={typographyEyebrow}>{title}</p>
           </div>
           {showCount && selectedCount > 0 ? (
-            <span className="rounded-md border border-primary/20 bg-primary/10 px-1.5 py-0.5 text-caption font-medium text-fg-tertiary text-primary">
+            <span className="rounded-full border border-primary/20 bg-primary/10 px-2 py-0.5 text-caption font-medium text-fg-tertiary text-primary">
               {selectedCount}
             </span>
           ) : null}

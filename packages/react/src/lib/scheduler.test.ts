@@ -216,11 +216,15 @@ describe("scheduler formatting", () => {
 });
 
 describe("eventColorStyle", () => {
-  it("uses a tinted bar with a tone rail and legible ink for month-spanning events", () => {
+  it("uses a tinted pill with legible ink and no rail for one-line events", () => {
     const style = eventColorStyle("rose", "bar");
     expect(style.backgroundColor).toContain("var(--spk-viz-6");
-    expect(style.boxShadow).toBe("inset 2px 0 0 var(--spk-viz-6, var(--destructive))");
+    expect(style.boxShadow).toBeUndefined();
     expect(style.color).toContain("var(--spk-text-primary");
+  });
+
+  it("keeps the tone rail on timed blocks", () => {
+    expect(eventColorStyle("rose", "block").boxShadow).toBe("inset 2px 0 0 var(--spk-viz-6, var(--destructive))");
   });
 
   it("uses a solid tone for dots", () => {
