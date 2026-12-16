@@ -1,10 +1,10 @@
 ---
-"@spatika/tokens": major
-"@spatika/charts": major
-"@spatika/react": major
+"@spatika/tokens": minor
+"@spatika/charts": minor
+"@spatika/react": minor
 ---
 
-Spatika 3.0 — a colourful, faster, motion-first visual language inspired by Board UI.
+Spatika 3.1 — a colourful, faster, motion-first visual language inspired by Board UI.
 
 - **Palette**: Board UI neutrals (`#fafafa` canvas, `#f7f7f7` wells, `#ebebeb` hairlines and tracks, `#0a0a0a` text) with AA-safe text tiers; a vivid blue accent in Mukta and Neelam, warmer orange in Usha and Sandhya. Status colours are pastel chips: 200-level tints with 800-level text.
 - **Chart palette**: 8 series as 400-level fills paired with a 500-level `--spk-viz-N-strong` shade for lines, hover and active marks (blue, teal, violet, lime, pink, amber, sky, orange). New `--spk-viz-track`, `--spk-viz-grid`, `--spk-viz-cursor`. Dark themes reach 3:1 for every series; `data-contrast="more"` swaps light themes to 600-level series that do too.
