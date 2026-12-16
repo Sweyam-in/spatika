@@ -1,5 +1,5 @@
 import {
-  arcPath,
+  roundedArcPath,
   formatChartNumber,
   linePath,
   pieLabelLine,
@@ -311,10 +311,10 @@ export function Gauge({
             ) : (
               <>
                 <path
-                  d={arcPath(cx, cy, inner, outer, startAngle, endAngle)}
+                  d={roundedArcPath(cx, cy, inner, outer, startAngle, endAngle)}
                   fill="color-mix(in srgb, var(--muted) 80%, transparent)"
                 />
-                <path d={arcPath(cx, cy, inner, outer, startAngle, valueAngle)} fill={color} />
+                <path d={roundedArcPath(cx, cy, inner, outer, startAngle, valueAngle)} fill={color} />
               </>
             )}
             {resolvedText != null ? (
@@ -611,11 +611,11 @@ export function RadialBarChart({
               return (
                 <g key={info.id}>
                   <path
-                    d={arcPath(cx, cy, r0, r1, startAngle, endAngle)}
+                    d={roundedArcPath(cx, cy, r0, r1, startAngle, endAngle)}
                     fill="color-mix(in srgb, var(--muted) 70%, transparent)"
                   />
                   <path
-                    d={arcPath(cx, cy, r0, r1, startAngle, a1)}
+                    d={roundedArcPath(cx, cy, r0, r1, startAngle, a1)}
                     fill={info.color}
                     className="spk-chart-mark"
                     {...hoverMark({

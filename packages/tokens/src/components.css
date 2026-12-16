@@ -829,10 +829,10 @@
     gap: 0.25rem;
     width: fit-content;
     height: 1.25rem;
-    padding: 0 0.4375rem;
+    padding: 0 0.5rem;
     overflow: hidden;
     border: 1px solid transparent;
-    border-radius: var(--spk-radius-xs);
+    border-radius: var(--spk-radius-pill);
     font-size: var(--spk-text-caption);
     font-weight: 500;
     line-height: 1;
@@ -920,12 +920,13 @@
 
   .spk-badge--lg {
     height: 1.5rem;
-    padding: 0 0.5rem;
+    padding: 0 0.625rem;
     font-size: var(--spk-text-body-sm);
   }
 
+  /* Badges are pills by default now; the modifier is kept so existing markup keeps working. */
   .spk-badge--pill {
-    border-radius: var(--spk-radius-full);
+    border-radius: var(--spk-radius-pill);
   }
 
   /* ── Kbd ──────────────────────────────────────────────────────────────── */
@@ -1566,8 +1567,8 @@
     align-items: center;
     gap: 0.125rem;
     height: 1.25rem;
-    padding: 0 0.3125rem;
-    border-radius: var(--spk-radius-xs);
+    padding: 0 0.4375rem;
+    border-radius: var(--spk-radius-pill);
     font-size: var(--spk-text-caption);
     font-weight: 500;
     line-height: 1;

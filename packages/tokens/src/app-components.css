@@ -101,9 +101,9 @@
     max-width: 100%;
     height: calc(var(--spk-control-h) - 0.75rem);
     min-height: 1.5rem;
-    padding: 0 0.25rem 0 0.5rem;
+    padding: 0 0.25rem 0 0.625rem;
     border: 1px solid var(--spk-border);
-    border-radius: var(--spk-radius-xs);
+    border-radius: var(--spk-radius-pill);
     background: var(--spk-surface-subtle);
     color: var(--spk-text-primary);
     font-size: var(--spk-text-body-sm);
@@ -130,7 +130,7 @@
     height: 1.125rem;
     padding: 0;
     border: 0;
-    border-radius: 0.1875rem;
+    border-radius: var(--spk-radius-pill);
     background: transparent;
     color: var(--spk-text-tertiary);
     cursor: pointer;
@@ -378,7 +378,7 @@
     height: 2.25rem;
     padding: 0;
     border: 0;
-    border-radius: var(--spk-radius-sm);
+    border-radius: var(--spk-radius-pill);
     background: transparent;
     color: var(--spk-text-primary);
     font-family: inherit;
@@ -442,12 +442,26 @@
     font-weight: var(--spk-weight-semibold);
   }
 
+  /* A range reads as one pill: round caps on its two ends, flush in between. */
   .spk-calendar-day[data-range-start]:not([data-range-end]) {
-    border-radius: var(--spk-radius-sm) 0 0 var(--spk-radius-sm);
+    border-radius: var(--spk-radius-pill) 0 0 var(--spk-radius-pill);
   }
 
   .spk-calendar-day[data-range-end]:not([data-range-start]) {
-    border-radius: 0 var(--spk-radius-sm) var(--spk-radius-sm) 0;
+    border-radius: 0 var(--spk-radius-pill) var(--spk-radius-pill) 0;
+  }
+
+  /* Weeks wrap: the band rounds off at the start and end of each row too. */
+  .spk-calendar-cell:first-child > .spk-calendar-day[data-in-range],
+  .spk-calendar-cell:first-child > .spk-calendar-day[data-range-end] {
+    border-start-start-radius: var(--spk-radius-pill);
+    border-end-start-radius: var(--spk-radius-pill);
+  }
+
+  .spk-calendar-cell:last-child > .spk-calendar-day[data-in-range],
+  .spk-calendar-cell:last-child > .spk-calendar-day[data-range-start] {
+    border-start-end-radius: var(--spk-radius-pill);
+    border-end-end-radius: var(--spk-radius-pill);
   }
 
   .spk-calendar-day[data-selected][data-today]::after,

@@ -82,12 +82,22 @@
   --spk-space-12: 3rem;
   --spk-space-16: 4rem;
 
-  /* Radius — restrained. Pills are reserved for tags, avatars and switches. */
-  --spk-radius-xs: 0.25rem; /* 4px — checkbox, kbd, inline code */
-  --spk-radius-sm: 0.375rem; /* 6px — controls */
-  --spk-radius-md: 0.625rem; /* 10px — cards, menus, popovers */
-  --spk-radius-lg: 0.875rem; /* 14px — dialogs, sheets */
+  /* Radius — one shape language (Sweyam board, 2026-12): soft, concentric, never sharp.
+   * Rule of thumb: anything one line tall is a pill; blocks use the control radius; containers use
+   * the card radius; a shape nested inside another uses the outer radius minus the gap between them. */
+  --spk-radius-xs: 0.3125rem; /* 5px — checkbox, kbd, inline code, small marks */
+  --spk-radius-sm: 0.625rem; /* 10px — controls, menu items, event blocks */
+  --spk-radius-md: 1rem; /* 16px — cards, panels, menus, popovers, calendars, tables */
+  --spk-radius-lg: 1.375rem; /* 22px — dialogs, sheets, inset shell */
   --spk-radius-full: 999px;
+
+  /* Radius roles — prefer these in new recipes so a component says what it is, not a size. */
+  --spk-radius-pill: var(--spk-radius-full); /* chips, tags, badges, legend items, event bars, tracks */
+  --spk-radius-control: var(--spk-radius-sm);
+  --spk-radius-card: var(--spk-radius-md);
+  --spk-radius-overlay: var(--spk-radius-md);
+  --spk-radius-sheet: var(--spk-radius-lg);
+  --spk-radius-mark: var(--spk-radius-xs); /* swatches and small data marks; SVG mirrors it as CHART_SHAPE */
 
   /* Motion */
   --spk-duration-instant: 80ms;

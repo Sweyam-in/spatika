@@ -704,10 +704,10 @@ export function eventColorStyle(
   // Event text mixes the tone with the primary text colour so it stays legible (AA) in every theme.
   const ink = `color-mix(in oklab, ${color} 70%, var(--spk-text-primary, currentColor))`;
   if (variant === "dot") return { backgroundColor: color };
+  // One-line events are tinted pills (no rail: a rail on a round end reads as a crescent).
   if (variant === "bar") {
     return {
       backgroundColor: `color-mix(in oklab, ${color} 16%, var(--spk-surface, transparent))`,
-      boxShadow: `inset 2px 0 0 ${color}`,
       color: ink,
     };
   }

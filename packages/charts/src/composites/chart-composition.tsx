@@ -46,6 +46,9 @@ import {
   pointScale,
   rangeAreaPath,
   roundedRectPath,
+  barValueSide,
+  isOuterStackSegment,
+  CHART_SHAPE,
   seriesDataFromDataset,
   seriesHasPlottableData,
   splitDefinedSegments,
@@ -408,7 +411,7 @@ export function ChartContainer({
   hideGrid,
   stacked = false,
   barGapRatio = 0.15,
-  borderRadius = 3,
+  borderRadius = CHART_SHAPE.mark,
   zoom,
   defaultZoom,
   onZoomChange,
@@ -955,7 +958,7 @@ export function BarPlot() {
                 y={ctx.plot.top}
                 width={ctx.bandwidth}
                 height={ctx.plot.ih}
-                rx={Math.min(ctx.borderRadius, 4)}
+                rx={Math.min(ctx.borderRadius, CHART_SHAPE.mark)}
               />
             ))}
           </g>
@@ -991,7 +994,16 @@ export function BarPlot() {
             return (
               <path
                 key={`${item.id}-${i}`}
-                d={roundedRectPath(x, y, ctx.stacked ? ctx.bandwidth : barW, h, ctx.borderRadius)}
+                d={roundedRectPath(
+                  x,
+                  y,
+                  ctx.stacked ? ctx.bandwidth : barW,
+                  h,
+                  ctx.borderRadius,
+                  stacks && !isOuterStackSegment(stacks, s, i)
+                    ? "none"
+                    : barValueSide("vertical", stacks ? stacks[s]![i]!.end < stacks[s]![i]!.start : value < 0),
+                )}
                 fill={color}
                 style={{ fill: color }}
                 opacity={opacity}
