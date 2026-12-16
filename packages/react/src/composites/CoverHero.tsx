@@ -148,7 +148,7 @@ export function CoverHero({
           className,
         )}
       >
-        <div className={cn(mediaClass, bleed && "sm:rounded-b-[1.75rem]")} aria-hidden>
+        <div className={cn(mediaClass, bleed && "sm:rounded-b-[var(--spk-radius-lg)]")} aria-hidden>
           {!hideImages && coverUrl ? (
             <img src={coverUrl} alt="" className="absolute inset-0 size-full object-cover" />
           ) : (
@@ -347,7 +347,7 @@ export function CoverHero({
                     type="button"
                     onClick={onBack}
                     aria-label={backLabel}
-                    className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl text-foreground transition-colors hover:bg-muted"
+                    className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-foreground transition-colors hover:bg-muted"
                   >
                     <ChevronLeft className="h-4 w-4" aria-hidden />
                   </button>

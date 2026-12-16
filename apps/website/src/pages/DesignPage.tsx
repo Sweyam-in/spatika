@@ -98,8 +98,13 @@ export function DesignPage() {
               <td>A 2px ring offset by the surface colour — visible on every surface, never removed.</td>
             </tr>
             <tr>
-              <td>Measured radii</td>
-              <td>4 · 6 · 10 · 14px. Full rounding is reserved for tags, avatars and switches.</td>
+              <td>Soft shapes</td>
+              <td>
+                5 · 10 · 16 · 22px plus pills, chosen by role. Anything one line tall is a pill (tags, badges,
+                legend items, calendar event bars), blocks take the control radius, containers the card
+                radius, and nested shapes stay concentric. Bars are square at their baseline and round at
+                their value end.
+              </td>
             </tr>
             <tr>
               <td>Inset shell</td>

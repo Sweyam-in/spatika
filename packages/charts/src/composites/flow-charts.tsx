@@ -14,6 +14,8 @@ import {
   type SankeyLink,
   type SankeyNode,
   type TreeNode,
+  CHART_SHAPE,
+  tileRadius,
 } from "../lib/charts";
 import {
   ChartFrame,
@@ -165,7 +167,7 @@ export function Heatmap({
                     y={m.top + cell.y * ch + 1.5}
                     width={Math.max(1, cw - 3)}
                     height={Math.max(1, ch - 3)}
-                    rx={4}
+                    rx={tileRadius(cw - 3, ch - 3)}
                     fill={color}
                     {...bindChartMark({
                       event,
@@ -426,7 +428,7 @@ export function SankeyChart({ series, height = 300, width, colors, className }: 
                   y={node.y}
                   width={node.width}
                   height={node.height}
-                  rx={4}
+                  rx={CHART_SHAPE.mark}
                   fill={node.color ?? chartColor(i, colors)}
                 />
                 <text
@@ -478,7 +480,7 @@ export function Treemap({ series, height = 280, width, colors, className }: Tree
                   y={rect.y + 1.5}
                   width={Math.max(0, rect.w - 3)}
                   height={Math.max(0, rect.h - 3)}
-                  rx={8}
+                  rx={tileRadius(rect.w - 3, rect.h - 3)}
                   fill={rect.color ?? chartColor(i, colors)}
                   className="spk-chart-mark"
                   {...hoverMark({

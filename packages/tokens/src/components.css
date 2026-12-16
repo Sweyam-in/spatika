@@ -212,7 +212,7 @@
     gap: 0.25rem;
     font-size: var(--spk-text-caption);
     font-weight: 600;
-    border-radius: var(--spk-radius-xs);
+    border-radius: calc(var(--spk-radius-control) - 1px);
   }
 
   .spk-btn--xs :where(svg:not([class*="size-"])) {
@@ -268,7 +268,7 @@
   }
 
   .spk-btn--circle {
-    border-radius: var(--spk-radius-full);
+    border-radius: var(--spk-radius-pill);
   }
 
   .spk-btn--block {
@@ -302,13 +302,13 @@
   }
 
   .spk-btn-group[data-attached="true"] > .spk-btn:first-child {
-    border-top-left-radius: var(--spk-radius-sm);
-    border-bottom-left-radius: var(--spk-radius-sm);
+    border-top-left-radius: var(--spk-radius-control);
+    border-bottom-left-radius: var(--spk-radius-control);
   }
 
   .spk-btn-group[data-attached="true"] > .spk-btn:last-child {
-    border-top-right-radius: var(--spk-radius-sm);
-    border-bottom-right-radius: var(--spk-radius-sm);
+    border-top-right-radius: var(--spk-radius-control);
+    border-bottom-right-radius: var(--spk-radius-control);
   }
 
   .spk-btn-group[data-attached="true"] > .spk-btn:hover,
@@ -566,7 +566,7 @@
     height: 1rem;
     padding: 0;
     border: 1px solid var(--spk-control-border);
-    border-radius: var(--spk-radius-full);
+    border-radius: var(--spk-radius-pill);
     background:
       linear-gradient(
         180deg,
@@ -596,7 +596,7 @@
   .spk-radio-dot {
     width: 0.375rem;
     height: 0.375rem;
-    border-radius: 999px;
+    border-radius: var(--spk-radius-pill);
     background: var(--spk-accent-fg);
     animation: spk-pop-in var(--spk-duration-fast) var(--spk-ease-spring);
   }
@@ -614,7 +614,7 @@
     height: var(--spk-switch-h);
     padding: 2px;
     border: 0;
-    border-radius: var(--spk-radius-full);
+    border-radius: var(--spk-radius-pill);
     background:
       linear-gradient(
         180deg,
@@ -664,7 +664,7 @@
     display: block;
     width: calc(var(--spk-switch-h) - 4px);
     height: calc(var(--spk-switch-h) - 4px);
-    border-radius: var(--spk-radius-full);
+    border-radius: var(--spk-radius-pill);
     background:
       linear-gradient(
         180deg,
@@ -709,7 +709,7 @@
     flex: 1 1 auto;
     height: 0.25rem;
     overflow: hidden;
-    border-radius: var(--spk-radius-full);
+    border-radius: var(--spk-radius-pill);
     background:
       linear-gradient(
         180deg,
@@ -738,7 +738,7 @@
     height: 1rem;
     margin-left: -0.5rem;
     border: 1px solid var(--spk-control-border);
-    border-radius: var(--spk-radius-full);
+    border-radius: var(--spk-radius-pill);
     background:
       linear-gradient(
         180deg,
@@ -788,11 +788,11 @@
     align-items: center;
     gap: 0.25rem;
     width: fit-content;
-    height: 1.375rem;
-    padding: 0 calc(var(--spk-chip-px) - 0.125rem);
+    height: 1.25rem;
+    padding: 0 0.5rem;
     overflow: hidden;
     border: 1px solid transparent;
-    border-radius: var(--spk-radius-chip);
+    border-radius: var(--spk-radius-pill);
     font-size: var(--spk-text-caption);
     font-weight: 500;
     line-height: 1;
@@ -809,7 +809,7 @@
   .spk-badge-dot {
     width: 0.375rem;
     height: 0.375rem;
-    border-radius: 999px;
+    border-radius: var(--spk-radius-pill);
     background: currentColor;
     flex-shrink: 0;
   }
@@ -862,13 +862,14 @@
   }
 
   .spk-badge--lg {
-    height: 1.625rem;
-    padding: 0 0.5rem;
+    height: 1.5rem;
+    padding: 0 0.625rem;
     font-size: var(--spk-text-body-sm);
   }
 
+  /* Badges are pills by default now; the modifier is kept so existing markup keeps working. */
   .spk-badge--pill {
-    border-radius: var(--spk-radius-full);
+    border-radius: var(--spk-radius-pill);
   }
 
   /* ── Kbd ──────────────────────────────────────────────────────────────── */
@@ -972,7 +973,7 @@
     right: 0;
     bottom: 0;
     height: 2px;
-    border-radius: 2px 2px 0 0;
+    border-radius: var(--spk-radius-pill) var(--spk-radius-pill) 0 0;
     background: var(--spk-accent);
     box-shadow: 0 0 0 1px color-mix(in srgb, var(--spk-accent) 16%, transparent);
     transform: scaleX(0);
@@ -1004,7 +1005,7 @@
     flex: 1 1 auto;
     height: calc(var(--spk-control-h) - 4px);
     padding: 0 0.625rem;
-    border-radius: var(--spk-radius-chip);
+    border-radius: calc(var(--spk-radius-control) - 2px);
   }
 
   .spk-segmented-item {
@@ -1528,10 +1529,10 @@
     display: inline-flex;
     align-items: center;
     gap: 0.125rem;
-    height: 1.375rem;
-    padding: 0 0.375rem;
-    border-radius: var(--spk-radius-chip);
-    font-size: var(--spk-text-body-sm);
+    height: 1.25rem;
+    padding: 0 0.4375rem;
+    border-radius: var(--spk-radius-pill);
+    font-size: var(--spk-text-caption);
     font-weight: 500;
     line-height: 1;
     font-variant-numeric: tabular-nums;
@@ -1616,7 +1617,7 @@
      * a width change only: nothing re-centres, labels just fade out. */
     padding: 0.3125rem calc((var(--spk-nav-item-h) - 1rem) / 2);
     border: 0;
-    border-radius: var(--spk-radius-item);
+    border-radius: var(--spk-radius-control);
     background: transparent;
     color: var(--spk-text-secondary);
     font-family: inherit;
@@ -1677,7 +1678,7 @@
     top: 50%;
     width: 2px;
     height: 0;
-    border-radius: 0 2px 2px 0;
+    border-radius: 0 var(--spk-radius-pill) var(--spk-radius-pill) 0;
     background: var(--spk-accent);
     transform: translateY(-50%);
     transition: height var(--spk-motion-select);
@@ -1711,7 +1712,7 @@
     height: 1.25rem;
     justify-content: center;
     padding: 0 0.375rem;
-    border-radius: var(--spk-radius-chip);
+    border-radius: var(--spk-radius-pill);
     background: var(--spk-surface-sunken);
     font-weight: 500;
     transition: background-color var(--spk-motion-nav), color var(--spk-motion-nav);
@@ -1862,7 +1863,7 @@
     width: 100%;
     padding: var(--spk-tile-py) var(--spk-tile-px);
     border: 1px solid var(--spk-border);
-    border-radius: var(--spk-radius-tile);
+    border-radius: var(--spk-radius-card);
     background: var(--spk-surface);
     color: var(--spk-text-primary);
     font-size: var(--spk-text-body);
@@ -1874,7 +1875,7 @@
     position: absolute;
     inset: 0 auto 0 0;
     width: 3px;
-    border-radius: var(--spk-radius-tile) 0 0 var(--spk-radius-tile);
+    border-radius: var(--spk-radius-card) 0 0 var(--spk-radius-card);
     background: var(--spk-alert-tone);
     opacity: 0.72;
   }
@@ -2000,7 +2001,7 @@
       width: 2.25rem;
       height: 0.25rem;
       margin: -0.5rem auto 0.25rem;
-      border-radius: 999px;
+      border-radius: var(--spk-radius-pill);
       background: var(--spk-border-strong);
     }
   }
@@ -2078,7 +2079,7 @@
     z-index: 100;
     padding: 0.5rem 0.75rem;
     border: 1px solid var(--spk-border);
-    border-radius: var(--spk-radius-sm);
+    border-radius: var(--spk-radius-control);
     background: var(--spk-surface-overlay);
     color: var(--spk-text-primary);
     font-size: var(--spk-text-body);
@@ -2168,7 +2169,7 @@
       overflow-y: auto;
       overscroll-behavior: contain;
       border: 1px solid var(--spk-border);
-      border-radius: var(--spk-radius-lg);
+      border-radius: var(--spk-radius-sheet);
       box-shadow: var(--spk-shadow-xs);
     }
 
@@ -2209,7 +2210,7 @@
       overflow-y: auto;
       overscroll-behavior: contain;
       border: 1px solid var(--spk-border);
-      border-radius: var(--spk-radius-lg);
+      border-radius: var(--spk-radius-sheet);
       box-shadow: var(--spk-shadow-xs);
     }
 
@@ -2508,7 +2509,7 @@
   .spk-tooltip {
     max-width: 18rem;
     padding: 0.3125rem 0.5rem;
-    border-radius: var(--spk-radius-sm);
+    border-radius: var(--spk-radius-control);
     background: var(--spk-surface-inverse);
     color: var(--spk-text-inverse);
     font-size: var(--spk-text-caption);

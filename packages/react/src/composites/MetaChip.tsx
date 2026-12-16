@@ -13,7 +13,7 @@ export function MetaChip({ icon, children, className }: MetaChipProps) {
     <span
       data-slot="meta-chip"
       className={cn(
-        "inline-flex items-center gap-1.5 rounded-lg bg-secondary px-2.5 py-1.5 text-[11px] font-medium text-muted-foreground ring-1 ring-border/80",
+        "inline-flex items-center gap-1.5 rounded-full bg-secondary px-2.5 py-1.5 text-[11px] font-medium text-muted-foreground ring-1 ring-border/80",
         className,
       )}
     >

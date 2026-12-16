@@ -25,7 +25,7 @@ const desktopLinkClass =
   "relative rounded-full px-3.5 py-2 text-[13px] font-bold text-muted-foreground transition-colors hover:bg-primary/5 hover:text-foreground";
 
 const mobileLinkClass =
-  "flex items-center rounded-2xl px-4 py-4 text-xl font-bold text-muted-foreground transition-colors hover:bg-primary/5 hover:text-primary";
+  "flex items-center rounded-lg px-4 py-4 text-xl font-bold text-muted-foreground transition-colors hover:bg-primary/5 hover:text-primary";
 
 /**
  * Marketing-site navbar: fixed bar, brand, desktop links, and a 3-line mobile menu.

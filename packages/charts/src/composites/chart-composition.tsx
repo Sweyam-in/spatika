@@ -47,7 +47,9 @@ import {
   rangeAreaPath,
   roundedRectPath,
   strongColor,
-  defaultBarRadius,
+  barValueSide,
+  isOuterStackSegment,
+  CHART_SHAPE,
   seriesDataFromDataset,
   seriesHasPlottableData,
   splitDefinedSegments,
@@ -414,7 +416,7 @@ export function ChartContainer({
   hideGrid,
   stacked = false,
   barGapRatio = 0.15,
-  borderRadius: borderRadiusProp,
+  borderRadius = CHART_SHAPE.mark,
   zoom,
   defaultZoom,
   onZoomChange,
@@ -632,7 +634,7 @@ export function ChartContainer({
   const barSeriesCount = resolved.filter((item) => item.type === "bar").length;
   // Single, unstacked bar series get Board's full-height track by default.
   const barTrack = showBarBackgroundProp ?? (barSeriesCount === 1 && !stacked);
-  const borderRadius = borderRadiusProp ?? defaultBarRadius(stacked);
+    // Track behind each bar slot (Board), capped to the chart's mark radius.
   const hoverIndex = useCallback(
     (index: number | null) => {
       if (index == null) {
@@ -1025,7 +1027,7 @@ export function BarPlot() {
                 <path
                   key={`bg-${i}-${s}`}
                   className="spk-chart-bar-bg"
-                  d={roundedRectPath(slotBox.x, ctx.plot.top, slotBox.w, ctx.plot.ih, ctx.borderRadius)}
+                  d={roundedRectPath(slotBox.x, ctx.plot.top, slotBox.w, ctx.plot.ih, Math.min(ctx.borderRadius, CHART_SHAPE.mark))}
                 />
               ));
             })}
@@ -1064,7 +1066,16 @@ export function BarPlot() {
             return (
               <path
                 key={`${item.id}-${i}`}
-                d={roundedRectPath(x, y, ctx.stacked ? ctx.bandwidth : barW, h, ctx.borderRadius)}
+                d={roundedRectPath(
+                  x,
+                  y,
+                  ctx.stacked ? ctx.bandwidth : barW,
+                  h,
+                  ctx.borderRadius,
+                  stacks && !isOuterStackSegment(stacks, s, i)
+                    ? "none"
+                    : barValueSide("vertical", stacks ? stacks[s]![i]!.end < stacks[s]![i]!.start : value < 0),
+                )}
                 fill={paint}
                 style={{ fill: paint }}
                 opacity={opacity}

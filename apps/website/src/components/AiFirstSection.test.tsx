@@ -23,7 +23,7 @@ describe("AiFirstSection", () => {
     expect(screen.getByText(/reusable Spatika skill, and an MCP server/i)).toBeInTheDocument();
     const llms = screen.getByRole("link", { name: "Open llms.txt" });
     expect(llms).toHaveAttribute("href", "/llms.txt");
-    expect(llms.className).toMatch(/min-h-11|h-11/);
+    expect(llms).toHaveClass("spk-btn");
     expect(screen.getByRole("link", { name: "/llms.txt" })).toHaveAttribute("href", "/llms.txt");
     expect(screen.getByRole("link", { name: "/llms-full.txt" })).toHaveAttribute(
       "href",

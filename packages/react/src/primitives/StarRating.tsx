@@ -65,7 +65,7 @@ function Rating({
             aria-checked={locked ? undefined : n === Math.ceil(value)}
             aria-label={`${n} ${emptyLabelText}`}
             disabled={locked}
-            className={cn("relative rounded p-0.5 transition-transform duration-[var(--spk-duration-fast)] ease-[var(--spk-ease-pop)]", locked ? "cursor-default" : "hover:scale-110 active:scale-95")}
+            className={cn("relative rounded-sm p-0.5 transition-transform duration-[var(--spk-duration-fast)] ease-[var(--spk-ease-pop)]", locked ? "cursor-default" : "hover:scale-110 active:scale-95")}
             onMouseEnter={() => {
               if (!locked) setHover(n);
             }}

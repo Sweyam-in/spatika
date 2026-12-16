@@ -529,6 +529,36 @@ export function arcPath(
   return `M${outer0.x} ${outer0.y} A${outerRadius} ${outerRadius} 0 ${large} 1 ${outer1.x} ${outer1.y} L${inner1.x} ${inner1.y} A${innerRadius} ${innerRadius} 0 ${large} 0 ${inner0.x} ${inner0.y} Z`;
 }
 
+/**
+ * A ring segment with round caps, so gauge and radial-bar tracks read as pills bent into an arc
+ * (the same one-line-is-a-pill rule as tags, legend items and calendar event bars). The caps sit
+ * inside `startAngle…endAngle`; a full ring or a solid pie wedge falls back to {@link arcPath}.
+ */
+export function roundedArcPath(
+  cx: number,
+  cy: number,
+  innerRadius: number,
+  outerRadius: number,
+  startAngle: number,
+  endAngle: number,
+): string {
+  const sweep = endAngle - startAngle;
+  if (sweep <= 0 || outerRadius <= 0) return "";
+  if (innerRadius <= 0 || sweep >= 359.999) return arcPath(cx, cy, innerRadius, outerRadius, startAngle, endAngle);
+  const cap = (outerRadius - innerRadius) / 2;
+  const mid = (outerRadius + innerRadius) / 2;
+  const capDeg = (cap / mid) * (180 / Math.PI);
+  let a0 = startAngle + capDeg;
+  let a1 = endAngle - capDeg;
+  if (a1 < a0) a0 = a1 = (startAngle + endAngle) / 2;
+  const large = a1 - a0 > 180 ? 1 : 0;
+  const outer0 = polarPoint(cx, cy, outerRadius, a0);
+  const outer1 = polarPoint(cx, cy, outerRadius, a1);
+  const inner0 = polarPoint(cx, cy, innerRadius, a0);
+  const inner1 = polarPoint(cx, cy, innerRadius, a1);
+  return `M${outer0.x} ${outer0.y} A${outerRadius} ${outerRadius} 0 ${large} 1 ${outer1.x} ${outer1.y} A${cap} ${cap} 0 0 1 ${inner1.x} ${inner1.y} A${innerRadius} ${innerRadius} 0 ${large} 0 ${inner0.x} ${inner0.y} A${cap} ${cap} 0 0 1 ${outer0.x} ${outer0.y} Z`;
+}
+
 export type PieSlice = {
   index: number;
   value: number;
@@ -721,17 +751,92 @@ export function rangeAreaPath(
   return `${top} ${bottom} Z`;
 }
 
+/**
+ * Which corners of a bar are rounded. `"all"` rounds every corner; a side name rounds only the two
+ * corners on that side, so a bar stays square where it meets its baseline and is rounded at the
+ * value end.
+ */
+export type RoundedSide = "all" | "top" | "bottom" | "left" | "right" | "none";
+
+/**
+ * Shape scale for marks drawn in SVG. SVG attributes cannot read CSS variables, so these mirror
+ * `--spk-radius-*` in `@spatika/tokens`: bars and blocks use `mark` (6px, clamped to half the
+ * bar's thickness, so thin bars end in a full round), small inner marks use `markSm`.
+ */
+export const CHART_SHAPE = {
+  mark: 6,
+  markSm: 3,
+  /** Tiles that fill an area (heatmap cells, treemap rectangles); clamped to a quarter of the short side. */
+  tile: 10,
+} as const;
+
+/** Tile radius that keeps small cells square-ish instead of turning them into dots. */
+export function tileRadius(width: number, height: number): number {
+  return Math.max(0, Math.min(CHART_SHAPE.tile, Math.min(width, height) / 4));
+}
+
+/** The value end of a bar: the side a positive or negative value grows towards. */
+export function barValueSide(orientation: "vertical" | "horizontal", negative: boolean): RoundedSide {
+  if (orientation === "vertical") return negative ? "bottom" : "top";
+  return negative ? "left" : "right";
+}
+
+/**
+ * True when segment `s` is the outermost visible segment of its stack at index `i` (same sign),
+ * so only the end of a stack is rounded and the segments inside it meet flush.
+ */
+export function isOuterStackSegment(
+  stacks: StackSegment[][],
+  s: number,
+  i: number,
+  skip?: (series: number) => boolean,
+): boolean {
+  const seg = stacks[s]?.[i];
+  if (!seg || seg.end === seg.start) return false;
+  const positive = seg.end > seg.start;
+  for (let t = s + 1; t < stacks.length; t++) {
+    if (skip?.(t)) continue;
+    const other = stacks[t]?.[i];
+    if (!other || other.end === other.start) continue;
+    if (other.end > other.start === positive) return false;
+  }
+  return true;
+}
+
 export function roundedRectPath(
   x: number,
   y: number,
   width: number,
   height: number,
   radius: number,
+  side: RoundedSide = "all",
 ): string {
   const w = Math.abs(width);
   const h = Math.abs(height);
   const left = width < 0 ? x + width : x;
   const top = height < 0 ? y + height : y;
+  if (side !== "all") {
+    if (side === "none") return `M${left} ${top} h${w} v${h} h${-w} Z`;
+    const vertical = side === "top" || side === "bottom";
+    const r = clamp(radius, 0, vertical ? Math.min(w / 2, h) : Math.min(w, h / 2));
+    if (r <= 0) return `M${left} ${top} h${w} v${h} h${-w} Z`;
+    const tl = side === "top" || side === "left" ? r : 0;
+    const tr = side === "top" || side === "right" ? r : 0;
+    const br = side === "bottom" || side === "right" ? r : 0;
+    const bl = side === "bottom" || side === "left" ? r : 0;
+    const arc = (rr: number, dx: number, dy: number) => (rr > 0 ? ` a${rr} ${rr} 0 0 1 ${dx} ${dy}` : "");
+    return (
+      `M${left + tl} ${top} h${w - tl - tr}` +
+      arc(tr, tr, tr) +
+      ` v${h - tr - br}` +
+      arc(br, -br, br) +
+      ` h${-(w - br - bl)}` +
+      arc(bl, -bl, -bl) +
+      ` v${-(h - bl - tl)}` +
+      arc(tl, tl, -tl) +
+      " Z"
+    );
+  }
   const r = clamp(radius, 0, Math.min(w, h) / 2);
   if (r <= 0) return `M${left} ${top} h${w} v${h} h${-w} Z`;
   return `M${left + r} ${top} h${w - 2 * r} a${r} ${r} 0 0 1 ${r} ${r} v${h - 2 * r} a${r} ${r} 0 0 1 ${-r} ${r} h${-(w - 2 * r)} a${r} ${r} 0 0 1 ${-r} ${-r} v${-(h - 2 * r)} a${r} ${r} 0 0 1 ${r} ${-r} Z`;
