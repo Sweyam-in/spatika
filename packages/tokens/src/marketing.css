@@ -47,7 +47,7 @@
   height: 2px;
   width: 2rem;
   border: none;
-  border-radius: 2px;
+  border-radius: var(--spk-radius-pill);
   background: var(--spk-accent);
 }
 

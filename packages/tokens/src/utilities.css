@@ -3745,15 +3745,9 @@
     }
   }
   @media (width >= 40rem) {
-    .sm\:rounded-b-\[1\.75rem\] {
-      border-bottom-right-radius: 1.75rem;
-      border-bottom-left-radius: 1.75rem;
-    }
-  }
-  @media (width >= 40rem) {
-    .sm\:rounded-b-\[2rem\] {
-      border-bottom-right-radius: 2rem;
-      border-bottom-left-radius: 2rem;
+    .sm\:rounded-b-\[var\(--spk-radius-lg\)\] {
+      border-bottom-right-radius: var(--spk-radius-lg);
+      border-bottom-left-radius: var(--spk-radius-lg);
     }
   }
   @media (width >= 40rem) {

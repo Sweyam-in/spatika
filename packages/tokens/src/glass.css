@@ -160,7 +160,7 @@
   .glass-tabbar {
     position: relative;
     overflow: hidden;
-    border-radius: var(--spk-radius-lg);
+    border-radius: var(--spk-radius-sheet);
     background: var(--spk-glass-tint);
     border: 1px solid var(--spk-glass-border);
     box-shadow: var(--spk-facet);
