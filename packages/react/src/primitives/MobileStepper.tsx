@@ -36,7 +36,7 @@ function MobileStepper({
       {backButton}
       <div className="min-w-0 flex-1">
         {variant === "text" ? (
-          <p className="text-center text-xs font-bold text-muted-foreground">
+          <p className="text-center text-caption font-bold text-muted-foreground">
             {activeStep + 1} / {steps}
           </p>
         ) : variant === "progress" ? (
@@ -47,8 +47,8 @@ function MobileStepper({
               <span
                 key={i}
                 className={cn(
-                  "size-1.5 rounded-full",
-                  i === activeStep ? "bg-primary" : "bg-border",
+                  "size-1.5 rounded-full transition-[background-color,transform] duration-[var(--spk-duration-base)] ease-[var(--spk-ease-soft)]",
+                  i === activeStep ? "scale-[1.35] bg-primary" : "bg-border",
                 )}
               />
             ))}

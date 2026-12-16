@@ -102,7 +102,7 @@ describe.each(Object.keys(THEME_BLOCKS))("%s theme contrast", (name) => {
   );
 
   it("keeps accent and status text readable on surfaces and their muted tints", () => {
-    const tints = { accent: 0.11, success: 0.12, warning: 0.14, danger: 0.11, info: 0.12 };
+    const tints = { accent: 0.11, success: 0.26, warning: 0.3, danger: 0.15, info: 0.2 };
     for (const [role, alpha] of Object.entries(tints)) {
       const text = t[`${role}-text`];
       expect(contrast(text, t.surface), `${role}-text on surface`).toBeGreaterThanOrEqual(4.5);
@@ -140,6 +140,52 @@ describe.each(Object.keys(THEME_BLOCKS))("%s theme contrast", (name) => {
   });
 });
 
+/** Chart marks: dark themes' fills reach 3:1 as shipped; light themes reach it under `data-contrast="more"`. */
+function contrastMoreViz(selectorStart: string) {
+  const start = tokensCss.indexOf(selectorStart);
+  const block = tokensCss.slice(start, tokensCss.indexOf("}", start));
+  const values: Record<string, Rgb> = {};
+  for (const match of block.matchAll(/--spk-(viz-[\w-]+):\s*(#[0-9a-f]{6})\b/gi)) values[match[1]] = hex(match[2]);
+  return values;
+}
+
+describe("chart mark contrast (WCAG 1.4.11)", () => {
+  it.each(["neelam", "sandhya"])("%s series fills reach 3:1 on surfaces", (name) => {
+    const t = themeValues(name);
+    for (let i = 1; i <= 8; i++) {
+      for (const surface of ["surface", "surface-raised", "surface-subtle"]) {
+        expect(contrast(t[`viz-${i}`], t[surface]), `viz-${i} on ${surface}`).toBeGreaterThanOrEqual(3);
+      }
+    }
+  });
+
+  it.each([
+    ["mukta", ':root[data-contrast="more"]'],
+    ["usha", '[data-contrast="more"] .usha'],
+  ])("%s contrast-more series reach 3:1 on surfaces", (name, selector) => {
+    const t = themeValues(name);
+    const more = contrastMoreViz(selector);
+    for (let i = 1; i <= 8; i++) {
+      for (const key of [`viz-${i}`, `viz-${i}-strong`]) {
+        expect(more[key], key).toBeDefined();
+        for (const surface of ["surface", "canvas", "surface-subtle"]) {
+          expect(contrast(more[key], t[surface]), `${key} on ${surface}`).toBeGreaterThanOrEqual(3);
+        }
+      }
+    }
+  });
+
+  it("gives every theme eight series with a strong partner", () => {
+    for (const name of Object.keys(THEME_BLOCKS)) {
+      const t = themeValues(name);
+      for (let i = 1; i <= 8; i++) {
+        expect(t[`viz-${i}`], `${name} viz-${i}`).toBeDefined();
+        expect(t[`viz-${i}-strong`], `${name} viz-${i}-strong`).toBeDefined();
+      }
+    }
+  });
+});
+
 describe("derived token formulas", () => {
   it("derives focus, control border and hovers from the values checked above", () => {
     expect(tokensCss).toContain("--spk-focus: var(--spk-accent-text);");
@@ -150,6 +196,12 @@ describe("derived token formulas", () => {
     );
     expect(tokensCss).toContain("--spk-accent-hover: color-mix(in oklab, var(--spk-accent) 90%, black);");
     expect(tokensCss).toContain("--spk-danger-hover: color-mix(in oklab, var(--spk-danger) 88%, black);");
+    // The tint strengths checked above must be the ones CSS ships.
+    expect(tokensCss).toContain("--spk-accent-muted: color-mix(in oklab, var(--spk-accent) 11%, transparent);");
+    expect(tokensCss).toContain("--spk-success-muted: color-mix(in oklab, var(--spk-success) 26%, transparent);");
+    expect(tokensCss).toContain("--spk-warning-muted: color-mix(in oklab, var(--spk-warning) 30%, transparent);");
+    expect(tokensCss).toContain("--spk-danger-muted: color-mix(in oklab, var(--spk-danger) 15%, transparent);");
+    expect(tokensCss).toContain("--spk-info-muted: color-mix(in oklab, var(--spk-info) 20%, transparent);");
   });
 
   it("defines a complete overlay layer scale", () => {

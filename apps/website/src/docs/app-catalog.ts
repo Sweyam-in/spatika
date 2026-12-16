@@ -390,14 +390,128 @@ export const APP_DOCS: AppDoc[] = [
     related: ["description-list", "career-card", "notification-bell"],
   },
   {
+    slug: "animated-number",
+    name: "AnimatedNumber",
+    category: "Data",
+    importName: "AnimatedNumber",
+    description: "A figure that counts up to its value and eases between changes.",
+    intro:
+      "AnimatedNumber counts from zero on first render and eases from the old value to the new one whenever `value` changes, using the same formats as Metric (currency, percent, compact). Screen readers get the final value only, and reduced motion skips the count.",
+    accessibility: ["The tween is aria-hidden; the final formatted value is always in the accessible text.", "Reduced motion shows the value immediately."],
+    related: ["metric-group", "delta", "activity-rings"],
+  },
+  {
+    slug: "chart-card",
+    name: "ChartCard",
+    category: "Data",
+    importName: "ChartCard",
+    description: "A chart with its headline: label, count-up figure, delta chip, period controls and per-series stat tiles.",
+    intro:
+      "ChartCard is the dashboard chart block: a quiet label, a large tabular figure that counts up, a pastel delta chip, controls on the right (usually a SegmentedControl for the period), the chart, and optional white stat tiles that total each series with its swatch. It sits on a soft grey well by default; `surface=\"default\"` puts it on a white card. Pass `hideLegend` to the chart when you give `stats` — the tiles are the legend.",
+    accessibility: [
+      "The card is a region named by its label.",
+      "The count-up is aria-hidden; the final formatted value is always in the accessible text, and reduced motion skips it.",
+      "Stat tiles are a description list, so each value is announced with its series name; swatches are decorative.",
+    ],
+    related: ["metric-group", "delta", "animated-number", "segmented-control"],
+  },
+  {
+    slug: "bar-list",
+    name: "BarList",
+    category: "Data",
+    importName: "BarList",
+    description: "Ranked rows with a soft bar behind each label — top pages, referrers, devices.",
+    intro:
+      "BarList ranks a handful of things by size: each row carries a label, an optional icon and a value, with a 14% tint of the series colour behind it sized to its share. Rows sort biggest first, become links with `href` or buttons with `onItemClick`, and the bars grow in on mount. Put it inside a ChartCard for the Board bar-list card.",
+    accessibility: [
+      "Rows are a list; label and value are plain text, so the ranking reads without the bars.",
+      "The bars are decorative and the tint keeps text at full contrast.",
+      "Clickable rows are real links or buttons with a visible focus ring.",
+    ],
+    related: ["chart-card", "meter", "metric-group"],
+  },
+  {
+    slug: "meter",
+    name: "Meter",
+    category: "Data",
+    importName: "Meter",
+    description: "How much of a quota is used — a label, a value and a thin rounded track.",
+    intro:
+      "Meter shows a known quantity against a limit: storage, seats, API calls. `tone=\"auto\"` turns the fill warning at 75% and danger at 90%; `segments` breaks the fill into parts with a legend. Use Progress for a task that is still running, Meter for a level that just is.",
+    accessibility: [
+      "Exposed as `role=\"meter\"` named by its label, with min, max, value and the visible value text.",
+      "Colour is never the only signal: the value text is always shown.",
+      "The fill slides in with transform only and stays put under reduced motion.",
+    ],
+    related: ["progress", "bar-list", "activity-rings"],
+  },
+  {
+    slug: "contribution-graph",
+    name: "ContributionGraph",
+    category: "Data",
+    importName: "ContributionGraph",
+    description: "A year of daily activity as a grid of days in five shades of one colour.",
+    intro:
+      "ContributionGraph draws a calendar heatmap — commits, sessions, workouts — one column per week. Shades step at 1 and the 25/50/75% points of the busiest day (or your `thresholds`), month labels sit on top, a Less → More legend underneath, and hovering a day shows its count and date. Cells pop in column by column.",
+    accessibility: [
+      "The grid is an image named with the total (\"958 contributions in the last year\"); pair it with a summary or table when single days matter.",
+      "Hover labels repeat the exact count and date in text.",
+      "Reduced motion shows the grid without the entrance.",
+    ],
+    related: ["chart-card", "bar-list", "calendar"],
+  },
+  {
+    slug: "sidebar",
+    name: "Sidebar",
+    category: "Navigation",
+    importName: "Sidebar",
+    description: "Spatika app navigation with icon tabs, quick search, collapsible tree sections and a rail that folds smoothly.",
+    intro:
+      "Sidebar fills the `AppShell` `sidebar` slot. Slots stack top to bottom: `tabs` (`SidebarTabs` switches between navigation sets — the current tab widens to show its name), `header` (a `WorkspaceSwitcher` or `UserMenu`, sharing a row with the collapse `toggle`), `search` (`SidebarSearch`, a pill that folds to a round button), the `NavSection`s, and `footer` (`SidebarCard`, help, account). The current page is Spatika's raised white pill with the prism rail; `activeStyle=\"solid\"` fills it with the accent instead. `NavSection` takes `collapsible` and `tree`. Collapsing animates the rail width only: labels fade and blur out while icons stay where they are. Every addition is opt-in, so an existing sidebar looks the same until you use them; `AppShell layout=\"floating\"` hangs the sidebar as a panel beside the content.",
+    accessibility: [
+      "The navigation is a `nav` landmark; the current page carries `aria-current=\"page\"`.",
+      "`SidebarTabs` is a tablist: Left / Right / Home / End move between tabs, and only the selected tab is in the tab order.",
+      "Collapsible sections are buttons with `aria-expanded`; folded rows are `inert`, so they leave the tab order.",
+      "In the collapsed rail every item, the search and the toggle keep their accessible names and show a tooltip.",
+      "Motion respects reduced-motion: the rail, tabs and sections change without animating.",
+    ],
+    related: ["app-shell", "command-palette", "mobile-tab-bar"],
+  },
+  {
+    slug: "carousel",
+    name: "Carousel",
+    category: "Media",
+    importName: "Carousel",
+    description: "A row of slides that scrolls and snaps natively, with arrows and dots.",
+    intro:
+      "Carousel lays children out in a snapping track: swipe, trackpad and arrow keys all scroll it, the arrows step one slide, and the dots jump. `slidesPerView` takes a number or per-breakpoint values. Nothing auto-advances.",
+    accessibility: [
+      "The carousel is a group with `aria-roledescription=\"carousel\"`; each slide is announced as \"2 of 7\".",
+      "The track is focusable and Left / Right move between slides; arrows disable at the ends.",
+      "Dots have 24px hit areas and `aria-current` on the visible slide; reduced motion jumps instead of smooth-scrolling.",
+    ],
+    related: ["photo-viewer", "aspect-ratio"],
+  },
+  {
+    slug: "activity-rings",
+    name: "ActivityRings",
+    category: "Data",
+    importName: "ActivityRings",
+    description: "Concentric progress rings for a few related goals, with a named legend.",
+    intro:
+      "ActivityRings draws two to four goals as concentric rings that sweep in on mount. Each ring takes a label, a value and the max that closes it; colour comes from the chart palette. Overshoot clamps at a closed ring, and the legend names every ring so colour never carries meaning alone.",
+    accessibility: ["The figure is an image named with every ring's percentage; the legend repeats label and value as text."],
+    related: ["metric-group", "animated-number", "gauge"],
+  },
+  {
     slug: "delta",
     name: "Delta",
     category: "Data",
     importName: "Delta",
     description: "Change versus a baseline, with direction, sign and colour that follow intent.",
     intro:
-      "Delta shows how much something moved: +12.4% vs last month. It formats the number, picks the arrow and colour from the sign, and flips the colour with `intent=\"inverse\"` for metrics where down is good — churn, latency, cost.",
-    accessibility: ["The sign and arrow carry the direction, not colour alone; tabular figures keep columns aligned."],
+      "Delta shows how much something moved: +12.4% vs last month. It formats the number as a pastel chip, picks the colour from the sign, and flips the colour with `intent=\"inverse\"` for metrics where down is good — churn, latency, cost. Pass `showIcon` to add an arrow.",
+    accessibility: ["The explicit sign carries the direction, not colour alone; tabular figures keep columns aligned."],
     related: ["metric-group", "stat-card", "sparkline"],
   },
   {
@@ -469,6 +583,20 @@ export const APP_DOCS: AppDoc[] = [
       "Callout highlights one paragraph of context inside a page: a tip, a warning about a consequence, a note about how something works. It is static content; use Alert when the message is about the current state of the app.",
     accessibility: ["Put the key point in the title; tone is reinforced by the heading text, not only colour."],
     related: ["alert", "result-state", "prose"],
+  },
+  {
+    slug: "theme-toggle",
+    name: "ThemeToggle",
+    category: "Feedback",
+    importName: "ThemeToggle",
+    description: "Light / dark switch — a sun/moon button for headers or a labelled row for menus.",
+    intro:
+      "ThemeToggle flips between a light and a dark theme (`mukta` and `neelam` by default). Inside SpatikaThemeProvider it needs no props; outside, pass `dark` and `onDarkChange`. `variant=\"switch\"` is Board's settings row: icon, label and a small switch.",
+    accessibility: [
+      "The icon button is a toggle (`aria-pressed`) named \"Dark mode\"; the row variant is a labelled switch.",
+      "The sun and moon swap with a quarter turn that is removed under reduced motion.",
+    ],
+    related: ["switch", "top-bar"],
   },
   {
     slug: "notification-bell",

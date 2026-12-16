@@ -36,6 +36,7 @@ imports; app colours and fonts go in the plugin's `theme` option. See `packages/
 - Structure pages with `PageSection` / `PageHeader`; reach for a `Card` only when the thing *is* an object
 - Solid surfaces by default — `surface="glass"` only for chrome floating over content or media
 - Set density with `data-density="compact"` (or `<AppShell density>`) instead of resizing controls by hand
+- Size things by role, not by value: `rounded-control` / `rounded-overlay` / `rounded-card` / `rounded-modal`, `shadow-card` / `shadow-overlay` / `shadow-modal`, the type scale (`text-caption`, `text-body`, `text-title-3`) — see DESIGN.md › Roles
 - Numbers people compare get `.spk-numeric` (tables, metrics and charts already do)
 - Animate colour, shadow and transform only
 
@@ -51,6 +52,7 @@ and `useIsMobile` / `useBreakpoint`. Guide: https://spatika.sweyam.com/customize
 | Need | Component |
 |---|---|
 | Application frame | `AppShell` + `Sidebar` / `NavSection` / `NavItem` / `TopBar` |
+| Board-style sidebar (tabs, quick search, folding sections, promo card) | `Sidebar` `tabs` / `search` / `toggle` + `SidebarTabs`, `SidebarSearch`, `SidebarCard`; `AppShell layout="floating"` |
 | Workspace + account menus | `WorkspaceSwitcher`, `UserMenu` |
 | ⌘K palette | `SearchTrigger` + `CommandPalette` |
 | Page title block | `PageHeader` |
@@ -58,13 +60,17 @@ and `useIsMobile` / `useBreakpoint`. Guide: https://spatika.sweyam.com/customize
 | Framed object (chart, table, feed) | `Panel` |
 | Container for a record | `Card` (`surface="default" \| "raised" \| "subtle" \| "sunken" \| "glass"`) |
 | KPI / metric strip | `Metric`, `MetricGroup`, `Delta` |
+| Chart with headline + stat tiles | `ChartCard` (wrap a chart from `@spatika/charts`) |
+| Ranked rows / quota / activity calendar | `BarList`, `Meter`, `ContributionGraph` |
+| Light–dark switch | `ThemeToggle` |
+| Slides | `Carousel` |
 | Professional table | `DataTable` |
 | Simple table | `Table` (+ `density`, `stickyHeader`, sortable `TableHead`) |
 | Labeled field | `FormField` + `Input` / `Select` / `Textarea` |
 | Filters | `FilterSheet` + `ChipGroup`, or `DataTable` `toolbar` |
 | Empty list | `EmptyState` |
 | Titled modal | `Dialog` (bottom sheet on phones) · destructive confirm: `AlertDialog` |
-| Side panel | `Sheet` · mobile drawer: `BottomSheet` |
+| Side panel | `Sheet` (+ `SheetHeader` / `SheetBody` / `SheetFooter`) · mobile drawer: `BottomSheet` |
 | Toast stack | `Toaster` + `useToast` |
 | Mobile navigation | `MobileTabBar` (pass to `AppShell mobileNav`) |
 | Charts | `BarChart`, `LineChart`, `AreaChart`, `SparkLineChart`, `PieChart`, `ChartContainer` from `@spatika/charts` |

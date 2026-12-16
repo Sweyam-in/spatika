@@ -1,4 +1,5 @@
 
+import { usePresence } from "../lib/use-presence";
 import * as React from "react";
 import { CheckIcon, ChevronDownIcon, ChevronUpIcon } from "lucide-react";
 
@@ -307,7 +308,8 @@ const SelectContent = React.forwardRef<
     }
   };
 
-  if (!open) return null;
+  const { present, state } = usePresence(open, contentRef);
+  if (!present) return null;
 
   const triggerTop = triggerRef.current?.getBoundingClientRect().top ?? 0;
   const availableHeight = floating
@@ -324,7 +326,7 @@ const SelectContent = React.forwardRef<
       <div
         ref={composeRefs(ref, contentRef)}
         data-slot="select-content"
-        data-state="open"
+        data-state={state}
         data-side={floating?.side ?? "bottom"}
         id={contentId}
         role="listbox"
@@ -351,7 +353,7 @@ const SelectContent = React.forwardRef<
       >
         <div
           className={cn(
-            "p-1",
+            "spk-overlay--menu",
             position === "popper" && "w-full min-w-full",
           )}
         >

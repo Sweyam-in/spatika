@@ -11,6 +11,7 @@ import { Seo } from "@/components/Seo";
 import { SITE } from "@/data/site";
 import App from "./App";
 import "./styles.css";
+import "./site-3.css";
 
 const basename = import.meta.env.BASE_URL.replace(/\/$/, "");
 

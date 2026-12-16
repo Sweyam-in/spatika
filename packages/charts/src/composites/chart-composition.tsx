@@ -46,6 +46,7 @@ import {
   pointScale,
   rangeAreaPath,
   roundedRectPath,
+  strongColor,
   barValueSide,
   isOuterStackSegment,
   CHART_SHAPE,
@@ -193,6 +194,10 @@ type ChartContextValue = {
   showCursor: boolean;
   tooltipTrigger: ChartTooltipTrigger;
   showBarBackground: boolean;
+  /** Bars sit in full-height tracks (Board style); the track replaces grid lines as the frame. */
+  barTrack: boolean;
+  /** Point the shared tooltip, cursor and active dots at a category (column hover). */
+  hoverIndex: (index: number | null) => void;
 };
 
 const ChartContext = createContext<ChartContextValue | null>(null);
@@ -438,7 +443,7 @@ export function ChartContainer({
   stackOffset = "sign",
   minPointSize = 0,
   maxBarSize,
-  showBarBackground = false,
+  showBarBackground: showBarBackgroundProp,
   loading = false,
   emptyText,
   onMouseMove,
@@ -500,7 +505,11 @@ export function ChartContainer({
     : leftDomain;
   const ticksLeft = niceTicks(leftDomain[0], leftDomain[1], 5);
   const ticksRight = niceTicks(rightDomain[0], rightDomain[1], 5);
-  const scaleType = xConfig?.scaleType ?? inferScaleType(xConfig?.data ?? categories);
+  const inferredScale = inferScaleType(xConfig?.data ?? categories);
+  // Categorical lines and areas run edge to edge on a point scale; bands are only for bars.
+  const scaleType =
+    xConfig?.scaleType ??
+    (inferredScale === "band" && !resolved.some((item) => item.type === "bar") ? "point" : inferredScale);
   const yLeftRange: [number, number] = leftAxis?.reversed ? [plot.top, plot.bottom] : [plot.bottom, plot.top];
   const yRightRange: [number, number] = rightAxis?.reversed ? [plot.top, plot.bottom] : [plot.bottom, plot.top];
   const yLeft = linearScale(leftDomain, yLeftRange);
@@ -622,6 +631,25 @@ export function ChartContainer({
     );
   }, [bandwidth, categories, defaultIndex, formatHoverValue, hidden, plot, plotWidth, resolved, sharedTooltip, xAt]);
 
+  const barSeriesCount = resolved.filter((item) => item.type === "bar").length;
+  // Single, unstacked bar series get Board's full-height track by default.
+  const barTrack = showBarBackgroundProp ?? (barSeriesCount === 1 && !stacked);
+    // Track behind each bar slot (Board), capped to the chart's mark radius.
+  const hoverIndex = useCallback(
+    (index: number | null) => {
+      if (index == null) {
+        applyHover(null);
+        return;
+      }
+      applyHover(
+        hoverFromIndex(index, resolved, hidden, categories, xAt, bandwidth, plot, sharedTooltip, formatHoverValue),
+      );
+    },
+    // plot is rebuilt each render from primitives; its fields are the real dependencies.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [applyHover, resolved, hidden, categories, xAt, bandwidth, plot.top, plot.left, plot.iw, sharedTooltip, formatHoverValue],
+  );
+
   const ctx: ChartContextValue = {
     slot,
     width: plotWidth,
@@ -670,10 +698,13 @@ export function ChartContainer({
     showLabels,
     stackOffset,
     minPointSize,
-    maxBarSize,
+    // Tracked bars stay slim on wide plots (Board caps them near 40px) instead of turning into slabs.
+    maxBarSize: maxBarSize ?? (barTrack ? TRACKED_BAR_MAX : undefined),
     showCursor,
     tooltipTrigger,
-    showBarBackground,
+    showBarBackground: barTrack,
+    barTrack,
+    hoverIndex,
   };
 
   const legend = seriesMeta(resolved, colors);
@@ -820,6 +851,11 @@ export function ChartSurface({ children, className }: { children?: ReactNode; cl
     }
   };
 
+  const columnHover =
+    ctx.tooltipTrigger === "hover" &&
+    ctx.categories.length > 0 &&
+    !ctx.series.some((item) => item.type === "scatter");
+
   const onPointerMove = (event: ReactPointerEvent<SVGSVGElement>) => {
     const svg = event.currentTarget;
     const bounds = svg.getBoundingClientRect();
@@ -827,6 +863,16 @@ export function ChartSurface({ children, className }: { children?: ReactNode; cl
     if (ctx.brush) {
       setBrush({ x0: ctx.brush.x0, x1: x });
       return;
+    }
+    if (!drag.current && columnHover) {
+      // Hovering anywhere in a column reads that category — marks keep their own, item-level hover.
+      const onMark = (event.target as Element | null)?.closest?.(".spk-chart-mark:not(.spk-chart-anchor)");
+      const y = event.clientY - bounds.top;
+      const inside = x >= plot.left && x <= plot.right && y >= plot.top && y <= plot.bottom;
+      if (!onMark && inside) {
+        const index = nearestCategory(x, ctx.categories.length, ctx.xAt, ctx.bandwidth);
+        if (index != null && ctx.hover?.dataIndex !== index) ctx.hoverIndex(index);
+      }
     }
     if (!drag.current) return;
     const dx = (x - drag.current.x) / plot.iw;
@@ -869,13 +915,31 @@ export function ChartSurface({ children, className }: { children?: ReactNode; cl
   );
 }
 
+function nearestCategory(
+  x: number,
+  count: number,
+  xAt: (index: number) => number,
+  bandwidth: number,
+): number | null {
+  let best: number | null = null;
+  let bestDistance = Infinity;
+  for (let i = 0; i < count; i++) {
+    const distance = Math.abs(xAt(i) + bandwidth / 2 - x);
+    if (distance < bestDistance) {
+      bestDistance = distance;
+      best = i;
+    }
+  }
+  return best;
+}
+
 function clamp01(value: number) {
   return Math.min(1, Math.max(0, value));
 }
 
 export function ChartsGrid() {
-  const { hideGrid, ticksLeft, yAt, plot } = useChartContext();
-  if (hideGrid) return null;
+  const { hideGrid, ticksLeft, yAt, plot, barTrack } = useChartContext();
+  if (hideGrid || barTrack) return null;
   return (
     <CartesianGrid
       ticks={ticksLeft}
@@ -888,11 +952,14 @@ export function ChartsGrid() {
   );
 }
 
+const TRACKED_BAR_MAX = 40;
+
 export function ChartsXAxis() {
-  const { xAxis, categories, xAt, plot } = useChartContext();
+  const { xAxis, categories, xAt, bandwidth, plot } = useChartContext();
   if (xAxis?.hide) return null;
+  // Band scales return the band's start; labels sit under the band's centre.
   return (
-    <CategoryAxis labels={categories} position={xAt} y={plot.bottom} tickAngle={xAxis?.tickAngle} />
+    <CategoryAxis labels={categories} position={(i) => xAt(i) + bandwidth / 2} y={plot.bottom} tickAngle={xAxis?.tickAngle} />
   );
 }
 
@@ -950,17 +1017,20 @@ export function BarPlot() {
       <PlotClip slot="bar-plot">
         {ctx.showBarBackground && ctx.bandwidth > 0 ? (
           <g data-slot="bar-background">
-            {ctx.categories.map((_, i) => (
-              <rect
-                key={`bg-${i}`}
-                className="spk-chart-bar-bg"
-                x={ctx.xAt(i)}
-                y={ctx.plot.top}
-                width={ctx.bandwidth}
-                height={ctx.plot.ih}
-                rx={Math.min(ctx.borderRadius, CHART_SHAPE.mark)}
-              />
-            ))}
+            {ctx.categories.flatMap((_, i) => {
+              // One track per bar slot (Board): same width and radius as the bar it holds.
+              const slots = ctx.stacked ? [{ x: ctx.xAt(i), w: ctx.bandwidth }] : bars.map((_, s) => ({
+                x: ctx.xAt(i) + s * (slotW + gap) + barPad,
+                w: barW,
+              }));
+              return slots.map((slotBox, s) => (
+                <path
+                  key={`bg-${i}-${s}`}
+                  className="spk-chart-bar-bg"
+                  d={roundedRectPath(slotBox.x, ctx.plot.top, slotBox.w, ctx.plot.ih, Math.min(ctx.borderRadius, CHART_SHAPE.mark))}
+                />
+              ));
+            })}
           </g>
         ) : null}
         {bars.map((item, s) =>
@@ -983,6 +1053,8 @@ export function BarPlot() {
             const y = y2 >= y1 ? y2 - h : y1;
             const opacity = markOpacity(ctx.highlightScope, ctx.highlighted, item.id, i);
             const color = seriesItemColor(item.color, item.itemColors, i);
+            // The hovered column deepens to the strong shade (Board's active bar).
+            const paint = ctx.hover?.dataIndex === i ? strongColor(color) : color;
             const event: ChartItemEvent = {
               seriesId: item.id,
               seriesLabel: item.label,
@@ -1004,8 +1076,8 @@ export function BarPlot() {
                     ? "none"
                     : barValueSide("vertical", stacks ? stacks[s]![i]!.end < stacks[s]![i]!.start : value < 0),
                 )}
-                fill={color}
-                style={{ fill: color }}
+                fill={paint}
+                style={{ fill: paint }}
                 opacity={opacity}
                 {...bindChartMark({
                   event,
@@ -1070,14 +1142,27 @@ function LineLikePlot({ types, slot }: { types: ComposedSeriesType[]; slot: stri
         const mapped = item.data.map((value, i) => {
           if (value == null) return null;
           const yValue = stackedSegs ? stackedSegs[i]!.end : value;
-          return { x: ctx.xAt(i), y: ctx.yAt(yValue, item.yAxisId), value, i };
+          return { x: ctx.xAt(i) + ctx.bandwidth / 2, y: ctx.yAt(yValue, item.yAxisId), value, i };
         });
         const segments = splitDefinedSegments(mapped, item.connectNulls);
         const pts = mapped.filter((p): p is { x: number; y: number; value: number; i: number } => p != null);
         const opacity = markOpacity(ctx.highlightScope, ctx.highlighted, item.id);
         const valueFormat = plotValueFormat(ctx, item.yAxisId);
+        const stroke = strongColor(item.color);
+        const gradientId = `${ctx.clipPathId}-fill-${s}`;
+        const activePoint =
+          ctx.hover?.dataIndex != null ? pts.find((pt) => pt.i === ctx.hover?.dataIndex) : undefined;
         return (
           <g key={item.id} opacity={opacity}>
+            {fill ? (
+              <defs>
+                {/* Board's soft wash: strong at the line, almost gone at the baseline. */}
+                <linearGradient id={gradientId} x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stopColor={item.color} stopOpacity={stackedSegs ? 0.5 : 0.34} />
+                  <stop offset="100%" stopColor={item.color} stopOpacity={stackedSegs ? 0.12 : 0.02} />
+                </linearGradient>
+              </defs>
+            ) : null}
             {segments.map((seg, segIndex) => {
               const baseline = stackedSegs
                 ? seg.map((pt) => ({
@@ -1094,16 +1179,15 @@ function LineLikePlot({ types, slot }: { types: ComposedSeriesType[]; slot: stri
                           ? rangeAreaPath(seg, baseline, item.curve)
                           : areaPath(seg, ctx.plot.bottom, item.curve)
                       }
-                      fill={item.color}
-                      opacity={baseline ? 0.88 : 0.12}
-                      className="spk-chart-mark"
+                      fill={`url(#${gradientId})`}
+                      className="spk-chart-mark spk-chart-area"
                     />
                   ) : null}
                   <path
                     d={linePath(seg, item.curve)}
                     fill="none"
-                    stroke={item.color}
-                    strokeWidth={1.75}
+                    stroke={stroke}
+                    strokeWidth={2}
                     strokeLinejoin="round"
                     strokeLinecap="round"
                     strokeDasharray={item.strokeDasharray}
@@ -1168,6 +1252,18 @@ function LineLikePlot({ types, slot }: { types: ComposedSeriesType[]; slot: stri
                     />
                   );
                 })}
+            {activePoint ? (
+              <circle
+                className="spk-chart-active-dot"
+                data-slot="chart-active-dot"
+                cx={activePoint.x}
+                cy={activePoint.y}
+                r={4.5}
+                fill={stroke}
+                pointerEvents="none"
+                aria-hidden
+              />
+            ) : null}
           </g>
         );
       })}
@@ -1318,8 +1414,21 @@ export function ChartsReferenceLine() {
 
 /** Vertical hover guide at the active category (Recharts Tooltip cursor). */
 export function ChartsCursor() {
-  const { hover, xAt, bandwidth, plot, showCursor } = useChartContext();
+  const { hover, xAt, bandwidth, plot, showCursor, barTrack, maxBarSize, borderRadius } = useChartContext();
   if (!showCursor || hover?.dataIndex == null) return null;
+  if (barTrack && bandwidth > 0) {
+    // Over bar tracks the cursor is an outline around the hovered track (Board's active bar).
+    const w = Math.min(maxBarSize ?? bandwidth, bandwidth);
+    const x0 = xAt(hover.dataIndex) + (bandwidth - w) / 2;
+    return (
+      <path
+        data-slot="chart-cursor"
+        className="spk-chart-cursor spk-chart-cursor--track"
+        d={roundedRectPath(x0 - 1, plot.top - 1, w + 2, plot.ih + 2, borderRadius + 1)}
+        fill="none"
+      />
+    );
+  }
   const x = xAt(hover.dataIndex) + bandwidth / 2;
   return (
     <line

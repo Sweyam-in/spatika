@@ -1,0 +1,188 @@
+/**
+ * Spatika 3.0 motion — fluid, quick, restrained (Board UI's rhythm).
+ *
+ * - Colour, border and shadow change in 150ms with plain `ease`.
+ * - Presses scale to 0.98 over 220ms and release over 420ms on the same in-out curve, so a tap
+ *   reads as a soft squeeze rather than a bounce. Nothing lifts on hover.
+ * - Entrances use `--spk-ease-soft` (ease-out-expo): fast start, long settle.
+ * - Only opacity, transform, colour and shadow animate. Every rule collapses under
+ *   prefers-reduced-motion.
+ */
+@layer components {
+  /* ── Press ─────────────────────────────────────────────────────────────── */
+  .spk-btn,
+  .spk-press {
+    transition:
+      background-color var(--spk-motion-hover),
+      background-image var(--spk-motion-hover),
+      border-color var(--spk-motion-hover),
+      box-shadow var(--spk-motion-hover),
+      color var(--spk-motion-hover),
+      transform var(--spk-motion-release);
+  }
+
+  .spk-btn:active:not(:disabled):not([aria-disabled="true"]),
+  .spk-press:active:not(:disabled):not([aria-disabled="true"]) {
+    transform: scale(var(--spk-press-scale));
+    transition-duration: var(--spk-duration-fast), var(--spk-duration-fast), var(--spk-duration-fast),
+      var(--spk-duration-fast), var(--spk-duration-fast), var(--spk-duration-press);
+  }
+
+  /* Small targets squeeze a little harder so the press is still visible. */
+  .spk-btn--xs:active:not(:disabled),
+  .spk-btn--icon:active:not(:disabled) {
+    transform: scale(0.94);
+  }
+
+  /* ── Interactive surfaces: the shadow deepens, nothing jumps. ───────────── */
+  .spk-surface[data-interactive="true"] {
+    transition:
+      transform var(--spk-motion-release),
+      box-shadow var(--spk-duration-slow) var(--spk-ease-soft),
+      border-color var(--spk-motion-hover);
+  }
+
+  .spk-surface[data-interactive="true"]:hover {
+    box-shadow: var(--spk-shadow-float);
+    border-color: var(--spk-border-strong);
+  }
+
+  .spk-surface[data-interactive="true"]:active {
+    transform: scale(0.995);
+    transition-duration: var(--spk-duration-press);
+  }
+
+  /* ── Stagger a group's children in: <div data-spk-stagger>…</div> ───────── */
+  [data-spk-stagger] > * {
+    animation: spk-rise-in var(--spk-duration-slower) var(--spk-ease-soft) both;
+  }
+
+  [data-spk-stagger] > :nth-child(1) { animation-delay: calc(var(--spk-stagger) * 0); }
+  [data-spk-stagger] > :nth-child(2) { animation-delay: calc(var(--spk-stagger) * 1); }
+  [data-spk-stagger] > :nth-child(3) { animation-delay: calc(var(--spk-stagger) * 2); }
+  [data-spk-stagger] > :nth-child(4) { animation-delay: calc(var(--spk-stagger) * 3); }
+  [data-spk-stagger] > :nth-child(5) { animation-delay: calc(var(--spk-stagger) * 4); }
+  [data-spk-stagger] > :nth-child(6) { animation-delay: calc(var(--spk-stagger) * 5); }
+  [data-spk-stagger] > :nth-child(7) { animation-delay: calc(var(--spk-stagger) * 6); }
+  [data-spk-stagger] > :nth-child(n + 8) { animation-delay: calc(var(--spk-stagger) * 7); }
+
+  @keyframes spk-rise-in {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+  }
+
+  /* ── Small, reusable motions (Board's vocabulary) ──────────────────────── */
+
+  /* A changed number settles in: put it on the element whose `key` changes. */
+  .spk-animate-number {
+    animation: spk-number-in var(--spk-duration-press) ease-out;
+  }
+
+  @keyframes spk-number-in {
+    from {
+      opacity: 0.35;
+    }
+  }
+
+  /* Label swap: the old label rises out, the new one rises in. */
+  .spk-animate-swap-in {
+    animation: spk-swap-in var(--spk-duration-press) ease-out both;
+  }
+
+  .spk-animate-swap-out {
+    animation: spk-swap-out var(--spk-duration-press) ease-out both;
+  }
+
+  @keyframes spk-swap-in {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+  }
+
+  @keyframes spk-swap-out {
+    to {
+      opacity: 0;
+      transform: translateY(-10px);
+    }
+  }
+
+  /* A new row slides down from under the row above it. */
+  .spk-animate-row-in {
+    animation:
+      spk-row-slide-in var(--spk-duration-slower) var(--spk-ease-soft) both,
+      spk-fade-in var(--spk-duration-slow) ease-out both;
+  }
+
+  @keyframes spk-row-slide-in {
+    from {
+      transform: translateY(-40%);
+    }
+  }
+
+  /* A cell or chip pops into place (heatmaps, tags, status changes). */
+  .spk-animate-cell-pop {
+    animation: spk-cell-pop 380ms ease-out both;
+  }
+
+  @keyframes spk-cell-pop {
+    from {
+      opacity: 0;
+      transform: scale(0.5);
+    }
+  }
+
+  /* A check mark draws itself: put it on an SVG path with pathLength="1". */
+  .spk-animate-check {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation: spk-check-draw 200ms cubic-bezier(0.65, 0, 0.35, 1) forwards;
+  }
+
+  @keyframes spk-check-draw {
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+
+  /* Gradient text and accent wash: the colourful signature, token-derived. */
+  .spk-gradient-text {
+    background-image: linear-gradient(100deg, var(--spk-viz-1), var(--spk-viz-2) 45%, var(--spk-viz-3));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .spk-btn,
+    .spk-press,
+    .spk-surface[data-interactive="true"] {
+      transform: none !important;
+    }
+
+    [data-spk-stagger] > *,
+    .spk-animate-number,
+    .spk-animate-swap-in,
+    .spk-animate-row-in,
+    .spk-animate-cell-pop {
+      animation: none;
+    }
+
+    .spk-animate-swap-out {
+      animation: spk-fade-out var(--spk-duration-fast) linear both;
+    }
+
+    .spk-animate-check {
+      animation: none;
+      stroke-dashoffset: 0;
+    }
+  }
+
+  @keyframes spk-fade-out {
+    to {
+      opacity: 0;
+    }
+  }
+}

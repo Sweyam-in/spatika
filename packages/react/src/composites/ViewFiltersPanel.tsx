@@ -43,9 +43,9 @@ export function ViewFiltersPanel({
       <BottomSheet open={open} onOpenChange={onOpenChange} className={className}>
         <div className="flex items-start justify-between gap-3 border-b border-border/40 px-4 py-3">
           <div className="min-w-0">
-            <h2 className="text-base font-semibold tracking-tight">{title}</h2>
+            <h2 className="text-body-lg font-semibold tracking-tight">{title}</h2>
             {description ? (
-              <p className="mt-0.5 text-xs font-medium text-muted-foreground">{description}</p>
+              <p className="mt-0.5 text-caption font-medium text-muted-foreground">{description}</p>
             ) : null}
           </div>
           <div className="flex shrink-0 items-center gap-1">

@@ -639,6 +639,30 @@ const columns: DataTableColumn<Customer>[] = [
   bulkActions={(rows, clear) => <Button size="xs" variant="secondary" onClick={clear}>Export {rows.length}</Button>}
 />`,
 
+  sidebar: `import { AppShell, NavItem, NavSection, Sidebar, SidebarCard, SidebarSearch, SidebarTabs, UserMenu } from "@spatika/react";
+
+<AppShell
+  sidebar={
+    <Sidebar
+      toggle
+      tabs={<SidebarTabs value={tab} onValueChange={setTab} items={[{ value: "home", label: "Home", icon: <Home /> }, { value: "inbox", label: "Inbox", icon: <Inbox /> }]} />}
+      header={<UserMenu name="Mira Kapoor" email="mira@northwind.io" />}
+      search={<SidebarSearch onOpen={() => setPaletteOpen(true)} />}
+      footer={<SidebarCard title="Try the planner" description="See capacity live." onDismiss={dismiss} />}
+    >
+      <NavSection>
+        <NavItem icon={<Home />} label="Home" meta="152" active />
+        <NavItem icon={<CalendarDays />} label="Calendar" />
+      </NavSection>
+      <NavSection title="Workspace" collapsible tree>
+        <NavItem icon={<Settings />} label="Settings" />
+      </NavSection>
+    </Sidebar>
+  }
+>
+  {children}
+</AppShell>`,
+
   "app-shell": `import { AppShell, NavItem, NavSection, SearchTrigger, Sidebar, TopBar, UserMenu, WorkspaceSwitcher } from "@spatika/react";
 
 <AppShell
@@ -1258,6 +1282,68 @@ export function CustomSurface() {
   sparkline: `import { SparkLineChart } from "@spatika/charts";
 
 <SparkLineChart data={[8, 12, 9, 16, 14, 22, 18]} labels={["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]} height={64} />`,
+
+  "activity-rings": `import { ActivityRings } from "@spatika/react";
+
+<ActivityRings
+  rings={[
+    { label: "Move", value: 420, max: 600 },
+    { label: "Exercise", value: 24, max: 30 },
+    { label: "Stand", value: 9, max: 12 },
+  ]}
+/>`,
+
+  "chart-card": `import { BarChart, ChartCard, SegmentedControl } from "@spatika/react";
+
+<ChartCard
+  label="Earned so far"
+  value={7462}
+  format="currency"
+  precision={0}
+  delta={0.124}
+  actions={
+    <SegmentedControl aria-label="Period" size="sm" value={period} onChange={setPeriod}
+      options={[{ value: "weekly", label: "Weekly" }, { value: "monthly", label: "Monthly" }]} />
+  }
+  stats={[{ label: "Online", value: 5120, color: "var(--chart-1)" }]}
+>
+  <BarChart height={200} xAxis={[{ data: days }]} series={[{ data: earnings, label: "Earnings" }]} hideLegend />
+</ChartCard>`,
+
+  "bar-list": `import { BarList } from "@spatika/react";
+
+<BarList
+  items={[
+    { label: "Desktop", value: 29410 },
+    { label: "Mobile", value: 14940 },
+    { label: "Tablet", value: 3860 },
+  ]}
+  format="compact"
+/>`,
+
+  meter: `import { Meter } from "@spatika/react";
+
+<Meter label="Storage" value={7.2} max={10} valueLabel={(v, max) => \`\${v} of \${max} GB\`} />`,
+
+  "contribution-graph": `import { ContributionGraph } from "@spatika/react";
+
+<ContributionGraph data={days /* { date: "2026-03-14", count: 4 }[] */} />`,
+
+  carousel: `import { Carousel } from "@spatika/react";
+
+<Carousel label="Featured work" slidesPerView={{ xs: 1, md: 2 }}>
+  {items.map((item) => <ProjectCard key={item.id} {...item} />)}
+</Carousel>`,
+
+  "theme-toggle": `import { ThemeToggle } from "@spatika/react";
+
+// Inside <SpatikaThemeProvider>: flips mukta ↔ neelam.
+<ThemeToggle />
+<ThemeToggle variant="switch" />`,
+
+  "animated-number": `import { AnimatedNumber } from "@spatika/react";
+
+<AnimatedNumber value={48250} format="currency" precision={0} />`,
 
   gauge: `import { Gauge } from "@spatika/charts";
 

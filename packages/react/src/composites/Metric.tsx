@@ -22,6 +22,7 @@ export type DeltaProps = Omit<React.ComponentProps<"span">, "children"> & {
   variant?: "soft" | "plain";
   /** Override the rendered text. */
   label?: ReactNode;
+  /** Arrow before the number. Off by default: the sign already reads the direction. */
   showIcon?: boolean;
 };
 
@@ -37,7 +38,7 @@ export function Delta({
   intent = "normal",
   variant = "soft",
   label,
-  showIcon = true,
+  showIcon = false,
   className,
   ...props
 }: DeltaProps) {

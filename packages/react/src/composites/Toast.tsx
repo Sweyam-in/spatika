@@ -11,6 +11,7 @@ import {
 import { AlertTriangle, CheckCircle2, Info, OctagonAlert, X } from "lucide-react";
 import { cn } from "../lib/cn";
 import { OVERLAY_Z_INDEX } from "../lib/overlay-stack";
+import { usePresence } from "../lib/use-presence";
 
 export type ToastTone = "default" | "success" | "warn" | "danger" | "info";
 
@@ -56,14 +57,19 @@ export type ToasterProps = {
 
 /** App-level toast host + provider. Wrap the app once and call `useToast()`. */
 export function Toaster({ children, className, position = "bottom-right" }: ToasterProps) {
-  const [toasts, setToasts] = useState<ToastItem[]>([]);
+  // `closing` toasts stay rendered for their exit animation, then `remove` drops them.
+  const [items, setItems] = useState<Array<ToastItem & { closing?: boolean }>>([]);
   const timers = useRef(new Map<string, number>());
 
   const dismiss = useCallback((id: string) => {
     const timer = timers.current.get(id);
     if (timer) window.clearTimeout(timer);
     timers.current.delete(id);
-    setToasts((prev) => prev.filter((t) => t.id !== id));
+    setItems((prev) => prev.map((t) => (t.id === id ? { ...t, closing: true } : t)));
+  }, []);
+
+  const remove = useCallback((id: string) => {
+    setItems((prev) => prev.filter((t) => t.id !== id || !t.closing));
   }, []);
 
   const toast = useCallback(
@@ -77,7 +83,9 @@ export function Toaster({ children, className, position = "bottom-right" }: Toas
         durationMs: item.durationMs ?? (item.action ? 6000 : 4200),
         action: item.action,
       };
-      setToasts((prev) => [...prev.filter((t) => t.id !== id), next]);
+      const existing = timers.current.get(id);
+      if (existing) window.clearTimeout(existing);
+      setItems((prev) => [...prev.filter((t) => t.id !== id), next]);
       if (next.durationMs && next.durationMs > 0) {
         timers.current.set(
           id,
@@ -94,6 +102,10 @@ export function Toaster({ children, className, position = "bottom-right" }: Toas
     return () => map.forEach((timer) => window.clearTimeout(timer));
   }, []);
 
+  const toasts = useMemo(
+    () => items.filter((t) => !t.closing).map(({ closing: _closing, ...t }) => t as ToastItem),
+    [items],
+  );
   const value = useMemo(() => ({ toasts, toast, dismiss }), [toasts, toast, dismiss]);
 
   const positionClass =
@@ -119,52 +131,73 @@ export function Toaster({ children, className, position = "bottom-right" }: Toas
         )}
         style={{ zIndex: OVERLAY_Z_INDEX.toast }}
       >
-        {toasts.map((t) => {
-          const tone = t.tone ?? "default";
-          return (
-            <div
-              key={t.id}
-              data-slot="toast"
-              data-tone={tone}
-              // The persistent section is the polite live region; only danger interrupts.
-              role={tone === "danger" ? "alert" : undefined}
-              className="spk-overlay spk-animate-toast pointer-events-auto flex items-start gap-2.5 p-3"
-            >
-              {toneIcon[tone] ? <span className="mt-0.5 shrink-0">{toneIcon[tone]}</span> : null}
-              <div className="min-w-0 flex-1">
-                <p className="text-body font-medium text-fg">{t.title}</p>
-                {/* The space keeps title and description apart in the live region's announcement. */}
-                {t.description ? (
-                  <>
-                    {" "}
-                    <p className="mt-0.5 text-body-sm text-fg-secondary">{t.description}</p>
-                  </>
-                ) : null}
-              </div>
-              {t.action ? (
-                <button
-                  type="button"
-                  className="spk-btn spk-btn--secondary spk-btn--xs -my-0.5 shrink-0"
-                  onClick={() => {
-                    t.action?.onClick();
-                    dismiss(t.id);
-                  }}
-                >
-                  {t.action.label}
-                </button>
-              ) : null}
-              <button
-                type="button"
-                aria-label="Dismiss notification"
-                className="spk-btn spk-btn--ghost spk-btn--icon-xs -my-0.5 -mr-1 shrink-0 text-fg-tertiary"
-                onClick={() => dismiss(t.id)}
-              >
-                <X className="size-3.5" />
-              </button>
-            </div>
-          );
-        })}
+        {items.map((t) => (
+          <ToastRow key={t.id} item={t} open={!t.closing} onDismiss={dismiss} onExited={remove} />
+        ))}
       </section>
     </ToastContext.Provider>
+  );
+}
+
+function ToastRow({
+  item: t,
+  open,
+  onDismiss,
+  onExited,
+}: {
+  item: ToastItem;
+  open: boolean;
+  onDismiss: (id: string) => void;
+  onExited: (id: string) => void;
+}) {
+  const ref = useRef<HTMLDivElement>(null);
+  const { present, state } = usePresence(open, ref);
+  useEffect(() => {
+    if (!present) onExited(t.id);
+  }, [present, onExited, t.id]);
+  if (!present) return null;
+  const tone = t.tone ?? "default";
+  return (
+    <div
+      ref={ref}
+      data-slot="toast"
+      data-tone={tone}
+      data-state={state}
+      // The persistent section is the polite live region; only danger interrupts.
+      role={tone === "danger" ? "alert" : undefined}
+      className="spk-overlay spk-overlay--content spk-animate-toast pointer-events-auto flex items-start gap-2.5"
+    >
+      {toneIcon[tone] ? <span className="mt-0.5 shrink-0">{toneIcon[tone]}</span> : null}
+      <div className="min-w-0 flex-1">
+        <p className="text-body font-medium text-fg">{t.title}</p>
+        {/* The space keeps title and description apart in the live region's announcement. */}
+        {t.description ? (
+          <>
+            {" "}
+            <p className="mt-0.5 text-body-sm text-fg-secondary">{t.description}</p>
+          </>
+        ) : null}
+      </div>
+      {t.action ? (
+        <button
+          type="button"
+          className="spk-btn spk-btn--secondary spk-btn--xs -my-0.5 shrink-0"
+          onClick={() => {
+            t.action?.onClick();
+            onDismiss(t.id);
+          }}
+        >
+          {t.action.label}
+        </button>
+      ) : null}
+      <button
+        type="button"
+        aria-label="Dismiss notification"
+        className="spk-btn spk-btn--ghost spk-btn--icon-xs -my-0.5 -mr-1 shrink-0 text-fg-tertiary"
+        onClick={() => onDismiss(t.id)}
+      >
+        <X className="size-3.5" />
+      </button>
+    </div>
   );
 }

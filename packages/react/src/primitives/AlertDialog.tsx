@@ -1,3 +1,4 @@
+import { usePresence } from "../lib/use-presence";
 import * as React from "react";
 import { composeRefs } from "../lib/compose-refs";
 import { Portal } from "../lib/portal";
@@ -84,12 +85,14 @@ function AlertDialogPortal({ children }: { children?: React.ReactNode }) {
 const AlertDialogOverlay = React.forwardRef<HTMLDivElement, React.ComponentPropsWithoutRef<"div">>(
   ({ className, style, ...props }, ref) => {
     const { open } = useAlertDialogContext("AlertDialogOverlay");
-    if (!open) return null;
+    const nodeRef = React.useRef<HTMLDivElement>(null);
+    const { present, state } = usePresence(open, nodeRef);
+    if (!present) return null;
     return (
       <div
-        ref={ref}
+        ref={composeRefs(ref, nodeRef)}
         data-slot="alert-dialog-overlay"
-        data-state="open"
+        data-state={state}
         className={cn("spk-scrim", className)}
         {...props}
         style={fixedLayerStyle(OVERLAY_Z_INDEX.modal, style)}
@@ -119,7 +122,8 @@ const AlertDialogContent = React.forwardRef<
     },
   });
 
-  if (!open) return null;
+  const { present, state } = usePresence(open, contentRef);
+  if (!present) return null;
 
   return (
     <AlertDialogPortal>
@@ -131,9 +135,9 @@ const AlertDialogContent = React.forwardRef<
         aria-labelledby={titleId}
         aria-describedby={descriptionId}
         data-slot="alert-dialog-content"
-        data-state="open"
+        data-state={state}
         tabIndex={-1}
-        className={cn("spk-dialog grid gap-4 p-5 sm:max-w-[28rem] sm:p-6", className)}
+        className={cn("spk-dialog sm:max-w-[28rem]", className)}
         {...props}
         style={fixedLayerStyle(OVERLAY_Z_INDEX.modal, style)}
       >

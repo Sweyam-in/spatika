@@ -1,3 +1,4 @@
+import { usePresence } from "../lib/use-presence";
 import * as React from "react";
 import { composeRefs } from "../lib/compose-refs";
 import { Portal } from "../lib/portal";
@@ -63,17 +64,19 @@ function Menu({
     returnFocusRef: triggerRef,
   });
 
-  if (!open) return null;
+  const { present, state } = usePresence(open, contentRef);
+  if (!present) return null;
 
   return (
     <Portal>
       <div
         ref={contentRef}
         role="menu"
+        data-state={state}
         tabIndex={-1}
         data-slot="menu"
         onKeyDown={handleKeyDown}
-        className="spk-overlay spk-animate-pop min-w-40 overflow-hidden p-1 outline-none"
+        className="spk-overlay spk-overlay--menu spk-animate-pop min-w-40 overflow-hidden outline-none"
         style={{
           position: "fixed",
           top: position?.top ?? 0,

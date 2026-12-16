@@ -138,10 +138,8 @@ export function useFloatingPosition({
   }, [align, collisionPadding, contentRef, side, sideOffset, triggerRef]);
 
   useIsomorphicLayoutEffect(() => {
-    if (!open) {
-      setPosition(null);
-      return;
-    }
+    // Closed: keep the last position so an exit animation plays where the overlay was.
+    if (!open) return;
 
     update();
 

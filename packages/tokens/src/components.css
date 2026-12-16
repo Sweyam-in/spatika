@@ -23,9 +23,10 @@
     border: 1px solid transparent;
     border-radius: var(--spk-radius-control);
     font-family: inherit;
-    font-size: var(--spk-text-body);
+    font-size: var(--spk-text-body-sm);
     font-weight: 500;
     line-height: 1;
+    letter-spacing: -0.005em;
     white-space: nowrap;
     text-decoration: none;
     user-select: none;
@@ -77,63 +78,43 @@
     border-color: var(--spk-danger);
   }
 
-  /* Variants */
+  /* Variants — flat, Board-style. Only the primary and destructive fills carry a gradient,
+   * lit from above with an inner top highlight; everything else is a solid surface. */
   .spk-btn--primary {
-    background:
-      linear-gradient(
-        180deg,
-        var(--spk-accent),
-        color-mix(in oklab, var(--spk-accent) 55%, var(--spk-accent-active))
-      );
+    background: var(--spk-accent-gradient);
     color: var(--spk-accent-fg);
     box-shadow:
-      0 10px 20px -14px color-mix(in srgb, var(--spk-accent) 80%, transparent),
-      var(--spk-shadow-xs),
-      var(--spk-facet-strong);
+      inset 0 1px 0 0 rgb(255 255 255 / 0.22),
+      inset 0 0 0 1px color-mix(in oklab, var(--spk-accent) 86%, black),
+      var(--spk-shadow-xs);
   }
 
   .spk-btn--primary:hover {
-    background:
-      linear-gradient(
-        180deg,
-        var(--spk-accent-hover),
-        color-mix(in oklab, var(--spk-accent-hover) 55%, var(--spk-accent-active))
-      );
-    box-shadow:
-      0 14px 26px -16px color-mix(in srgb, var(--spk-accent) 88%, transparent),
-      var(--spk-shadow-sm),
-      var(--spk-facet-strong);
+    background: var(--spk-accent-gradient-hover);
   }
 
   .spk-btn--primary:active {
     background: var(--spk-accent-active);
   }
 
+  .spk-btn--primary:focus-visible {
+    box-shadow: inset 0 1px 0 0 rgb(255 255 255 / 0.22), var(--spk-focus-ring);
+  }
+
   .spk-btn--secondary {
-    background:
-      linear-gradient(
-        180deg,
-        color-mix(in srgb, var(--spk-surface-raised) 88%, transparent),
-        var(--spk-surface)
-      );
+    background: var(--spk-surface-raised);
     color: var(--spk-text-primary);
     border-color: var(--spk-border);
-    box-shadow: var(--spk-shadow-xs), var(--spk-facet);
+    box-shadow: var(--spk-shadow-xs);
   }
 
   .spk-btn--secondary:hover {
-    background:
-      linear-gradient(
-        180deg,
-        var(--spk-surface-raised),
-        color-mix(in srgb, var(--spk-surface-raised) 60%, var(--spk-surface-subtle))
-      );
-    border-color: color-mix(in srgb, var(--spk-accent) 24%, var(--spk-border-strong));
-    box-shadow: var(--spk-shadow-sm), var(--spk-facet);
+    background: linear-gradient(var(--spk-state-hover), var(--spk-state-hover)) var(--spk-surface-raised);
+    border-color: var(--spk-border-strong);
   }
 
   .spk-btn--secondary:active {
-    background: var(--spk-surface-subtle);
+    background: linear-gradient(var(--spk-state-active), var(--spk-state-active)) var(--spk-surface-raised);
   }
 
   .spk-btn--outline {
@@ -143,14 +124,8 @@
   }
 
   .spk-btn--outline:hover {
-    background:
-      linear-gradient(
-        180deg,
-        color-mix(in srgb, var(--spk-surface-raised) 42%, transparent),
-        var(--spk-state-hover)
-      );
-    border-color: color-mix(in srgb, var(--spk-accent) 28%, var(--spk-border-strong));
-    box-shadow: var(--spk-shadow-xs);
+    background: var(--spk-state-hover);
+    border-color: var(--spk-border-strong);
   }
 
   .spk-btn--ghost {
@@ -159,12 +134,7 @@
   }
 
   .spk-btn--ghost:hover {
-    background:
-      linear-gradient(
-        180deg,
-        color-mix(in srgb, var(--spk-surface-raised) 36%, transparent),
-        var(--spk-state-hover)
-      );
+    background: var(--spk-state-hover);
   }
 
   .spk-btn--ghost:active,
@@ -173,33 +143,27 @@
     background: var(--spk-state-active);
   }
 
+  /* Soft — Board's tinted accent button (accent-100 fill, accent-700 label). */
   .spk-btn--soft {
-    background:
-      linear-gradient(
-        180deg,
-        color-mix(in srgb, var(--spk-accent) 14%, var(--spk-surface-raised)),
-        var(--spk-accent-muted)
-      );
+    background: var(--spk-accent-soft);
     color: var(--spk-accent-text);
-    border-color: color-mix(in srgb, var(--spk-accent) 18%, transparent);
   }
 
   .spk-btn--soft:hover {
-    background: color-mix(in oklab, var(--spk-accent) 17%, transparent);
+    background: color-mix(in oklab, var(--spk-accent) 22%, transparent);
+  }
+
+  .spk-btn--soft:active {
+    background: color-mix(in oklab, var(--spk-accent) 28%, transparent);
   }
 
   .spk-btn--destructive {
-    background:
-      linear-gradient(
-        180deg,
-        var(--spk-danger),
-        color-mix(in oklab, var(--spk-danger) 55%, var(--spk-danger-hover))
-      );
-    color: #ffffff;
+    background: var(--spk-danger-gradient);
+    color: var(--spk-accent-fg);
     box-shadow:
-      0 10px 20px -14px color-mix(in srgb, var(--spk-danger) 82%, transparent),
-      var(--spk-shadow-xs),
-      var(--spk-facet-strong);
+      inset 0 1px 0 0 rgb(255 255 255 / 0.2),
+      inset 0 0 0 1px color-mix(in oklab, var(--spk-danger) 84%, black),
+      var(--spk-shadow-xs);
   }
 
   .spk-btn--destructive:hover {
@@ -212,7 +176,7 @@
   }
 
   .spk-btn--destructive-soft:hover {
-    background: color-mix(in oklab, var(--spk-danger) 17%, transparent);
+    background: color-mix(in oklab, var(--spk-danger) 22%, transparent);
   }
 
   .spk-btn--link {
@@ -247,6 +211,7 @@
     --spk-btn-px: 0.5rem;
     gap: 0.25rem;
     font-size: var(--spk-text-caption);
+    font-weight: 600;
     border-radius: calc(var(--spk-radius-control) - 1px);
   }
 
@@ -562,14 +527,9 @@
 
   .spk-check[data-state="checked"],
   .spk-check[data-state="indeterminate"] {
-    background:
-      linear-gradient(
-        180deg,
-        var(--spk-accent),
-        color-mix(in oklab, var(--spk-accent) 55%, var(--spk-accent-active))
-      );
+    background: var(--spk-accent);
     border-color: var(--spk-accent);
-    box-shadow: var(--spk-facet-strong);
+    box-shadow: inset 0 2px 0 0 rgb(255 255 255 / 0.25);
   }
 
   .spk-check :where(svg) {
@@ -708,8 +668,8 @@
     background:
       linear-gradient(
         180deg,
-        #ffffff,
-        color-mix(in srgb, #ffffff 82%, var(--spk-surface-sunken))
+        var(--spk-knob),
+        color-mix(in srgb, var(--spk-knob) 82%, var(--spk-surface-sunken))
       );
     box-shadow:
       0 1px 2px hsl(var(--spk-shadow-color) / 0.2),
@@ -782,8 +742,8 @@
     background:
       linear-gradient(
         180deg,
-        #ffffff,
-        color-mix(in srgb, #ffffff 84%, var(--spk-surface-sunken))
+        var(--spk-knob),
+        color-mix(in srgb, var(--spk-knob) 84%, var(--spk-surface-sunken))
       );
     box-shadow: var(--spk-shadow-sm), inset 0 1px 0 rgba(255, 255, 255, 0.72);
     pointer-events: none;
@@ -838,7 +798,6 @@
     line-height: 1;
     white-space: nowrap;
     font-variant-numeric: tabular-nums;
-    box-shadow: inset 0 1px 0 color-mix(in srgb, white 18%, transparent);
   }
 
   .spk-badge :where(svg) {
@@ -855,14 +814,9 @@
     flex-shrink: 0;
   }
 
+  /* Board chips: flat fills, no borders. Status chips are pastel 200-level tints with deep text. */
   .spk-badge--neutral {
-    background:
-      linear-gradient(
-        180deg,
-        color-mix(in srgb, var(--spk-surface-raised) 48%, transparent),
-        var(--spk-surface-subtle)
-      );
-    border-color: var(--spk-border);
+    background: var(--spk-surface-sunken);
     color: var(--spk-text-secondary);
   }
 
@@ -873,23 +827,12 @@
   }
 
   .spk-badge--solid {
-    background:
-      linear-gradient(
-        180deg,
-        var(--spk-accent),
-        color-mix(in oklab, var(--spk-accent) 55%, var(--spk-accent-active))
-      );
+    background: var(--spk-accent);
     color: var(--spk-accent-fg);
   }
 
   .spk-badge--accent {
-    background:
-      linear-gradient(
-        180deg,
-        color-mix(in srgb, var(--spk-accent) 12%, var(--spk-surface-raised)),
-        var(--spk-accent-muted)
-      );
-    border-color: color-mix(in srgb, var(--spk-accent) 18%, transparent);
+    background: var(--spk-accent-soft);
     color: var(--spk-accent-text);
   }
 
@@ -910,7 +853,7 @@
 
   .spk-badge--danger-solid {
     background: var(--spk-danger);
-    color: #ffffff;
+    color: var(--spk-accent-fg);
   }
 
   .spk-badge--info {
@@ -1046,29 +989,22 @@
     box-shadow: var(--spk-focus-ring);
   }
 
-  /* Segmented tabs / SegmentedControl */
+  /* Segmented tabs / SegmentedControl — Board: a flat sunken track, a white thumb with one
+   * pixel of contact shadow. No inset bevel. */
   .spk-tabs-list[data-variant="segmented"],
   .spk-segmented {
     display: inline-flex;
     gap: 2px;
     padding: 2px;
     border-radius: var(--spk-radius-control);
-    background:
-      linear-gradient(
-        180deg,
-        color-mix(in srgb, var(--spk-surface-sunken) 86%, transparent),
-        color-mix(in srgb, var(--spk-surface-sunken) 68%, var(--spk-border-subtle))
-      );
-    box-shadow:
-      inset 0 0 0 1px var(--spk-border-subtle),
-      inset 0 1px 2px hsl(var(--spk-shadow-color) / 0.06);
+    background: color-mix(in oklab, var(--spk-surface-sunken) 55%, var(--spk-surface-subtle));
   }
 
   .spk-tabs-list[data-variant="segmented"] .spk-tabs-trigger,
   .spk-segmented-item {
     flex: 1 1 auto;
     height: calc(var(--spk-control-h) - 4px);
-    padding: 0 0.75rem;
+    padding: 0 0.625rem;
     border-radius: calc(var(--spk-radius-control) - 2px);
   }
 
@@ -1095,22 +1031,15 @@
   .spk-segmented-item:hover,
   .spk-tabs-list[data-variant="segmented"] .spk-tabs-trigger:hover {
     color: var(--spk-text-primary);
+    background: transparent;
   }
 
   .spk-tabs-list[data-variant="segmented"] .spk-tabs-trigger[data-state="active"],
   .spk-segmented-item[aria-checked="true"],
   .spk-segmented-item[data-state="active"] {
-    background:
-      linear-gradient(
-        180deg,
-        var(--spk-surface-raised),
-        var(--spk-surface)
-      );
+    background: var(--spk-surface-raised);
     color: var(--spk-text-primary);
-    box-shadow:
-      0 8px 18px -16px hsl(var(--spk-shadow-color) / 0.38),
-      var(--spk-shadow-sm),
-      var(--spk-facet);
+    box-shadow: var(--spk-shadow-card), var(--spk-edge);
   }
 
   .spk-tabs-list[data-variant="segmented"] .spk-tabs-trigger:focus-visible,
@@ -1134,6 +1063,54 @@
     width: 100%;
   }
 
+  /* Gliding thumb: a full-size layer clipped to the selected option. clip-path animates without
+     layout; the drop-shadow on the wrapper follows the clipped shape. */
+  .spk-segmented {
+    position: relative;
+    isolation: isolate;
+  }
+
+  .spk-segmented-thumb-shadow {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    filter: drop-shadow(0 1px 1px rgb(0 0 0 / calc(0.06 * var(--spk-shadow-strength, 1))))
+      drop-shadow(0 0 0.5px rgb(0 0 0 / calc(0.18 * var(--spk-shadow-strength, 1))));
+    pointer-events: none;
+  }
+
+  .spk-segmented-thumb {
+    position: absolute;
+    inset: 0;
+    background: var(--spk-surface-raised);
+    clip-path: inset(
+      var(--spk-seg-t) var(--spk-seg-r) var(--spk-seg-b) var(--spk-seg-l) round var(--spk-radius-chip)
+    );
+  }
+
+  .spk-segmented[data-thumb="settled"] .spk-segmented-thumb {
+    transition: clip-path 320ms var(--spk-ease-soft);
+  }
+
+  .spk-segmented[data-thumb] .spk-segmented-item[aria-checked="true"] {
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .spk-segmented[data-thumb] .spk-segmented-item[aria-checked="true"]:focus-visible {
+    box-shadow: var(--spk-focus-ring);
+  }
+
+  .spk-segmented-item {
+    transition: color var(--spk-duration-slow) ease;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .spk-segmented[data-thumb="settled"] .spk-segmented-thumb {
+      transition: none;
+    }
+  }
+
   /* ── Table ────────────────────────────────────────────────────────────── */
 
   .spk-table-container {
@@ -1146,13 +1123,8 @@
   .spk-table-container[data-bordered="true"] {
     border: 1px solid var(--spk-border);
     border-radius: var(--spk-radius-card);
-    background:
-      linear-gradient(
-        180deg,
-        color-mix(in srgb, var(--spk-surface-raised) 38%, transparent),
-        var(--spk-surface)
-      );
-    box-shadow: var(--spk-shadow-xs), var(--spk-facet);
+    background: var(--spk-surface);
+    box-shadow: var(--spk-shadow-card);
   }
 
   .spk-table {
@@ -1168,14 +1140,10 @@
     height: calc(var(--spk-row-h) - 0.5rem);
     padding: 0 var(--spk-cell-px);
     border-bottom: 1px solid var(--spk-border);
-    background:
-      linear-gradient(
-        180deg,
-        color-mix(in srgb, var(--spk-table-head-bg, var(--spk-surface)) 82%, var(--spk-surface-raised)),
-        var(--spk-table-head-bg, var(--spk-surface))
-      );
-    color: var(--spk-text-secondary);
-    font-size: var(--spk-text-caption);
+    /* Board: a flat well-coloured header band with quiet labels. */
+    background: var(--spk-table-head-bg, var(--spk-surface-subtle));
+    color: var(--spk-text-tertiary);
+    font-size: var(--spk-text-body-sm);
     font-weight: 500;
     text-align: left;
     vertical-align: middle;
@@ -1185,7 +1153,7 @@
   .spk-table td {
     height: var(--spk-row-h);
     padding: var(--spk-cell-py) var(--spk-cell-px);
-    border-bottom: 1px solid var(--spk-border-subtle);
+    border-bottom: 1px solid var(--spk-border);
     background: var(--spk-table-row-bg, transparent);
     color: var(--spk-text-primary);
     vertical-align: middle;
@@ -1208,21 +1176,12 @@
   }
 
   .spk-table[data-hover="true"] tbody tr:hover td {
-    background:
-      linear-gradient(
-        90deg,
-        color-mix(in srgb, var(--spk-accent) 5%, transparent),
-        color-mix(in srgb, var(--spk-surface) 55%, var(--spk-surface-subtle))
-      );
+    background: color-mix(in oklab, var(--spk-surface-subtle) 60%, var(--spk-surface));
   }
 
+  /* Selection is carried by the checkbox and the rail; the row itself goes quietly grey. */
   .spk-table tbody tr[data-state="selected"] td {
-    background:
-      linear-gradient(
-        90deg,
-        color-mix(in oklab, var(--spk-accent) 9%, var(--spk-surface)),
-        color-mix(in oklab, var(--spk-accent) 5%, var(--spk-surface))
-      );
+    background: var(--spk-surface-subtle);
   }
 
   .spk-table tbody tr[data-state="selected"] td:first-child {
@@ -1268,7 +1227,7 @@
   .spk-table [data-pinned="right"] {
     position: sticky;
     z-index: 1;
-    background: var(--spk-table-head-bg, var(--spk-surface));
+    background: var(--spk-table-head-bg, var(--spk-surface-subtle));
   }
 
   .spk-table td[data-pinned] {
@@ -1521,28 +1480,31 @@
     line-height: 1.3;
   }
 
+  /* Board weights its numbers at 500: size carries the hierarchy, not heaviness. */
   .spk-metric-value {
     color: var(--spk-text-primary);
     font-size: var(--spk-text-metric-md);
-    font-weight: 600;
-    letter-spacing: -0.02em;
-    line-height: 1.1;
+    font-weight: 500;
+    letter-spacing: -0.015em;
+    line-height: 1.3;
     font-variant-numeric: tabular-nums slashed-zero;
     white-space: nowrap;
   }
 
   .spk-metric[data-size="sm"] .spk-metric-value {
     font-size: var(--spk-text-metric-sm);
-    letter-spacing: -0.01em;
+    letter-spacing: -0.005em;
   }
 
   .spk-metric[data-size="lg"] .spk-metric-value {
     font-size: var(--spk-text-metric-lg);
+    line-height: 1.2;
   }
 
   .spk-metric[data-size="xl"] .spk-metric-value {
     font-size: var(--spk-text-metric-xl);
     letter-spacing: -0.025em;
+    line-height: 1.15;
   }
 
   .spk-metric-unit {
@@ -1559,9 +1521,10 @@
     align-items: center;
     gap: 0.375rem;
     color: var(--spk-text-tertiary);
-    font-size: var(--spk-text-caption);
+    font-size: var(--spk-text-body-sm);
   }
 
+  /* Delta — Board's flat pastel chip: the sign carries direction, colour carries intent. */
   .spk-delta {
     display: inline-flex;
     align-items: center;
@@ -1574,7 +1537,6 @@
     line-height: 1;
     font-variant-numeric: tabular-nums;
     white-space: nowrap;
-    box-shadow: inset 0 1px 0 color-mix(in srgb, white 16%, transparent);
   }
 
   .spk-delta :where(svg) {
@@ -1585,32 +1547,17 @@
 
   .spk-delta[data-tone="positive"] {
     color: var(--spk-positive);
-    background:
-      linear-gradient(
-        180deg,
-        color-mix(in srgb, var(--spk-success-muted) 74%, var(--spk-surface-raised)),
-        var(--spk-success-muted)
-      );
+    background: var(--spk-success-muted);
   }
 
   .spk-delta[data-tone="negative"] {
     color: var(--spk-negative);
-    background:
-      linear-gradient(
-        180deg,
-        color-mix(in srgb, var(--spk-danger-muted) 74%, var(--spk-surface-raised)),
-        var(--spk-danger-muted)
-      );
+    background: var(--spk-danger-muted);
   }
 
   .spk-delta[data-tone="neutral"] {
     color: var(--spk-text-secondary);
-    background:
-      linear-gradient(
-        180deg,
-        color-mix(in srgb, var(--spk-surface-raised) 38%, transparent),
-        var(--spk-surface-subtle)
-      );
+    background: var(--spk-surface-sunken);
   }
 
   .spk-delta[data-variant="plain"] {
@@ -1665,8 +1612,10 @@
     align-items: center;
     gap: 0.625rem;
     width: 100%;
-    min-height: var(--spk-item-h);
-    padding: 0.3125rem 0.5rem;
+    min-height: var(--spk-nav-item-h);
+    /* Fixed inline padding keeps the icon centred in the collapsed rail, so collapsing is
+     * a width change only: nothing re-centres, labels just fade out. */
+    padding: 0.3125rem calc((var(--spk-nav-item-h) - 1rem) / 2);
     border: 0;
     border-radius: var(--spk-radius-control);
     background: transparent;
@@ -1680,11 +1629,15 @@
     cursor: pointer;
     outline: none;
     transition:
-      background var(--spk-motion-hover),
-      background-color var(--spk-motion-hover),
-      color var(--spk-motion-hover),
-      box-shadow var(--spk-motion-hover),
-      transform var(--spk-motion-hover);
+      background-color var(--spk-motion-nav),
+      color var(--spk-motion-nav),
+      box-shadow var(--spk-motion-nav),
+      transform var(--spk-motion-release);
+  }
+
+  .spk-nav-item:active {
+    transform: scale(var(--spk-press-scale));
+    transition-duration: var(--spk-duration-press);
   }
 
   .spk-nav-item :where(svg) {
@@ -1696,30 +1649,20 @@
   }
 
   .spk-nav-item:hover {
-    background:
-      linear-gradient(
-        90deg,
-        color-mix(in srgb, var(--spk-accent) 7%, transparent),
-        var(--spk-state-hover)
-      );
+    background: var(--spk-state-hover);
     color: var(--spk-text-primary);
-    transform: translateX(1px);
   }
 
   .spk-nav-item:focus-visible {
     box-shadow: var(--spk-focus-ring);
   }
 
+  /* Board: the current page is a raised white pill lifted off the sidebar, not a tint. */
   .spk-nav-item[aria-current="page"],
   .spk-nav-item[data-active="true"] {
-    background:
-      linear-gradient(
-        90deg,
-        color-mix(in srgb, var(--spk-accent) 14%, transparent),
-        var(--spk-state-active)
-      );
+    background: var(--spk-surface-raised);
     color: var(--spk-text-primary);
-    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--spk-accent) 12%, transparent);
+    box-shadow: var(--spk-shadow-card), inset 0 0 0 1px var(--spk-border);
   }
 
   .spk-nav-item[aria-current="page"] :where(svg),
@@ -1747,11 +1690,7 @@
   }
 
   .spk-nav-item[data-collapsed="true"] {
-    justify-content: center;
-    padding: 0;
-    width: var(--spk-item-h);
-    min-height: var(--spk-item-h);
-    height: var(--spk-item-h);
+    height: var(--spk-nav-item-h);
   }
 
   .spk-nav-item-label {
@@ -1763,23 +1702,155 @@
   }
 
   .spk-nav-item-meta {
+    display: inline-flex;
+    align-items: center;
     margin-left: auto;
     color: var(--spk-text-tertiary);
     font-size: var(--spk-text-caption);
     font-variant-numeric: tabular-nums;
-    padding: 0.0625rem 0.3125rem;
+    min-width: 1.375rem;
+    height: 1.25rem;
+    justify-content: center;
+    padding: 0 0.375rem;
     border-radius: var(--spk-radius-pill);
-    background: color-mix(in srgb, var(--spk-surface-subtle) 72%, transparent);
+    background: var(--spk-surface-sunken);
+    font-weight: 500;
+    transition: background-color var(--spk-motion-nav), color var(--spk-motion-nav);
+  }
+
+  /* Text that leaves when the rail collapses: fades, softens and drifts, never reflows. */
+  .spk-nav-item-label,
+  .spk-nav-item-meta,
+  .spk-nav-fade {
+    transition-property: opacity, filter, transform, background-color, color;
+    transition-duration: var(--spk-duration-nav);
+    transition-timing-function: var(--spk-ease-in-out);
+  }
+
+  .spk-sidebar[data-collapsed="true"] :is(.spk-nav-item-label, .spk-nav-item-meta, .spk-nav-fade) {
+    opacity: 0;
+    filter: blur(4px);
+    transform: translateX(-0.25rem);
+    pointer-events: none;
   }
 
   .spk-nav-section-title {
     display: flex;
     align-items: center;
+    gap: 0.25rem;
+    width: 100%;
     height: 1.75rem;
-    padding: 0 0.5rem;
+    padding: 0 calc((var(--spk-nav-item-h) - 1rem) / 2);
+    border: 0;
+    border-radius: var(--spk-radius-tile);
+    background: transparent;
     color: var(--spk-text-tertiary);
-    font-size: var(--spk-text-caption);
+    font-family: inherit;
+    font-size: var(--spk-text-overline);
     font-weight: 500;
+    letter-spacing: 0.04em;
+    text-align: left;
+    text-transform: uppercase;
+    outline: none;
+  }
+
+  button.spk-nav-section-title {
+    cursor: pointer;
+    transition: color var(--spk-motion-hover), background-color var(--spk-motion-hover);
+  }
+
+  button.spk-nav-section-title:hover {
+    color: var(--spk-text-secondary);
+  }
+
+  button.spk-nav-section-title:focus-visible {
+    box-shadow: var(--spk-focus-ring-inset);
+  }
+
+  .spk-nav-section-chevron {
+    width: 0.875rem;
+    height: 0.875rem;
+    margin-left: auto;
+    transition: transform var(--spk-duration-nav) var(--spk-ease-soft);
+  }
+
+  .spk-nav-section[data-open="false"] .spk-nav-section-chevron {
+    transform: rotate(-90deg);
+  }
+
+  /* Collapsible sections open on the grid-row trick: the row animates 0fr ↔ 1fr. */
+  .spk-nav-section-panel {
+    display: grid;
+    grid-template-rows: 1fr;
+    transition:
+      grid-template-rows var(--spk-duration-nav) var(--spk-ease-soft),
+      opacity var(--spk-duration-nav) var(--spk-ease-soft);
+  }
+
+  .spk-nav-section[data-open="false"] .spk-nav-section-panel {
+    grid-template-rows: 0fr;
+    opacity: 0;
+  }
+
+  .spk-nav-section-panel > * {
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  /* Tree sections hang their rows off a hairline guide, as in a file tree. */
+  .spk-nav-section[data-tree="true"] .spk-nav-section-list {
+    position: relative;
+    margin-left: calc(var(--spk-nav-item-h) / 2);
+    padding-left: 0.375rem;
+  }
+
+  .spk-nav-section[data-tree="true"] .spk-nav-section-list::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.25rem;
+    bottom: 0.25rem;
+    width: 1px;
+    background: var(--spk-border);
+  }
+
+  .spk-sidebar[data-collapsed="true"] .spk-nav-section[data-tree="true"] .spk-nav-section-list {
+    margin-left: 0;
+    padding-left: 0;
+  }
+
+  .spk-sidebar[data-collapsed="true"] .spk-nav-section[data-tree="true"] .spk-nav-section-list::before {
+    opacity: 0;
+  }
+
+  /* Board: the current page is a solid accent pill — gradient fill, accent ring, lit top edge. */
+  .spk-sidebar[data-active-style="solid"] .spk-nav-item:is([aria-current="page"], [data-active="true"]) {
+    background: var(--spk-accent-gradient);
+    color: var(--spk-accent-fg);
+    box-shadow:
+      0 0 0 1px var(--spk-accent),
+      inset 0 1px 0 rgb(255 255 255 / 0.25);
+  }
+
+  .spk-sidebar[data-active-style="solid"] .spk-nav-item:is([aria-current="page"], [data-active="true"]) :where(svg) {
+    color: currentColor;
+  }
+
+  .spk-sidebar[data-active-style="solid"] .spk-nav-item:is([aria-current="page"], [data-active="true"]) .spk-nav-item-meta {
+    background: rgb(255 255 255 / 0.2);
+    color: var(--spk-accent-fg);
+  }
+
+  .spk-sidebar[data-active-style="solid"] .spk-nav-item {
+    overflow: hidden;
+  }
+
+  .spk-sidebar[data-active-style="solid"] .spk-nav-item::before {
+    display: none;
+  }
+
+  .spk-sidebar[data-active-style="solid"] .spk-nav-item:is([aria-current="page"], [data-active="true"]):focus-visible {
+    box-shadow: var(--spk-focus-ring);
   }
 
   /* ── Alert ────────────────────────────────────────────────────────────── */
@@ -1790,20 +1861,15 @@
     display: flex;
     gap: 0.625rem;
     width: 100%;
-    padding: 0.75rem 0.875rem;
+    padding: var(--spk-tile-py) var(--spk-tile-px);
     border: 1px solid var(--spk-border);
     border-radius: var(--spk-radius-card);
-    background:
-      linear-gradient(
-        180deg,
-        color-mix(in srgb, var(--spk-surface-raised) 42%, transparent),
-        var(--spk-surface)
-      );
+    background: var(--spk-surface);
     color: var(--spk-text-primary);
     font-size: var(--spk-text-body);
-    box-shadow: var(--spk-shadow-xs), var(--spk-facet);
   }
 
+  /* Board notifications carry tone in the fill and the icon; neutral alerts keep a rail. */
   .spk-alert::before {
     content: "";
     position: absolute;
@@ -1812,6 +1878,10 @@
     border-radius: var(--spk-radius-card) 0 0 var(--spk-radius-card);
     background: var(--spk-alert-tone);
     opacity: 0.72;
+  }
+
+  .spk-alert[data-tone]:not([data-tone="neutral"])::before {
+    display: none;
   }
 
   .spk-alert-icon {
@@ -1833,57 +1903,32 @@
 
   .spk-alert[data-tone="info"] {
     --spk-alert-tone: var(--spk-info-text);
-    background:
-      linear-gradient(
-        180deg,
-        color-mix(in oklab, var(--spk-info) 8%, var(--spk-surface-raised)),
-        color-mix(in oklab, var(--spk-info) 5%, var(--spk-surface))
-      );
-    border-color: color-mix(in oklab, var(--spk-info) 26%, var(--spk-border));
+    background: color-mix(in oklab, var(--spk-info) 12%, var(--spk-surface));
+    border-color: transparent;
   }
 
   .spk-alert[data-tone="success"] {
     --spk-alert-tone: var(--spk-success-text);
-    background:
-      linear-gradient(
-        180deg,
-        color-mix(in oklab, var(--spk-success) 8%, var(--spk-surface-raised)),
-        color-mix(in oklab, var(--spk-success) 5%, var(--spk-surface))
-      );
-    border-color: color-mix(in oklab, var(--spk-success) 26%, var(--spk-border));
+    background: color-mix(in oklab, var(--spk-success) 14%, var(--spk-surface));
+    border-color: transparent;
   }
 
   .spk-alert[data-tone="warning"] {
     --spk-alert-tone: var(--spk-warning-text);
-    background:
-      linear-gradient(
-        180deg,
-        color-mix(in oklab, var(--spk-warning) 9%, var(--spk-surface-raised)),
-        color-mix(in oklab, var(--spk-warning) 6%, var(--spk-surface))
-      );
-    border-color: color-mix(in oklab, var(--spk-warning) 30%, var(--spk-border));
+    background: color-mix(in oklab, var(--spk-warning) 18%, var(--spk-surface));
+    border-color: transparent;
   }
 
   .spk-alert[data-tone="danger"] {
     --spk-alert-tone: var(--spk-danger-text);
-    background:
-      linear-gradient(
-        180deg,
-        color-mix(in oklab, var(--spk-danger) 8%, var(--spk-surface-raised)),
-        color-mix(in oklab, var(--spk-danger) 5%, var(--spk-surface))
-      );
-    border-color: color-mix(in oklab, var(--spk-danger) 26%, var(--spk-border));
+    background: color-mix(in oklab, var(--spk-danger) 10%, var(--spk-surface));
+    border-color: transparent;
   }
 
   .spk-alert[data-tone="accent"] {
     --spk-alert-tone: var(--spk-accent-text);
-    background:
-      linear-gradient(
-        180deg,
-        color-mix(in oklab, var(--spk-accent) 8%, var(--spk-surface-raised)),
-        color-mix(in oklab, var(--spk-accent) 5%, var(--spk-surface))
-      );
-    border-color: color-mix(in oklab, var(--spk-accent) 24%, var(--spk-border));
+    background: color-mix(in oklab, var(--spk-accent) 10%, var(--spk-surface));
+    border-color: transparent;
   }
 
   /* ── Scrim, dialog, sheet ─────────────────────────────────────────────── */
@@ -1910,8 +1955,11 @@
     overflow-y: auto;
     overscroll-behavior: contain;
     transform: translate(-50%, -50%);
+    display: grid;
+    gap: var(--spk-modal-gap);
+    padding: var(--spk-modal-p);
     border: 1px solid var(--spk-border);
-    border-radius: var(--spk-radius-sheet);
+    border-radius: var(--spk-radius-modal);
     background:
       linear-gradient(
         180deg,
@@ -1919,7 +1967,7 @@
         var(--spk-surface-overlay)
       );
     color: var(--spk-text-primary);
-    box-shadow: var(--spk-shadow-xl), var(--spk-facet);
+    box-shadow: var(--spk-elevation-modal), var(--spk-facet);
     outline: none;
     animation: spk-dialog-in var(--spk-duration-slow) var(--spk-ease-enter) both;
   }
@@ -1942,8 +1990,8 @@
       max-height: 92dvh;
       transform: none;
       border-bottom: 0;
-      border-radius: var(--spk-radius-sheet) var(--spk-radius-sheet) 0 0;
-      padding-bottom: max(1.25rem, env(safe-area-inset-bottom));
+      border-radius: var(--spk-radius-modal) var(--spk-radius-modal) 0 0;
+      padding-bottom: max(var(--spk-modal-p), env(safe-area-inset-bottom));
       animation: spk-sheet-in-bottom var(--spk-duration-slower) var(--spk-ease-enter) both;
     }
 
@@ -1981,7 +2029,7 @@
     background: var(--spk-surface-overlay);
     color: var(--spk-text-primary);
     border: 0 solid var(--spk-border);
-    box-shadow: var(--spk-shadow-xl);
+    box-shadow: var(--spk-elevation-modal);
     outline: none;
     overflow-y: auto;
     overscroll-behavior: contain;
@@ -2008,7 +2056,7 @@
     top: 0;
     max-height: 90dvh;
     border-bottom-width: 1px;
-    border-radius: 0 0 var(--spk-radius-sheet) var(--spk-radius-sheet);
+    border-radius: 0 0 var(--spk-radius-modal) var(--spk-radius-modal);
     animation: spk-sheet-in-top var(--spk-duration-slower) var(--spk-ease-enter) both;
   }
 
@@ -2017,7 +2065,7 @@
     bottom: 0;
     max-height: 90dvh;
     border-top-width: 1px;
-    border-radius: var(--spk-radius-sheet) var(--spk-radius-sheet) 0 0;
+    border-radius: var(--spk-radius-modal) var(--spk-radius-modal) 0 0;
     padding-bottom: env(safe-area-inset-bottom);
     animation: spk-sheet-in-bottom var(--spk-duration-slower) var(--spk-ease-enter) both;
   }
@@ -2035,7 +2083,7 @@
     background: var(--spk-surface-overlay);
     color: var(--spk-text-primary);
     font-size: var(--spk-text-body);
-    box-shadow: var(--spk-shadow-lg);
+    box-shadow: var(--spk-elevation-overlay);
     transform: translateY(-200%);
     transition: transform var(--spk-motion-hover);
   }
@@ -2043,7 +2091,14 @@
   .spk-skip-link:focus {
     transform: none;
     outline: none;
-    box-shadow: var(--spk-shadow-lg), var(--spk-focus-ring);
+    box-shadow: var(--spk-elevation-overlay), var(--spk-focus-ring);
+  }
+
+  .spk-app-shell,
+  .spk-sidebar {
+    /* Re-derived here so a density region (compact rows) also narrows the rail. */
+    --spk-sidebar-w-collapsed: calc(var(--spk-nav-item-h) + 1.25rem);
+    --spk-sidebar-pad: 0.625rem;
   }
 
   .spk-app-shell {
@@ -2087,7 +2142,7 @@
   @media (min-width: 1024px) {
     .spk-app-shell:has(> .spk-app-sidebar) {
       grid-template-columns: var(--spk-shell-sidebar-w, var(--spk-sidebar-w)) minmax(0, 1fr);
-      transition: grid-template-columns var(--spk-motion-layout);
+      transition: grid-template-columns var(--spk-duration-nav) var(--spk-ease-in-out);
     }
 
     .spk-app-shell[data-collapsed="true"] {
@@ -2129,7 +2184,7 @@
   @media (min-width: 768px) {
     .spk-app-shell[data-mobile-nav-bp="md"]:has(> .spk-app-sidebar) {
       grid-template-columns: var(--spk-shell-sidebar-w, var(--spk-sidebar-w)) minmax(0, 1fr);
-      transition: grid-template-columns var(--spk-motion-layout);
+      transition: grid-template-columns var(--spk-duration-nav) var(--spk-ease-in-out);
     }
 
     .spk-app-shell[data-mobile-nav-bp="md"][data-collapsed="true"] {
@@ -2172,57 +2227,254 @@
     width: 100%;
     height: 100%;
     min-width: 0;
-    padding: 0.5rem;
+    padding: var(--spk-sidebar-pad);
+    overflow: hidden;
     background: var(--spk-canvas);
     color: var(--spk-text-primary);
   }
 
-  .spk-sidebar[data-collapsed="true"] {
-    --spk-nav-rail-offset: calc((var(--spk-sidebar-w-collapsed) - var(--spk-item-h)) / 2 - 0.25rem);
-    align-items: center;
-    padding-inline: 0;
-  }
-
   .spk-sidebar-header {
     display: flex;
-    flex-direction: column;
+    align-items: center;
     gap: 0.25rem;
     width: 100%;
+    min-width: 0;
   }
 
-  .spk-sidebar[data-collapsed="true"] .spk-sidebar-header,
-  .spk-sidebar[data-collapsed="true"] .spk-sidebar-footer {
-    align-items: center;
+  .spk-sidebar-header-main {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    gap: 0.25rem;
+    min-width: 0;
+  }
+
+  /* Collapsed, the toggle moves above the header, as in Board's rail. */
+  .spk-sidebar[data-collapsed="true"] .spk-sidebar-header {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+
+  .spk-sidebar-toggle {
+    flex-shrink: 0;
+    color: var(--spk-text-tertiary);
+  }
+
+  .spk-sidebar[data-collapsed="true"] .spk-sidebar-toggle {
+    width: var(--spk-nav-item-h);
+    height: var(--spk-nav-item-h);
   }
 
   .spk-sidebar-body {
     display: flex;
     flex: 1 1 auto;
     flex-direction: column;
-    gap: 1.25rem;
-    width: calc(100% + 1rem);
+    gap: 1rem;
+    width: calc(100% + 2 * var(--spk-sidebar-pad));
     min-height: 0;
-    margin: 0 -0.5rem;
-    padding: 0.25rem 0.5rem;
+    margin: 0 calc(-1 * var(--spk-sidebar-pad));
+    padding: 0.25rem var(--spk-sidebar-pad);
     overflow-x: hidden;
     overflow-y: auto;
     scrollbar-width: thin;
   }
 
   .spk-sidebar[data-collapsed="true"] .spk-sidebar-body {
-    width: 100%;
-    margin: 0;
-    padding-inline: 0;
-    align-items: center;
+    gap: 0.5rem;
   }
 
   .spk-sidebar-footer {
     display: flex;
     flex-direction: column;
-    gap: 1px;
+    gap: 0.5rem;
     width: 100%;
     padding-top: 0.5rem;
     border-top: 1px solid var(--spk-border-subtle);
+  }
+
+  /* ── Sidebar tabs: icon tabs; the current one widens to show its name ──── */
+  .spk-sidebar-tabs {
+    display: flex;
+    gap: 0.125rem;
+    padding: 0.125rem;
+    border-radius: var(--spk-radius-full);
+    background: var(--spk-surface-sunken);
+  }
+
+  .spk-sidebar[data-collapsed="true"] .spk-sidebar-tabs {
+    display: none;
+  }
+
+  .spk-sidebar-tab {
+    display: inline-flex;
+    flex: 1 1 0%;
+    align-items: center;
+    justify-content: center;
+    gap: 0.375rem;
+    min-width: 0;
+    height: 2rem;
+    padding: 0 0.625rem;
+    border: 0;
+    border-radius: var(--spk-radius-full);
+    background: transparent;
+    color: var(--spk-text-tertiary);
+    font-family: inherit;
+    font-size: var(--spk-text-body-sm);
+    font-weight: 500;
+    cursor: pointer;
+    outline: none;
+    transition:
+      flex-grow var(--spk-duration-nav) var(--spk-ease-drawer),
+      background-color var(--spk-duration-nav) var(--spk-ease-drawer),
+      box-shadow var(--spk-duration-nav) var(--spk-ease-drawer),
+      color var(--spk-motion-hover);
+  }
+
+  .spk-sidebar-tab :where(svg) {
+    width: 1rem;
+    height: 1rem;
+    flex-shrink: 0;
+  }
+
+  .spk-sidebar-tab:hover {
+    color: var(--spk-text-primary);
+  }
+
+  .spk-sidebar-tab[aria-selected="true"] {
+    flex-grow: 2.4;
+    background: var(--spk-surface);
+    color: var(--spk-text-primary);
+    box-shadow: var(--spk-shadow-card), var(--spk-edge);
+  }
+
+  .spk-sidebar-tab:focus-visible {
+    box-shadow: var(--spk-focus-ring-inset);
+  }
+
+  .spk-sidebar-tab-label {
+    max-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    opacity: 0;
+    transition:
+      max-width var(--spk-duration-nav) var(--spk-ease-drawer),
+      opacity var(--spk-duration-nav) var(--spk-ease-drawer);
+  }
+
+  .spk-sidebar-tab[aria-selected="true"] .spk-sidebar-tab-label {
+    max-width: 8rem;
+    opacity: 1;
+  }
+
+  /* ── Sidebar search: a sunken pill that folds to a round button ───────── */
+  .spk-sidebar-search.spk-field {
+    max-width: none;
+    height: var(--spk-nav-item-h);
+    padding-inline: calc((var(--spk-nav-item-h) - 0.875rem) / 2 - 1px);
+    border-color: transparent;
+    border-radius: var(--spk-radius-full);
+    background: var(--spk-surface-sunken);
+    overflow: hidden;
+  }
+
+  .spk-sidebar-search.spk-field:hover {
+    border-color: var(--spk-border);
+  }
+
+  /* ── Sidebar card: a dismissible notice pinned above the footer ───────── */
+  .spk-sidebar-card {
+    position: relative;
+    display: grid;
+    gap: 0.5rem;
+    padding: var(--spk-popover-p);
+    border: 1px solid var(--spk-border);
+    border-radius: var(--spk-radius-overlay);
+    background:
+      radial-gradient(120% 70% at 50% 0%, color-mix(in srgb, var(--spk-accent) 12%, transparent), transparent 70%),
+      var(--spk-surface);
+    box-shadow: var(--spk-elevation-card);
+    animation: spk-fade-in var(--spk-duration-nav) var(--spk-ease-soft) both;
+  }
+
+  .spk-sidebar[data-collapsed="true"] .spk-sidebar-card {
+    display: none;
+  }
+
+  /* ── Floating layout: the sidebar is a panel hovering over the canvas ──── */
+  @media (min-width: 1024px) {
+    .spk-app-shell[data-layout="floating"] {
+      --spk-shell-gap: 0.625rem;
+      background: var(--spk-surface);
+    }
+
+    .spk-app-shell[data-layout="floating"]:has(> .spk-app-sidebar) {
+      grid-template-columns:
+        calc(var(--spk-shell-sidebar-w, var(--spk-sidebar-w)) + var(--spk-shell-gap)) minmax(0, 1fr);
+    }
+
+    .spk-app-shell[data-layout="floating"] .spk-app-sidebar {
+      padding: var(--spk-shell-gap) 0 var(--spk-shell-gap) var(--spk-shell-gap);
+    }
+
+    .spk-app-shell[data-layout="floating"] .spk-sidebar {
+      border-radius: var(--spk-sidebar-radius);
+      box-shadow: var(--spk-shadow-float);
+    }
+
+    .spk-app-shell[data-layout="floating"] .spk-app-main {
+      background: var(--spk-surface);
+    }
+  }
+
+  @media (min-width: 768px) {
+    .spk-app-shell[data-layout="floating"][data-mobile-nav-bp="md"] {
+      --spk-shell-gap: 0.625rem;
+      background: var(--spk-surface);
+    }
+
+    .spk-app-shell[data-layout="floating"][data-mobile-nav-bp="md"]:has(> .spk-app-sidebar) {
+      grid-template-columns:
+        calc(var(--spk-shell-sidebar-w, var(--spk-sidebar-w)) + var(--spk-shell-gap)) minmax(0, 1fr);
+    }
+
+    .spk-app-shell[data-layout="floating"][data-mobile-nav-bp="md"] .spk-app-sidebar {
+      padding: var(--spk-shell-gap) 0 var(--spk-shell-gap) var(--spk-shell-gap);
+    }
+
+    .spk-app-shell[data-layout="floating"][data-mobile-nav-bp="md"] .spk-sidebar {
+      border-radius: var(--spk-sidebar-radius);
+      box-shadow: var(--spk-shadow-float);
+    }
+
+    .spk-app-shell[data-layout="floating"][data-mobile-nav-bp="md"] .spk-app-main {
+      background: var(--spk-surface);
+    }
+  }
+
+  /* A sidebar with its own toggle owns collapsing on desktop; the top bar keeps its button for the phone drawer. */
+  @media (min-width: 1024px) {
+    .spk-app-shell:has(.spk-sidebar-toggle) .spk-topbar-toggle {
+      display: none;
+    }
+  }
+
+  @media (min-width: 768px) {
+    .spk-app-shell[data-mobile-nav-bp="md"]:has(.spk-sidebar-toggle) .spk-topbar-toggle {
+      display: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .spk-app-shell,
+    .spk-sidebar-tab,
+    .spk-sidebar-tab-label,
+    .spk-nav-section-panel,
+    .spk-nav-section-chevron,
+    .spk-nav-item-label,
+    .spk-nav-item-meta,
+    .spk-nav-fade {
+      transition-duration: 0.01ms !important;
+    }
   }
 
   .spk-topbar {
@@ -2263,7 +2515,7 @@
     font-size: var(--spk-text-caption);
     font-weight: 500;
     line-height: 1.35;
-    box-shadow: var(--spk-shadow-md);
+    box-shadow: var(--spk-elevation-overlay);
     pointer-events: none;
     animation: spk-fade-in var(--spk-duration-fast) var(--spk-ease-standard) both;
   }

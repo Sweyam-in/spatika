@@ -55,7 +55,7 @@ function Snackbar({
         role="status"
         data-slot="snackbar"
         className={cn(
-          "spk-overlay spk-animate-toast fixed flex max-w-sm items-center gap-3 px-3.5 py-2.5 text-body",
+          "spk-overlay spk-overlay--content spk-animate-toast fixed flex max-w-sm items-center gap-3 text-body",
           originClass[key],
           className,
         )}
@@ -76,7 +76,7 @@ function Snackbar({
 Snackbar.displayName = "Snackbar";
 
 function SnackbarContent({ className, ...props }: React.ComponentPropsWithoutRef<"div">) {
-  return <div data-slot="snackbar-content" className={cn("text-sm font-medium", className)} {...props} />;
+  return <div data-slot="snackbar-content" className={cn("text-body font-medium", className)} {...props} />;
 }
 SnackbarContent.displayName = "SnackbarContent";
 

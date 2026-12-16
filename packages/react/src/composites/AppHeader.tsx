@@ -63,7 +63,7 @@ export function AppHeader({
         <div className="flex min-w-0 items-center gap-2" data-app-wordmark>
           {brand}
           {title ? (
-            <span className="truncate text-sm font-semibold tracking-tight sm:text-base">{title}</span>
+            <span className="truncate text-body font-semibold tracking-tight sm:text-body-lg">{title}</span>
           ) : null}
         </div>
         <div className="mx-auto hidden min-w-0 flex-1 justify-center md:flex" data-global-search-shell>

@@ -1,3 +1,4 @@
+import { usePresence } from "../lib/use-presence";
 import * as React from "react";
 import { XIcon } from "lucide-react";
 import { composeRefs } from "../lib/compose-refs";
@@ -94,12 +95,14 @@ SheetClose.displayName = "SheetClose";
 const SheetOverlay = React.forwardRef<HTMLDivElement, React.ComponentPropsWithoutRef<"div">>(
   ({ className, onClick, style, ...props }, ref) => {
     const { open, setOpen } = useSheetContext("SheetOverlay");
-    if (!open) return null;
+    const nodeRef = React.useRef<HTMLDivElement>(null);
+    const { present, state } = usePresence(open, nodeRef);
+    if (!present) return null;
     return (
       <div
-        ref={ref}
+        ref={composeRefs(ref, nodeRef)}
         data-slot="sheet-overlay"
-        data-state="open"
+        data-state={state}
         className={cn("spk-scrim", className)}
         {...props}
         style={fixedLayerStyle(OVERLAY_Z_INDEX.modal, style)}
@@ -152,7 +155,8 @@ const SheetContent = React.forwardRef<
       },
     });
 
-    if (!open) return null;
+    const { present, state } = usePresence(open, contentRef);
+    if (!present) return null;
 
     return (
       <Portal>
@@ -163,7 +167,7 @@ const SheetContent = React.forwardRef<
           aria-modal="true"
           aria-labelledby={titleId}
           data-slot="sheet-content"
-          data-state="open"
+          data-state={state}
           data-side={side}
           tabIndex={-1}
           className={cn("spk-sheet gap-4", className)}
@@ -193,12 +197,25 @@ const SheetHeader = React.forwardRef<HTMLDivElement, React.ComponentPropsWithout
     <div
       ref={ref}
       data-slot="sheet-header"
-      className={cn("flex flex-col gap-1 border-b border-line-subtle px-5 pt-5 pb-4 pr-12", className)}
+      className={cn("flex flex-col gap-1 border-b border-line-subtle px-[var(--spk-modal-p)] pt-[var(--spk-modal-p)] pb-4 pr-12", className)}
       {...props}
     />
   ),
 );
 SheetHeader.displayName = "SheetHeader";
+
+/** Sheet content area. Matches the header and footer inset, so fields line up with the title. */
+const SheetBody = React.forwardRef<HTMLDivElement, React.ComponentPropsWithoutRef<"div">>(
+  ({ className, ...props }, ref) => (
+    <div
+      ref={ref}
+      data-slot="sheet-body"
+      className={cn("grid min-w-0 content-start gap-4 px-[var(--spk-modal-p)] text-body text-fg", className)}
+      {...props}
+    />
+  ),
+);
+SheetBody.displayName = "SheetBody";
 
 const SheetFooter = React.forwardRef<HTMLDivElement, React.ComponentPropsWithoutRef<"div">>(
   ({ className, ...props }, ref) => (
@@ -206,7 +223,7 @@ const SheetFooter = React.forwardRef<HTMLDivElement, React.ComponentPropsWithout
       ref={ref}
       data-slot="sheet-footer"
       className={cn(
-        "mt-auto flex flex-col-reverse gap-2 border-t border-line-subtle px-5 py-4 sm:flex-row sm:justify-end",
+        "mt-auto flex flex-col-reverse gap-2 border-t border-line-subtle px-[var(--spk-modal-p)] py-4 sm:flex-row sm:justify-end",
         className,
       )}
       {...props}
@@ -232,4 +249,4 @@ const SheetDescription = React.forwardRef<HTMLParagraphElement, React.ComponentP
 );
 SheetDescription.displayName = "SheetDescription";
 
-export { Sheet, SheetTrigger, SheetClose, SheetContent, SheetHeader, SheetFooter, SheetTitle, SheetDescription };
+export { Sheet, SheetTrigger, SheetClose, SheetContent, SheetHeader, SheetBody, SheetFooter, SheetTitle, SheetDescription };

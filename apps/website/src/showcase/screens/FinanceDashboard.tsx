@@ -44,6 +44,7 @@ import {
   PieChart,
   Progress,
   SearchTrigger,
+  ChartCard,
   SegmentedControl,
   Select,
   SelectContent,
@@ -475,26 +476,26 @@ function Overview({
       </Card>
 
       <div className="screen-grid screen-grid--2-1">
-        <Panel
-          title="Cash flow"
-          description="Income vs. spending, last 6 months"
-          actions={
-            <Badge variant="success" dot>
-              +$2,093 avg surplus
-            </Badge>
-          }
+        <ChartCard
+          label="Monthly surplus"
+          value={cashflow.income.reduce((a, n) => a + n, 0) - cashflow.spending.reduce((a, n) => a + n, 0)}
+          format="currency"
+          precision={0}
+          delta={0.084}
+          caption="last 6 months"
+          stats={[
+            { label: "Income", value: cashflow.income.reduce((a, n) => a + n, 0), color: "var(--spk-viz-2)" },
+            { label: "Spending", value: cashflow.spending.reduce((a, n) => a + n, 0), color: "var(--spk-viz-6)" },
+          ]}
         >
           <BarChart
-            height={240}
-            legendPosition="bottom"
+            height={200}
+            hideLegend
             xAxis={[{ data: MONTHS_6 }]}
-            yAxis={[{ min: 0, valueFormatter: (v) => `$${(v / 1000).toFixed(0)}k` }]}
-            series={[
-              { label: "Income", data: cashflow.income, color: "var(--spk-viz-2)" },
-              { label: "Spending", data: cashflow.spending, color: "var(--spk-viz-1)" },
-            ]}
+            yAxis={[{ min: 0, valueFormatter: (v) => `$${(v / 1000).toFixed(1)}k` }]}
+            series={[{ label: "Surplus", data: cashflow.income.map((n, i) => n - cashflow.spending[i]!), color: "var(--spk-viz-1)" }]}
           />
-        </Panel>
+        </ChartCard>
         <Panel
           title="Spending"
           description="September, by category"

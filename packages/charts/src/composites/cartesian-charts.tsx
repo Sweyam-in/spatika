@@ -1,4 +1,4 @@
-import { useCallback, useState, type MouseEvent, type ReactNode } from "react";
+import { useCallback, useId, useState, type MouseEvent, type ReactNode } from "react";
 import {
   areaPath,
   bandScale,
@@ -30,6 +30,8 @@ import {
   type ChartLegendPosition,
   type ChartMargin,
   type StackOffset,
+  strongColor,
+  defaultBarRadius,
 } from "../lib/charts";
 import {
   CartesianGrid,
@@ -328,7 +330,7 @@ function CartesianShell({
               <ValueAxis ticks={ticks} scale={yAt} left={plot.left} format={yAxis?.[0]?.valueFormatter ?? yAxis?.[0]?.tickFormatter} />
             )}
             {xAxis?.[0]?.hide ? null : (
-              <CategoryAxis labels={categories} position={xAt} y={plot.bottom} />
+              <CategoryAxis labels={categories} position={(i) => xAt(i) + bandwidth / 2} y={plot.bottom} />
             )}
             {children({ plot, xAt, yAt, bandwidth, ticks, hidden, meta, setHover, clear })}
           </svg>
@@ -654,7 +656,7 @@ export function LineChart({
   className,
   curve = "monotone",
   area = false,
-  showMark = true,
+  showMark,
   stacked = false,
   zoom,
   onZoomChange,
@@ -699,7 +701,8 @@ export function LineChart({
         ...item,
         type: area || item.area ? "area" : "line",
         curve: item.curve ?? curve,
-        showMark: item.showMark ?? (stackedAreas ? false : showMark),
+        // Board draws lines bare and shows a dot on the hovered column; clickable points stay visible.
+        showMark: item.showMark ?? (stackedAreas ? false : (showMark ?? Boolean(onItemClick))),
         connectNulls: item.connectNulls ?? connectNulls,
       }))}
       colors={colors}
@@ -770,6 +773,7 @@ export function SparkLineChart({
 }: SparkLineChartProps) {
   const [min, max] = extent(data, 0.08);
   const { hover, setHover, clear } = useChartHover();
+  const gradientId = `spk-spark-${useId().replace(/:/g, "")}`;
   return (
     <ChartFrame
       slot="sparkline"
@@ -839,18 +843,31 @@ export function SparkLineChart({
           plot.left + (data.length <= 1 ? plot.iw / 2 : (i / (data.length - 1)) * plot.iw);
         const pts = data.map((value, i) => ({ x: xAt(i), y: yAt(value) }));
         const last = pts[pts.length - 1];
+        const stroke = strongColor(color);
         return (
           <svg width={w} height={h} viewBox={`0 0 ${w} ${h}`}>
-            {area ? <path d={areaPath(pts, plot.bottom, curve)} fill={color} opacity={0.12} /> : null}
+            {area ? (
+              <>
+                <defs>
+                  <linearGradient id={`${gradientId}-fill`} x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stopColor={color} stopOpacity={0.36} />
+                    <stop offset="100%" stopColor={color} stopOpacity={0} />
+                  </linearGradient>
+                </defs>
+                <path d={areaPath(pts, plot.bottom, curve)} fill={`url(#${gradientId}-fill)`} />
+              </>
+            ) : null}
             <path
               d={linePath(pts, curve)}
               fill="none"
-              stroke={color}
-              strokeWidth={1.75}
+              stroke={stroke}
+              strokeWidth={2}
               strokeLinejoin="round"
               strokeLinecap="round"
             />
-            {showHighlight && last ? <circle cx={last.x} cy={last.y} r={3} fill={color} /> : null}
+            {showHighlight && last ? (
+              <circle cx={last.x} cy={last.y} r={3.5} fill={stroke} className="spk-chart-endpoint" />
+            ) : null}
             {pts.map((pt, i) => {
               const bind = pointHover(i, data[i]!);
               return (

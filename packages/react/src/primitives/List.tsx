@@ -56,7 +56,7 @@ const ListItemButton = React.forwardRef<HTMLButtonElement, ListItemButtonProps>(
       data-slot="list-item-button"
       data-selected={selected ? "" : undefined}
       className={cn(
-        "flex w-full items-center gap-3 px-4 py-2.5 text-left text-sm font-medium outline-none transition-colors",
+        "flex w-full items-center gap-3 px-4 py-2.5 text-left text-body font-medium outline-none transition-colors",
         "hover:bg-muted/40 focus-visible:ring-ring/50 focus-visible:ring-[3px]",
         selected && "bg-primary/10 text-primary",
         className,
@@ -95,9 +95,9 @@ function ListItemText({
 }: ListItemTextProps) {
   return (
     <div data-slot="list-item-text" className={cn("min-w-0 flex-1", className)} {...props}>
-      <div className="truncate text-sm font-semibold">{primary ?? children}</div>
+      <div className="truncate text-body font-semibold">{primary ?? children}</div>
       {secondary ? (
-        <div className="truncate text-xs font-medium text-muted-foreground">{secondary}</div>
+        <div className="truncate text-caption font-medium text-muted-foreground">{secondary}</div>
       ) : null}
     </div>
   );

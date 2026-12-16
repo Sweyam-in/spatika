@@ -8,12 +8,14 @@ import {
   Download,
   FileText,
   Gauge,
+  Inbox,
   KeyRound,
   LayoutDashboard,
   MoreHorizontal,
   Plus,
   Search,
   Settings,
+  Sparkles,
   Users,
   Zap,
 } from "lucide-react";
@@ -60,7 +62,6 @@ import {
   NavSection,
   PageHeader,
   Panel,
-  Progress,
   SearchTrigger,
   Select,
   SelectContent,
@@ -68,12 +69,21 @@ import {
   SelectTrigger,
   SelectValue,
   Sidebar,
+  SidebarCard,
+  SidebarSearch,
+  SidebarTabs,
   SparkLineChart,
   Tabs,
   TabsList,
   TabsTrigger,
   Timeline,
   TimelineItem,
+  ThemeToggle,
+  Progress,
+  ChartCard,
+  BarList,
+  ContributionGraph,
+  Meter,
   Toaster,
   TopBar,
   WorkspaceSwitcher,
@@ -90,6 +100,20 @@ const STATUS: Record<CustomerStatus, { label: string; variant: "success" | "info
   past_due: { label: "Past due", variant: "warning" },
   churned: { label: "Churned", variant: "neutral" },
 };
+
+const INBOX = [
+  { id: "renewal", emoji: "🧾", title: "Copperline renewal", unread: 2 },
+  { id: "sso", emoji: "🔐", title: "SSO for Pixelwright", unread: 0 },
+  { id: "limits", emoji: "📈", title: "Usage limits — Q4", unread: 5 },
+  { id: "refund", emoji: "💸", title: "Refund request #4821", unread: 0 },
+];
+
+const TEAM = [
+  { name: "Priya Nair", initials: "PN", role: "Owner" },
+  { name: "Marcus Webb", initials: "MW", role: "Admin" },
+  { name: "Hana Sato", initials: "HS", role: "Billing" },
+  { name: "Diego Alvarez", initials: "DA", role: "Support" },
+];
 
 const NAV_LABEL: Record<string, string> = {
   overview: "Overview",
@@ -113,6 +137,23 @@ const PLAN_VARIANT: Record<Plan, "neutral" | "accent" | "outline"> = {
 
 type Tab = "all" | CustomerStatus;
 
+const API_END = new Date(2026, 8, 30);
+// Deterministic sample: weekday-heavy traffic with a slow climb.
+const apiActivity = Array.from({ length: 273 }, (_, i) => {
+  const date = new Date(API_END.getFullYear(), API_END.getMonth(), API_END.getDate() - i);
+  const weekend = date.getDay() === 0 || date.getDay() === 6;
+  const wave = 1 + 0.5 * Math.sin(i / 6) + 0.3 * Math.cos(i / 2.7);
+  return { date, count: Math.max(0, Math.round((weekend ? 3 : 14) * wave * (1 - i / 400))) };
+});
+
+const referrers = [
+  { label: "google.com", value: 4120 },
+  { label: "github.com", value: 2380 },
+  { label: "Direct", value: 1960 },
+  { label: "news.ycombinator.com", value: 870 },
+  { label: "linkedin.com", value: 540 },
+];
+
 export function AdminConsole() {
   return (
     <Toaster position="bottom-right">
@@ -124,6 +165,8 @@ export function AdminConsole() {
 function AdminScreen() {
   const [workspace, setWorkspace] = useState("sweyam");
   const [nav, setNav] = useState("customers");
+  const [sideTab, setSideTab] = useState("console");
+  const [promoOpen, setPromoOpen] = useState(true);
   const [customerList, setCustomerList] = useState(seedCustomers);
   const [addOpen, setAddOpen] = useState(false);
   const [suspendTarget, setSuspendTarget] = useState<Customer | null>(null);
@@ -235,6 +278,19 @@ function AdminScreen() {
         density="compact"
         sidebar={
           <Sidebar
+            toggle
+            tabs={
+              <SidebarTabs
+                aria-label="Sidebar sections"
+                value={sideTab}
+                onValueChange={setSideTab}
+                items={[
+                  { value: "console", label: "Console", icon: <LayoutDashboard /> },
+                  { value: "inbox", label: "Inbox", icon: <Inbox /> },
+                  { value: "team", label: "Team", icon: <Users /> },
+                ]}
+              />
+            }
             header={
               <WorkspaceSwitcher
                 value={workspace}
@@ -246,26 +302,66 @@ function AdminScreen() {
                 ]}
               />
             }
+            search={<SidebarSearch placeholder="Quick search" hotkey={false} onOpen={() => setPaletteOpen(true)} />}
             footer={
               <>
+                {promoOpen ? (
+                  <SidebarCard
+                    icon={<Sparkles className="size-5" />}
+                    title="Usage alerts are here"
+                    description="Get pinged before a customer hits their plan limit."
+                    action={<Button size="sm" onClick={() => setNav("usage")}>Set up alerts</Button>}
+                    onDismiss={() => setPromoOpen(false)}
+                  />
+                ) : null}
                 <NavItem icon={<CircleHelp />} label="Help & docs" active={nav === "help"} onClick={() => setNav("help")} />
                 <ScreenUserMenu name="Priya Nair" email="priya@sweyam.cloud" />
               </>
             }
           >
-            <NavSection>
-              <NavItem icon={<LayoutDashboard />} label="Overview" active={nav === "overview"} onClick={() => setNav("overview")} />
-              <NavItem icon={<Users />} label="Customers" meta="1,284" active={nav === "customers"} onClick={() => setNav("customers")} />
-              <NavItem icon={<CreditCard />} label="Subscriptions" active={nav === "subscriptions"} onClick={() => setNav("subscriptions")} />
-              <NavItem icon={<FileText />} label="Invoices" meta="3" active={nav === "invoices"} onClick={() => setNav("invoices")} />
-              <NavItem icon={<Gauge />} label="Usage" active={nav === "usage"} onClick={() => setNav("usage")} />
-              <NavItem icon={<Activity />} label="Events" active={nav === "events"} onClick={() => setNav("events")} />
-            </NavSection>
-            <NavSection title="Configure">
-              <NavItem icon={<Building2 />} label="Team" active={nav === "team"} onClick={() => setNav("team")} />
-              <NavItem icon={<KeyRound />} label="API keys" active={nav === "keys"} onClick={() => setNav("keys")} />
-              <NavItem icon={<Settings />} label="Settings" active={nav === "settings"} onClick={() => setNav("settings")} />
-            </NavSection>
+            {sideTab === "console" ? (
+              <>
+                <NavSection>
+                  <NavItem icon={<LayoutDashboard />} label="Overview" active={nav === "overview"} onClick={() => setNav("overview")} />
+                  <NavItem icon={<Users />} label="Customers" meta="1,284" active={nav === "customers"} onClick={() => setNav("customers")} />
+                  <NavItem icon={<CreditCard />} label="Subscriptions" active={nav === "subscriptions"} onClick={() => setNav("subscriptions")} />
+                  <NavItem icon={<FileText />} label="Invoices" meta="3" active={nav === "invoices"} onClick={() => setNav("invoices")} />
+                  <NavItem icon={<Gauge />} label="Usage" active={nav === "usage"} onClick={() => setNav("usage")} />
+                  <NavItem icon={<Activity />} label="Events" active={nav === "events"} onClick={() => setNav("events")} />
+                </NavSection>
+                <NavSection title="Configure" collapsible tree>
+                  <NavItem icon={<Building2 />} label="Team" active={nav === "team"} onClick={() => setNav("team")} />
+                  <NavItem icon={<KeyRound />} label="API keys" meta={<span className="text-accent-text">New</span>} active={nav === "keys"} onClick={() => setNav("keys")} />
+                  <NavItem icon={<Settings />} label="Settings" active={nav === "settings"} onClick={() => setNav("settings")} />
+                </NavSection>
+              </>
+            ) : sideTab === "inbox" ? (
+              <NavSection title="Conversations" collapsible>
+                {INBOX.map((thread) => (
+                  <NavItem
+                    key={thread.id}
+                    icon={<span aria-hidden className="grid size-4 place-items-center text-body-sm">{thread.emoji}</span>}
+                    label={thread.title}
+                    meta={thread.unread ? String(thread.unread) : undefined}
+                    active={nav === `inbox-${thread.id}`}
+                    onClick={() => setNav(`inbox-${thread.id}`)}
+                  />
+                ))}
+              </NavSection>
+            ) : (
+              <NavSection title="Admins" collapsible tree>
+                {TEAM.map((person) => (
+                  <NavItem
+                    key={person.name}
+                    icon={<Avatar size="xs"><AvatarFallback className="text-[0.5rem]">{person.initials}</AvatarFallback></Avatar>}
+                    label={person.name}
+                    meta={person.role}
+                    active={nav === `team-${person.initials}`}
+                    onClick={() => setNav(`team-${person.initials}`)}
+                  />
+                ))}
+              </NavSection>
+            )}
           </Sidebar>
         }
         topbar={
@@ -273,6 +369,7 @@ function AdminScreen() {
             title={<Breadcrumb className="max-md:hidden" items={[{ label: workspace === "globex" ? "Globex" : "Sweyam Cloud", href: "#" }, { label: NAV_LABEL[nav] ?? "Customers" }]} />}
             actions={
               <>
+                <ThemeToggle size="sm" />
                 <HeaderIconButton aria-label="Notifications, 4 unread" badge={4} size="sm">
                   <Bell className="size-4" />
                 </HeaderIconButton>
@@ -359,6 +456,23 @@ function AdminScreen() {
                 <TimelineItem tone="danger" title={<><strong>Quill Legal</strong> cancelled</>} meta="1d" description="Reason: moved to in-house tooling" />
               </Timeline>
             </Panel>
+          </div>
+          ) : null}
+
+          {nav === "overview" ? (
+          <div className="screen-grid screen-grid--2-1">
+            <ChartCard
+              label="API requests"
+              value={apiActivity.reduce((sum, d) => sum + d.count, 0) * 1000}
+              format="compact"
+              delta={0.118}
+              caption="last 9 months"
+            >
+              <ContributionGraph data={apiActivity} weeks={39} endDate={API_END} color="var(--chart-1)" unit={["thousand requests", "thousand requests"]} />
+            </ChartCard>
+            <ChartCard label="Top referrers" value={referrers.reduce((sum, r) => sum + r.value, 0)} format="compact" caption="signups this quarter">
+              <BarList items={referrers} color="var(--chart-2)" />
+            </ChartCard>
           </div>
           ) : null}
 
@@ -525,19 +639,12 @@ function PlanSummary({ customers }: { customers: Customer[] }) {
   return (
     <>
       <PageHeader title="Subscriptions" description="Active and trialing accounts, grouped by plan. Churned accounts are excluded." />
-      <Card padding="none">
-        <ul className="screen-list">
-          {rows.map((row) => (
-            <li key={row.plan}>
-              <Badge variant={PLAN_VARIANT[row.plan]}>{row.plan}</Badge>
-              <div className="screen-list-main">
-                <div className="screen-list-title">{row.count} accounts</div>
-              </div>
-              <div className="screen-list-value">{money(row.mrr, 0)}<div className="screen-muted">MRR</div></div>
-            </li>
-          ))}
-        </ul>
-      </Card>
+      <ChartCard label="MRR by plan" value={rows.reduce((sum, row) => sum + row.mrr, 0)} format="currency" precision={0} caption={`${rows.reduce((sum, row) => sum + row.count, 0)} accounts`}>
+        <BarList
+          items={rows.map((row) => ({ label: `${row.plan} · ${row.count} accounts`, key: row.plan, value: row.mrr }))}
+          valueFormatter={(v) => money(v, 0)}
+        />
+      </ChartCard>
     </>
   );
 }
@@ -576,11 +683,7 @@ function UsageList({ customers }: { customers: Customer[] }) {
         <ul className="screen-list">
           {customers.map((c) => (
             <li key={c.id}>
-              <div className="screen-list-main">
-                <div className="screen-list-title">{c.name}</div>
-                <Progress value={c.usage * 100} size="xs" tone={c.usage > 0.85 ? "warning" : "accent"} aria-label={`${c.name} usage`} />
-              </div>
-              <div className="screen-list-value spk-numeric">{Math.round(c.usage * 100)}%</div>
+              <Meter label={c.name} value={c.usage * 100} tone={c.usage > 0.85 ? "warning" : "accent"} description={c.usage > 0.85 ? "Near the cap — offer an upgrade" : undefined} />
             </li>
           ))}
         </ul>

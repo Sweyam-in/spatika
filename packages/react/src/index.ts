@@ -139,6 +139,7 @@ export {
 export {
   SpatikaThemeProvider,
   useSpatikaTheme,
+  useOptionalSpatikaTheme,
   type SpatikaThemeContextValue,
   type SpatikaThemeProviderProps,
 } from "./theme/SpatikaThemeProvider";
@@ -333,6 +334,7 @@ export {
   SheetClose,
   SheetContent,
   SheetHeader,
+  SheetBody,
   SheetFooter,
   SheetTitle,
   SheetDescription,
@@ -489,6 +491,17 @@ export {
   type MetricGroupProps,
   type DeltaProps,
 } from "./composites/Metric";
+export { AnimatedNumber, type AnimatedNumberProps } from "./composites/AnimatedNumber";
+export { ChartCard, type ChartCardProps, type ChartCardStat } from "./composites/ChartCard";
+export { BarList, type BarListItem, type BarListProps } from "./composites/BarList";
+export { Meter, type MeterProps, type MeterSegment } from "./composites/Meter";
+export {
+  ContributionGraph,
+  type ContributionDay,
+  type ContributionGraphProps,
+} from "./composites/ContributionGraph";
+export { ThemeToggle, type ThemeToggleProps } from "./composites/ThemeToggle";
+export { Carousel, type CarouselProps } from "./composites/Carousel";
 export {
   DataTable,
   DataTableColumnsMenu,
@@ -500,6 +513,10 @@ export {
 export {
   AppShell,
   Sidebar,
+  SidebarToggle,
+  SidebarTabs,
+  SidebarSearch,
+  SidebarCard,
   NavSection,
   NavItem,
   TopBar,
@@ -509,6 +526,10 @@ export {
   useAppShell,
   type AppShellProps,
   type SidebarProps,
+  type SidebarTab,
+  type SidebarTabsProps,
+  type SidebarSearchProps,
+  type SidebarCardProps,
   type NavSectionProps,
   type NavItemProps,
   type TopBarProps,
@@ -838,6 +859,7 @@ export {
   ScatterChart,
   SparkLineChart,
   WaterfallChart,
+  ActivityRings,
   Gauge,
   LinearGauge,
   PieChart,
@@ -908,6 +930,8 @@ export type {
   ScatterSeries,
   SparkLineChartProps,
   WaterfallChartProps,
+  ActivityRing,
+  ActivityRingsProps,
   GaugeProps,
   GaugeSection,
   LinearGaugeProps,

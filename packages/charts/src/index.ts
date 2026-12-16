@@ -157,6 +157,8 @@ export type {
   SunburstChartProps,
   TreemapProps,
 } from "./composites/flow-charts";
+export { ActivityRings } from "./composites/ActivityRings";
+export type { ActivityRing, ActivityRingsProps } from "./composites/ActivityRings";
 export { MapChart } from "./composites/MapChart";
 export type { MapChartProps, MapShapeDatum } from "./composites/MapChart";
 export { BarChart3D, PieChart3D } from "./composites/charts-3d";

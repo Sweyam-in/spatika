@@ -1364,6 +1364,12 @@
     --spk-u-scale-z: 100%;
     scale: var(--spk-u-scale-x) var(--spk-u-scale-y);
   }
+  .scale-\[1\.35\] {
+    --spk-u-scale-x: 1.35;
+    --spk-u-scale-y: 1.35;
+    --spk-u-scale-z: 1.35;
+    scale: var(--spk-u-scale-x) var(--spk-u-scale-y);
+  }
   .-rotate-45 {
     rotate: calc(45deg * -1);
   }
@@ -1486,6 +1492,9 @@
   }
   .place-items-center {
     place-items: center;
+  }
+  .content-start {
+    align-content: flex-start;
   }
   .items-baseline {
     align-items: baseline;
@@ -1662,7 +1671,7 @@
     overflow-y: auto;
   }
   .rounded {
-    border-radius: 0.25rem;
+    border-radius: var(--spk-radius-xs);
   }
   .rounded-2xl {
     border-radius: var(--spk-radius-md);
@@ -1676,6 +1685,12 @@
   .rounded-\[inherit\] {
     border-radius: inherit;
   }
+  .rounded-\[var\(--spk-radius-card\)\] {
+    border-radius: var(--spk-radius-card);
+  }
+  .rounded-\[var\(--spk-radius-control\)\] {
+    border-radius: var(--spk-radius-control);
+  }
   .rounded-\[var\(--spk-radius-lg\)\] {
     border-radius: var(--spk-radius-lg);
   }
@@ -1684,6 +1699,9 @@
   }
   .rounded-\[var\(--spk-radius-sm\)\] {
     border-radius: var(--spk-radius-sm);
+  }
+  .rounded-\[var\(--spk-radius-tile\)\] {
+    border-radius: var(--spk-radius-tile);
   }
   .rounded-\[var\(--spk-radius-xs\)\] {
     border-radius: var(--spk-radius-xs);
@@ -2148,9 +2166,6 @@
   .p-1 {
     padding: calc(0.25rem * 1);
   }
-  .p-1\.5 {
-    padding: calc(0.25rem * 1.5);
-  }
   .p-2 {
     padding: calc(0.25rem * 2);
   }
@@ -2220,6 +2235,9 @@
   .px-\[var\(--spk-card-p\)\] {
     padding-inline: var(--spk-card-p);
   }
+  .px-\[var\(--spk-modal-p\)\] {
+    padding-inline: var(--spk-modal-p);
+  }
   .py-0 {
     padding-block: calc(0.25rem * 0);
   }
@@ -2265,6 +2283,9 @@
   .py-14 {
     padding-block: calc(0.25rem * 14);
   }
+  .py-\[var\(--spk-card-header-py\)\] {
+    padding-block: var(--spk-card-header-py);
+  }
   .pt-0 {
     padding-top: calc(0.25rem * 0);
   }
@@ -2289,14 +2310,14 @@
   .pt-3\.5 {
     padding-top: calc(0.25rem * 3.5);
   }
-  .pt-5 {
-    padding-top: calc(0.25rem * 5);
-  }
   .pt-6 {
     padding-top: calc(0.25rem * 6);
   }
   .pt-28 {
     padding-top: calc(0.25rem * 28);
+  }
+  .pt-\[var\(--spk-modal-p\)\] {
+    padding-top: var(--spk-modal-p);
   }
   .pr-0 {
     padding-right: calc(0.25rem * 0);
@@ -2318,6 +2339,9 @@
   }
   .pr-3\.5 {
     padding-right: calc(0.25rem * 3.5);
+  }
+  .pr-5 {
+    padding-right: calc(0.25rem * 5);
   }
   .pr-8 {
     padding-right: calc(0.25rem * 8);
@@ -2406,37 +2430,42 @@
   .text-display {
     font-size: var(--spk-text-display);
     line-height: var(--spk-u-leading, var(--spk-text-display-lh));
-    letter-spacing: var(--spk-u-tracking, -0.03em);
-    font-weight: var(--spk-u-font-weight, 600);
+    letter-spacing: var(--spk-u-tracking, -0.022em);
+    font-weight: var(--spk-u-font-weight, 500);
   }
   .text-overline {
     font-size: var(--spk-text-overline);
     line-height: var(--spk-u-leading, var(--spk-text-overline-lh));
-    letter-spacing: var(--spk-u-tracking, var(--spk-tracking-wide));
+    letter-spacing: var(--spk-u-tracking, var(--spk-tracking-overline));
     font-weight: var(--spk-u-font-weight, 500);
   }
   .text-title-1 {
     font-size: var(--spk-text-title-1);
     line-height: var(--spk-u-leading, var(--spk-text-title-1-lh));
-    letter-spacing: var(--spk-u-tracking, var(--spk-tracking-tight));
-    font-weight: var(--spk-u-font-weight, 600);
+    letter-spacing: var(--spk-u-tracking, var(--spk-tracking-snug));
+    font-weight: var(--spk-u-font-weight, 500);
   }
   .text-title-2 {
     font-size: var(--spk-text-title-2);
     line-height: var(--spk-u-leading, var(--spk-text-title-2-lh));
-    letter-spacing: var(--spk-u-tracking, var(--spk-tracking-snug));
-    font-weight: var(--spk-u-font-weight, 600);
+    letter-spacing: var(--spk-u-tracking, -0.006em);
+    font-weight: var(--spk-u-font-weight, 500);
   }
   .text-title-3 {
     font-size: var(--spk-text-title-3);
     line-height: var(--spk-u-leading, var(--spk-text-title-3-lh));
-    letter-spacing: var(--spk-u-tracking, var(--spk-tracking-snug));
-    font-weight: var(--spk-u-font-weight, 600);
+    letter-spacing: var(--spk-u-tracking, 0);
+    font-weight: var(--spk-u-font-weight, 500);
   }
   .text-label {
     font-size: var(--spk-text-label);
     line-height: var(--spk-u-leading, var(--spk-text-label-lh));
     font-weight: var(--spk-u-font-weight, 500);
+  }
+  .text-caption {
+    font-size: var(--spk-text-caption);
+    line-height: var(--spk-u-leading, var(--spk-text-caption-lh));
+    letter-spacing: var(--spk-u-tracking, var(--spk-tracking-caption));
   }
   .text-2xl {
     font-size: 1.5rem;
@@ -2445,10 +2474,6 @@
   .text-3xl {
     font-size: 1.875rem;
     line-height: var(--spk-u-leading, calc(2.25 / 1.875));
-  }
-  .text-base {
-    font-size: 1rem;
-    line-height: var(--spk-u-leading, calc(1.5 / 1));
   }
   .text-body {
     font-size: var(--spk-text-body);
@@ -2462,25 +2487,24 @@
     font-size: var(--spk-text-body-sm);
     line-height: var(--spk-u-leading, var(--spk-text-body-sm-lh));
   }
-  .text-caption {
-    font-size: var(--spk-text-caption);
-    line-height: var(--spk-u-leading, var(--spk-text-caption-lh));
-  }
   .text-lg {
     font-size: 1.125rem;
     line-height: var(--spk-u-leading, calc(1.75 / 1.125));
   }
   .text-sm {
-    font-size: 0.875rem;
-    line-height: var(--spk-u-leading, calc(1.25 / 0.875));
+    font-size: var(--spk-text-body);
+    line-height: var(--spk-u-leading, var(--spk-text-body-lh));
   }
   .text-xl {
     font-size: 1.25rem;
     line-height: var(--spk-u-leading, calc(1.75 / 1.25));
   }
   .text-xs {
-    font-size: 0.75rem;
-    line-height: var(--spk-u-leading, calc(1 / 0.75));
+    font-size: var(--spk-text-caption);
+    line-height: var(--spk-u-leading, var(--spk-text-caption-lh));
+  }
+  .text-\[0\.5rem\] {
+    font-size: 0.5rem;
   }
   .text-\[0\.625rem\] {
     font-size: 0.625rem;
@@ -2787,11 +2811,11 @@
     opacity: 100%;
   }
   .shadow {
-    --spk-u-shadow: var(--spk-shadow-sm);
+    --spk-u-shadow: var(--spk-elevation-card);
     box-shadow: var(--spk-u-inset-shadow), var(--spk-u-inset-ring-shadow), var(--spk-u-ring-offset-shadow), var(--spk-u-ring-shadow), var(--spk-u-shadow);
   }
   .shadow-2xl {
-    --spk-u-shadow: var(--spk-shadow-xl);
+    --spk-u-shadow: var(--spk-elevation-modal);
     box-shadow: var(--spk-u-inset-shadow), var(--spk-u-inset-ring-shadow), var(--spk-u-ring-offset-shadow), var(--spk-u-ring-shadow), var(--spk-u-shadow);
   }
   .shadow-\[inset_2px_0_0_var\(--spk-accent\)\] {
@@ -2803,11 +2827,11 @@
     box-shadow: var(--spk-u-inset-shadow), var(--spk-u-inset-ring-shadow), var(--spk-u-ring-offset-shadow), var(--spk-u-ring-shadow), var(--spk-u-shadow);
   }
   .shadow-lg {
-    --spk-u-shadow: var(--spk-shadow-lg);
+    --spk-u-shadow: var(--spk-elevation-overlay);
     box-shadow: var(--spk-u-inset-shadow), var(--spk-u-inset-ring-shadow), var(--spk-u-ring-offset-shadow), var(--spk-u-ring-shadow), var(--spk-u-shadow);
   }
   .shadow-md {
-    --spk-u-shadow: var(--spk-shadow-md);
+    --spk-u-shadow: var(--spk-elevation-overlay);
     box-shadow: var(--spk-u-inset-shadow), var(--spk-u-inset-ring-shadow), var(--spk-u-ring-offset-shadow), var(--spk-u-ring-shadow), var(--spk-u-shadow);
   }
   .shadow-none {
@@ -2819,11 +2843,11 @@
     box-shadow: var(--spk-u-inset-shadow), var(--spk-u-inset-ring-shadow), var(--spk-u-ring-offset-shadow), var(--spk-u-ring-shadow), var(--spk-u-shadow) !important;
   }
   .shadow-sm {
-    --spk-u-shadow: var(--spk-shadow-sm);
+    --spk-u-shadow: var(--spk-elevation-card);
     box-shadow: var(--spk-u-inset-shadow), var(--spk-u-inset-ring-shadow), var(--spk-u-ring-offset-shadow), var(--spk-u-ring-shadow), var(--spk-u-shadow);
   }
   .shadow-xl {
-    --spk-u-shadow: var(--spk-shadow-lg);
+    --spk-u-shadow: var(--spk-elevation-modal);
     box-shadow: var(--spk-u-inset-shadow), var(--spk-u-inset-ring-shadow), var(--spk-u-ring-offset-shadow), var(--spk-u-ring-shadow), var(--spk-u-shadow);
   }
   .shadow-xs {
@@ -2904,6 +2928,16 @@
   }
   .transition-\[background-color\,background-image\] {
     transition-property: background-color,background-image;
+    transition-timing-function: var(--spk-u-ease, cubic-bezier(0.4, 0, 0.2, 1));
+    transition-duration: var(--spk-u-duration, 150ms);
+  }
+  .transition-\[background-color\,color\,box-shadow\] {
+    transition-property: background-color,color,box-shadow;
+    transition-timing-function: var(--spk-u-ease, cubic-bezier(0.4, 0, 0.2, 1));
+    transition-duration: var(--spk-u-duration, 150ms);
+  }
+  .transition-\[background-color\,transform\] {
+    transition-property: background-color,transform;
     transition-timing-function: var(--spk-u-ease, cubic-bezier(0.4, 0, 0.2, 1));
     transition-duration: var(--spk-u-duration, 150ms);
   }
@@ -3014,6 +3048,14 @@
     --spk-u-duration: var(--spk-duration-slow);
     transition-duration: var(--spk-duration-slow);
   }
+  .ease-\[var\(--spk-ease-pop\)\] {
+    --spk-u-ease: var(--spk-ease-pop);
+    transition-timing-function: var(--spk-ease-pop);
+  }
+  .ease-\[var\(--spk-ease-soft\)\] {
+    --spk-u-ease: var(--spk-ease-soft);
+    transition-timing-function: var(--spk-ease-soft);
+  }
   .ease-\[var\(--spk-ease-spring\)\] {
     --spk-u-ease: var(--spk-ease-spring);
     transition-timing-function: var(--spk-ease-spring);
@@ -3079,7 +3121,7 @@
   }
   @media (hover: hover) {
     .group-hover\:shadow-md:is(:where(.group):hover *) {
-      --spk-u-shadow: var(--spk-shadow-md);
+      --spk-u-shadow: var(--spk-elevation-overlay);
       box-shadow: var(--spk-u-inset-shadow), var(--spk-u-inset-ring-shadow), var(--spk-u-ring-offset-shadow), var(--spk-u-ring-shadow), var(--spk-u-shadow);
     }
   }
@@ -3300,13 +3342,13 @@
   }
   @media (hover: hover) {
     .hover\:shadow-lg:hover {
-      --spk-u-shadow: var(--spk-shadow-lg);
+      --spk-u-shadow: var(--spk-elevation-overlay);
       box-shadow: var(--spk-u-inset-shadow), var(--spk-u-inset-ring-shadow), var(--spk-u-ring-offset-shadow), var(--spk-u-ring-shadow), var(--spk-u-shadow);
     }
   }
   @media (hover: hover) {
     .hover\:shadow-md:hover {
-      --spk-u-shadow: var(--spk-shadow-md);
+      --spk-u-shadow: var(--spk-elevation-overlay);
       box-shadow: var(--spk-u-inset-shadow), var(--spk-u-inset-ring-shadow), var(--spk-u-ring-offset-shadow), var(--spk-u-ring-shadow), var(--spk-u-shadow);
     }
   }
@@ -3766,11 +3808,6 @@
     }
   }
   @media (width >= 40rem) {
-    .sm\:p-6 {
-      padding: calc(0.25rem * 6);
-    }
-  }
-  @media (width >= 40rem) {
     .sm\:px-2 {
       padding-inline: calc(0.25rem * 2);
     }
@@ -3834,8 +3871,15 @@
     .sm\:text-title-1 {
       font-size: var(--spk-text-title-1);
       line-height: var(--spk-u-leading, var(--spk-text-title-1-lh));
-      letter-spacing: var(--spk-u-tracking, var(--spk-tracking-tight));
-      font-weight: var(--spk-u-font-weight, 600);
+      letter-spacing: var(--spk-u-tracking, var(--spk-tracking-snug));
+      font-weight: var(--spk-u-font-weight, 500);
+    }
+  }
+  @media (width >= 40rem) {
+    .sm\:text-caption {
+      font-size: var(--spk-text-caption);
+      line-height: var(--spk-u-leading, var(--spk-text-caption-lh));
+      letter-spacing: var(--spk-u-tracking, var(--spk-tracking-caption));
     }
   }
   @media (width >= 40rem) {
@@ -3851,15 +3895,9 @@
     }
   }
   @media (width >= 40rem) {
-    .sm\:text-base {
-      font-size: 1rem;
-      line-height: var(--spk-u-leading, calc(1.5 / 1));
-    }
-  }
-  @media (width >= 40rem) {
-    .sm\:text-xs {
-      font-size: 0.75rem;
-      line-height: var(--spk-u-leading, calc(1 / 0.75));
+    .sm\:text-body-lg {
+      font-size: var(--spk-text-body-lg);
+      line-height: var(--spk-u-leading, var(--spk-text-body-lg-lh));
     }
   }
   @media (width >= 40rem) {
@@ -4198,6 +4236,7 @@
   .\[\&_\[cmdk-group-heading\]\]\:text-caption [cmdk-group-heading] {
     font-size: var(--spk-text-caption);
     line-height: var(--spk-u-leading, var(--spk-text-caption-lh));
+    letter-spacing: var(--spk-u-tracking, var(--spk-tracking-caption));
   }
   .\[\&_\[cmdk-group-heading\]\]\:font-medium [cmdk-group-heading] {
     --spk-u-font-weight: 500;

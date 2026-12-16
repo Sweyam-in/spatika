@@ -141,7 +141,7 @@ export function FloatingPageChromeIdentity({
       ) : (
         <span className="w-2.5 shrink-0" aria-hidden />
       )}
-      <h1 className="min-w-0 truncate text-sm font-semibold tracking-tight text-foreground">
+      <h1 className="min-w-0 truncate text-body font-semibold tracking-tight text-foreground">
         {title}
       </h1>
       {count != null && count !== false ? (

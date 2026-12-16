@@ -55,7 +55,7 @@ function Modal({
         <div
           ref={contentRef}
           role="presentation"
-          className="relative z-10 outline-none"
+          className="spk-animate-pop relative z-10 outline-none"
         >
           <ModalDepthProvider>{children}</ModalDepthProvider>
         </div>

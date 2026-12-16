@@ -1,5 +1,5 @@
 /**
- * Spatika 2.0 design tokens.
+ * Spatika 3.0 design tokens.
  *
  * Layers
  *   1. Theme base values   — declared per theme (`:root` = Mukta, `.neelam`, `.usha`, `.sandhya`).
@@ -32,39 +32,43 @@
   --spk-text-hero-lh: 1.03;
   --spk-text-hero-sm: clamp(1.75rem, 3.6vw, 2.5rem);
   --spk-text-hero-sm-lh: 1.1;
-  --spk-text-title-1: 1.625rem;
-  --spk-text-title-1-lh: 1.2;
-  --spk-text-title-2: 1.125rem;
-  --spk-text-title-2-lh: 1.35;
-  --spk-text-title-3: 0.9375rem;
-  --spk-text-title-3-lh: 1.4;
+  /* Board rhythm: every line-height lands on a 2px grid (34 · 26 · 22 · 20 · 18 · 16 · 15). */
+  --spk-text-title-1: 1.5rem; /* 24 / 34 — page titles */
+  --spk-text-title-1-lh: 1.4167;
+  --spk-text-title-2: 1.25rem; /* 20 / 26 — section titles */
+  --spk-text-title-2-lh: 1.3;
+  --spk-text-title-3: 1rem; /* 16 / 22 — card and panel titles */
+  --spk-text-title-3-lh: 1.375;
   --spk-text-body-lg: 1rem;
-  --spk-text-body-lg-lh: 1.6;
-  --spk-text-body: 0.875rem;
-  --spk-text-body-lh: 1.5;
-  --spk-text-body-sm: 0.8125rem;
-  --spk-text-body-sm-lh: 1.45;
+  --spk-text-body-lg-lh: 1.5;
+  --spk-text-body: 0.875rem; /* 14 / 20 */
+  --spk-text-body-lh: 1.4286;
+  --spk-text-body-sm: 0.8125rem; /* 13 / 18 */
+  --spk-text-body-sm-lh: 1.3846;
   --spk-text-label: 0.8125rem;
-  --spk-text-label-lh: 1.25;
-  --spk-text-caption: 0.75rem;
-  --spk-text-caption-lh: 1.35;
-  --spk-text-overline: 0.6875rem;
-  --spk-text-overline-lh: 1.2;
+  --spk-text-label-lh: 1.3846;
+  --spk-text-caption: 0.75rem; /* 12 / 16, opened up by 0.15px */
+  --spk-text-caption-lh: 1.3333;
+  --spk-text-overline: 0.6875rem; /* 11 / 15, opened up by 0.2px */
+  --spk-text-overline-lh: 1.3636;
   --spk-text-code: 0.8125rem;
   --spk-text-metric-xl: 2.25rem;
   --spk-text-metric-lg: 1.75rem;
-  --spk-text-metric-md: 1.375rem;
+  --spk-text-metric-md: 1.5rem;
   --spk-text-metric-sm: 1.0625rem;
 
   --spk-weight-regular: 400;
   --spk-weight-medium: 500;
   --spk-weight-semibold: 600;
   --spk-weight-bold: 650;
+  --spk-weight-heading: 500; /* Board: titles are medium; size and space carry the hierarchy */
 
   --spk-tracking-tight: -0.02em;
   --spk-tracking-snug: -0.011em;
   --spk-tracking-normal: 0;
   --spk-tracking-wide: 0.04em;
+  --spk-tracking-caption: 0.15px; /* small text needs air, not shrink */
+  --spk-tracking-overline: 0.2px;
 
   /* Spacing — 4px base, disciplined steps */
   --spk-space-0: 0;
@@ -98,32 +102,50 @@
   --spk-radius-overlay: var(--spk-radius-md);
   --spk-radius-sheet: var(--spk-radius-lg);
   --spk-radius-mark: var(--spk-radius-xs); /* swatches and small data marks; SVG mirrors it as CHART_SHAPE */
+  --spk-radius-chip: var(--spk-radius-pill);
+  --spk-radius-tile: var(--spk-radius-sm);
 
-  /* Motion */
+  /* Motion — Board's rhythm: colour in 150ms, press in 220ms, release over 420ms. */
   --spk-duration-instant: 80ms;
-  --spk-duration-fast: 120ms;
+  --spk-duration-fast: 150ms;
+  --spk-duration-press: 220ms;
+  --spk-duration-release: 420ms;
   --spk-duration-base: 180ms;
+  --spk-duration-exit: 160ms; /* overlays leave faster than they arrive */
   --spk-duration-slow: 260ms;
   --spk-duration-slower: 360ms;
   --spk-ease-standard: cubic-bezier(0.2, 0, 0, 1);
-  --spk-ease-enter: cubic-bezier(0.16, 1, 0.3, 1);
+  --spk-ease-enter: cubic-bezier(0.22, 1, 0.36, 1); /* ease-out-expo: fast start, long settle */
+  --spk-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --spk-ease-pop: cubic-bezier(0.34, 1.56, 0.64, 1); /* overshoot: toggles, badges, checks — never menus */
+  --spk-ease-soft: cubic-bezier(0.22, 1, 0.36, 1); /* overlays, rows, chart reveals */
+  --spk-ease-in-out: cubic-bezier(0.4, 0, 0.2, 1); /* press and release */
+  --spk-duration-chart: 900ms;
+  --spk-stagger: 40ms;
   --spk-ease-exit: cubic-bezier(0.4, 0, 1, 1);
   --spk-ease-spring: cubic-bezier(0.34, 1.3, 0.64, 1);
   --spk-ease-drag: cubic-bezier(0.25, 0.1, 0.25, 1);
-  --spk-motion-hover: var(--spk-duration-fast) var(--spk-ease-standard);
-  --spk-motion-press: var(--spk-duration-instant) var(--spk-ease-standard);
+  --spk-motion-hover: var(--spk-duration-fast) ease;
+  --spk-motion-press: var(--spk-duration-press) var(--spk-ease-in-out);
+  --spk-motion-release: var(--spk-duration-release) var(--spk-ease-in-out);
+  --spk-press-scale: 0.98;
+  --spk-skeleton-sheen: rgb(255 255 255 / 0.75); /* dark themes re-point it */
   --spk-motion-enter: var(--spk-duration-slow) var(--spk-ease-enter);
   --spk-motion-exit: var(--spk-duration-base) var(--spk-ease-exit);
   --spk-motion-select: var(--spk-duration-base) var(--spk-ease-spring);
   --spk-motion-expand: var(--spk-duration-slow) var(--spk-ease-standard);
   --spk-motion-layout: var(--spk-duration-slow) var(--spk-ease-standard);
+  /* Sidebar: Board moves the rail, section and tab changes over 300ms. */
+  --spk-duration-nav: 300ms;
+  --spk-motion-nav: var(--spk-duration-nav) var(--spk-ease-in-out);
+  --spk-ease-drawer: cubic-bezier(0.32, 0.72, 0, 1); /* sidebar tabs and rail */
 
   /* Density — comfortable (default) */
-  --spk-control-h: 2.25rem;
-  --spk-control-h-sm: 2rem;
-  --spk-control-h-xs: 1.625rem;
-  --spk-control-h-lg: 2.5rem;
-  --spk-control-px: 0.75rem;
+  --spk-control-h: 2rem;
+  --spk-control-h-sm: 1.75rem;
+  --spk-control-h-xs: 1.5rem;
+  --spk-control-h-lg: 2.25rem;
+  --spk-control-px: 0.625rem;
   --spk-control-gap: 0.5rem;
   --spk-row-h: 2.75rem;
   --spk-cell-px: 0.75rem;
@@ -134,12 +156,33 @@
   --spk-section-gap: 2.5rem;
   --spk-touch-min: 2.75rem;
 
+  /* Roles — one value per job, so every component of a kind measures the same.
+   * Recipes and components read these, never raw rem values. Radii nest: an item inside
+   * an overlay is the overlay radius minus the overlay padding, so corners stay concentric. */
+  --spk-item-px: 0.5rem; /* menu rows, options, command items, nav items */
+  --spk-item-py: 0.375rem;
+  --spk-item-gap: 0.5rem;
+  --spk-menu-p: 0.25rem; /* list overlays: menus, selects, comboboxes, command lists */
+  --spk-popover-p: 0.75rem; /* content overlays: popovers, toasts, hover cards */
+  --spk-tile-px: 0.875rem; /* alerts, callouts, stat tiles inside a card */
+  --spk-tile-py: 0.75rem;
+  --spk-chip-px: 0.5rem; /* badges, chips, tags */
+  --spk-card-header-py: 0.625rem; /* Panel / Sheet header and footer bars */
+  --spk-modal-p: 1.5rem; /* dialogs, alert dialogs, sheets */
+  --spk-modal-gap: 1rem;
+  --spk-radius-item: calc(var(--spk-radius-overlay) - 0.25rem); /* rows inside an overlay or nav */
+  --spk-radius-surface: var(--spk-radius-card); /* cards, panels, wells */
+  --spk-radius-modal: var(--spk-radius-sheet); /* dialogs, sheets */
+
   /* Layout */
-  --spk-page-max: 80rem;
+  --spk-page-max: 76rem;
   --spk-page-px: 1rem;
-  --spk-sidebar-w: 15rem;
-  --spk-sidebar-w-collapsed: 3.5rem;
-  --spk-topbar-h: 3.25rem;
+  --spk-nav-item-h: 2rem; /* sidebar rows; spacious and touch go to 44px */
+  --spk-sidebar-pad: calc((var(--spk-sidebar-w-collapsed) - var(--spk-nav-item-h)) / 2);
+  --spk-sidebar-w: 14rem;
+  --spk-sidebar-w-collapsed: calc(var(--spk-nav-item-h) + 1.25rem);
+  --spk-sidebar-radius: 1.5rem; /* floating panel */
+  --spk-topbar-h: 3rem;
   /* Layers — mirror OVERLAY_Z_INDEX in @spatika/react. Menus and modals sit above ~9999 so
    * they clear fullscreen app chrome; toasts clear modals; tooltips clear everything. */
   --spk-z-base: 0;
@@ -173,6 +216,12 @@
   --font-weight-normal: 400;
 }
 
+@media (max-width: 639px) {
+  :root {
+    --spk-modal-p: 1.25rem; /* dialogs become bottom sheets; keep the content wide */
+  }
+}
+
 @media (min-width: 640px) {
   :root {
     --spk-page-px: 1.5rem;
@@ -183,7 +232,7 @@
   :root {
     --spk-page-px: 2rem;
     --spk-text-display: 3.25rem;
-    --spk-text-title-1: 1.75rem;
+    --spk-text-title-1: 1.625rem;
   }
 }
 
@@ -194,6 +243,7 @@
     --spk-control-h-sm: 2.25rem;
     --spk-control-h-lg: 3rem;
     --spk-item-h: 2.75rem;
+    --spk-nav-item-h: 2.75rem;
     --spk-row-h: 3rem;
   }
 }
@@ -212,10 +262,19 @@
   --spk-card-p: 1rem;
   --spk-stack-gap: 0.75rem;
   --spk-section-gap: 1.75rem;
+  --spk-item-py: 0.25rem;
+  --spk-popover-p: 0.625rem;
+  --spk-tile-px: 0.75rem;
+  --spk-tile-py: 0.625rem;
+  --spk-card-header-py: 0.5rem;
+  --spk-modal-p: 1.25rem;
+  --spk-modal-gap: 0.75rem;
+  --spk-nav-item-h: 1.75rem;
 }
 
 [data-density="comfortable"] {
   --spk-control-h: 2.25rem;
+  --spk-radius-sm: 0.625rem;
   --spk-row-h: 2.75rem;
   --spk-cell-py: 0.625rem;
   --spk-item-h: 2rem;
@@ -223,6 +282,7 @@
 
 [data-density="spacious"] {
   --spk-control-h: 2.75rem;
+  --spk-radius-sm: 0.625rem;
   --spk-control-h-sm: 2.25rem;
   --spk-control-h-lg: 3rem;
   --spk-control-px: 1rem;
@@ -230,9 +290,18 @@
   --spk-cell-px: 1rem;
   --spk-cell-py: 0.875rem;
   --spk-item-h: 2.75rem;
+  --spk-nav-item-h: 2.75rem;
   --spk-card-p: 1.5rem;
   --spk-stack-gap: 1.25rem;
   --spk-section-gap: 3rem;
+  --spk-item-px: 0.75rem;
+  --spk-item-py: 0.5rem;
+  --spk-popover-p: 1rem;
+  --spk-tile-px: 1rem;
+  --spk-tile-py: 0.875rem;
+  --spk-card-header-py: 0.75rem;
+  --spk-modal-p: 2rem;
+  --spk-modal-gap: 1.25rem;
 }
 
 /* ─────────────────────────────────────────────────────────────────────────────
@@ -244,44 +313,49 @@
 .mukta {
   --spk-scheme: light;
 
-  --spk-canvas: #f7f7f8;
+  /* Neutral ramp after Board's Figma neutrals: #f7f7f7 wells, #ebebeb hairlines. Text tiers
+   * are held at 4.5:1 on every surface (Board's own #a1a1a1 tertiary is not), so the
+   * lightest grey is reserved for non-text: icons, tracks and cursors (--spk-viz-*). */
+  --spk-canvas: #fafafa;
   --spk-surface: #ffffff;
   --spk-surface-raised: #ffffff;
   --spk-surface-overlay: #ffffff;
-  --spk-surface-subtle: #f3f3f5;
-  --spk-surface-sunken: #eeeef1;
-  --spk-surface-inverse: #17181e;
+  --spk-surface-subtle: #f7f7f7;
+  --spk-surface-sunken: #ebebeb;
+  --spk-surface-inverse: #0a0a0a;
 
-  --spk-text-primary: #16171d;
-  --spk-text-secondary: #585b68;
-  --spk-text-tertiary: #676a78;
-  --spk-text-disabled: #a6a8b3;
-  --spk-text-inverse: #f7f7f8;
+  --spk-text-primary: #0a0a0a;
+  --spk-text-secondary: #5c5c5c;
+  --spk-text-tertiary: #6a6a6a;
+  --spk-text-disabled: #a1a1a1;
+  --spk-text-inverse: #fafafa;
 
-  --spk-border: #e2e3e8;
-  --spk-border-subtle: #ececf0;
-  --spk-border-strong: #cdcfd7;
+  --spk-border: #ebebeb;
+  --spk-border-subtle: #f2f2f2;
+  --spk-border-strong: #d4d4d4;
 
-  --spk-accent: #4655d4;
+  --spk-accent: #155dfc;
   --spk-accent-fg: #ffffff;
-  --spk-accent-text: #3a48c6;
+  --spk-accent-text: #1447e6;
 
-  --spk-success: #1c9457;
-  --spk-success-text: #147244;
-  --spk-warning: #d38a10;
-  --spk-warning-text: #8f5600;
-  --spk-danger: #d83a31;
-  --spk-danger-text: #bf2f27;
-  --spk-info: #2a82d2;
-  --spk-info-text: #1d67ad;
+  /* Status: one saturated base per role (dots, bars, fills) and a deep text tone. The muted
+   * chip tint is mixed from the base, so it lands on Board's pastel 200-level chips. */
+  --spk-success: #7ccf00;
+  --spk-success-text: #3d6300;
+  --spk-warning: #fac800;
+  --spk-warning-text: #874b00;
+  --spk-danger: #e7000b;
+  --spk-danger-text: #bf000f;
+  --spk-info: #3080ff;
+  --spk-info-text: #193cb8;
 
-  --spk-state-hover: rgb(22 23 29 / 0.045);
-  --spk-state-active: rgb(22 23 29 / 0.08);
-  --spk-overlay-scrim: rgb(14 15 20 / 0.32);
+  --spk-state-hover: rgb(10 10 10 / 0.04);
+  --spk-state-active: rgb(10 10 10 / 0.075);
+  --spk-overlay-scrim: rgb(10 10 10 / 0.32);
 
-  --spk-shadow-color: 222 20% 10%;
+  --spk-shadow-color: 0 0% 0%;
   --spk-facet: inset 0 1px 0 rgb(255 255 255 / 0.7);
-  --spk-facet-strong: inset 0 1px 0 rgb(255 255 255 / 0.18), inset 0 -1px 0 rgb(0 0 0 / 0.12);
+  --spk-facet-strong: inset 0 1px 0 rgb(255 255 255 / 0.25), inset 0 -1px 0 rgb(0 0 0 / 0.1);
 
   --spk-glass-tint: rgb(255 255 255 / 0.86);
   --spk-glass-border: rgb(255 255 255 / 0.7);
@@ -291,62 +365,79 @@
   --spk-glass-rim-shade: rgb(22 23 29 / 0.08);
   --spk-glass-clear-tint: rgb(14 15 20 / 0.62);
 
-  --spk-viz-1: #4655d4;
-  --spk-viz-2: #25a18e;
-  --spk-viz-3: #d89630;
-  --spk-viz-4: #9562c4;
-  --spk-viz-5: #8a90a2;
-  --spk-viz-6: #d55d7c;
-  --spk-viz-7: #4ea1dc;
-  --spk-viz-8: #7ea63d;
-  --spk-viz-grid: #ececf0;
-  --spk-viz-axis: #d6d7dd;
+  /* Visualization — bright 400-level fills with a 500-level "strong" partner for strokes,
+   * hover and active marks. Order keeps neighbours far apart in hue. Light fills sit below
+   * the 3:1 non-text minimum on white; `data-contrast="more"` swaps in 600-level marks. */
+  --spk-viz-1: #3392ff;
+  --spk-viz-1-strong: #155dfc;
+  --spk-viz-2: #00d3bd;
+  --spk-viz-2-strong: #00baa7;
+  --spk-viz-3: #c07eff;
+  --spk-viz-3-strong: #ac4bff;
+  --spk-viz-4: #9de500;
+  --spk-viz-4-strong: #80cd00;
+  --spk-viz-5: #fb64b6;
+  --spk-viz-5-strong: #f6339a;
+  --spk-viz-6: #fac800;
+  --spk-viz-6-strong: #edb200;
+  --spk-viz-7: #00bcfe;
+  --spk-viz-7-strong: #00a5ef;
+  --spk-viz-8: #ff8b1a;
+  --spk-viz-8-strong: #fe6e00;
+  --spk-viz-track: #ebebeb;
+  --spk-viz-grid: #ebebeb;
+  --spk-viz-axis: #d4d4d4;
+  --spk-viz-cursor: #d4d4d4;
+
 }
 
 /* Neelam — designed dark, sapphire-tinted layers */
 .neelam {
+  --spk-shadow-strength: 2.4;
+  --spk-skeleton-sheen: rgb(255 255 255 / 0.07);
   --spk-scheme: dark;
 
-  --spk-canvas: #0c0d11;
-  --spk-surface: #13141a;
-  --spk-surface-raised: #191a21;
-  --spk-surface-overlay: #1d1e26;
-  --spk-surface-subtle: #17181f;
-  --spk-surface-sunken: #0a0a0e;
-  --spk-surface-inverse: #ededf0;
+  /* Board's dark ramp: #121212 page, #171717 wells, #262626 raised tiles and hairlines. */
+  --spk-canvas: #0e0e0e;
+  --spk-surface: #141414;
+  --spk-surface-raised: #1c1c1c;
+  --spk-surface-overlay: #202020;
+  --spk-surface-subtle: #191919;
+  --spk-surface-sunken: #0a0a0a;
+  --spk-surface-inverse: #ededed;
 
-  --spk-text-primary: #ececf1;
-  --spk-text-secondary: #a2a5b3;
-  --spk-text-tertiary: #7f8291;
-  --spk-text-disabled: #555866;
-  --spk-text-inverse: #13141a;
+  --spk-text-primary: #fafafa;
+  --spk-text-secondary: #a3a3a3;
+  --spk-text-tertiary: #8f8f8f;
+  --spk-text-disabled: #525252;
+  --spk-text-inverse: #121212;
 
-  --spk-border: #25262f;
-  --spk-border-subtle: #1e1f27;
-  --spk-border-strong: #353744;
+  --spk-border: #262626;
+  --spk-border-subtle: #1f1f1f;
+  --spk-border-strong: #383838;
 
-  --spk-accent: #5a68e6;
+  --spk-accent: #2a65f5;
   --spk-accent-fg: #ffffff;
-  --spk-accent-text: #a1abff;
+  --spk-accent-text: #8ab4ff;
 
-  --spk-success: #2fb872;
-  --spk-success-text: #5fd39a;
-  --spk-warning: #e3a13a;
-  --spk-warning-text: #f0bf6c;
-  --spk-danger: #cf3d36;
-  --spk-danger-text: #ff8a80;
-  --spk-info: #3d97e6;
-  --spk-info-text: #7ab9f2;
+  --spk-success: #7ccf00;
+  --spk-success-text: #bbf451;
+  --spk-warning: #fac800;
+  --spk-warning-text: #ffe02a;
+  --spk-danger: #e7000b;
+  --spk-danger-text: #ffa2ae;
+  --spk-info: #3080ff;
+  --spk-info-text: #90c5ff;
 
-  --spk-state-hover: rgb(255 255 255 / 0.045);
-  --spk-state-active: rgb(255 255 255 / 0.08);
+  --spk-state-hover: rgb(255 255 255 / 0.05);
+  --spk-state-active: rgb(255 255 255 / 0.09);
   --spk-overlay-scrim: rgb(0 0 0 / 0.6);
 
-  --spk-shadow-color: 230 30% 2%;
+  --spk-shadow-color: 0 0% 0%;
   --spk-facet: inset 0 1px 0 rgb(255 255 255 / 0.05);
   --spk-facet-strong: inset 0 1px 0 rgb(255 255 255 / 0.16), inset 0 -1px 0 rgb(0 0 0 / 0.2);
 
-  --spk-glass-tint: rgb(25 26 33 / 0.86);
+  --spk-glass-tint: rgb(23 23 23 / 0.86);
   --spk-glass-border: rgb(255 255 255 / 0.1);
   --spk-glass-blur: 24px;
   --spk-glass-saturate: 170%;
@@ -354,16 +445,28 @@
   --spk-glass-rim-shade: rgb(0 0 0 / 0.35);
   --spk-glass-clear-tint: rgb(0 0 0 / 0.6);
 
-  --spk-viz-1: #7584f5;
-  --spk-viz-2: #3cc0a8;
-  --spk-viz-3: #e6ad52;
-  --spk-viz-4: #b18ae0;
-  --spk-viz-5: #8e93a6;
-  --spk-viz-6: #ea7d98;
-  --spk-viz-7: #69b6ec;
-  --spk-viz-8: #9cc458;
-  --spk-viz-grid: #1f2028;
-  --spk-viz-axis: #30313c;
+  /* The 400 fills already clear 3:1 on these surfaces; strong partners stay at 500. */
+  --spk-viz-1: #3392ff;
+  --spk-viz-1-strong: #3080ff;
+  --spk-viz-2: #00d3bd;
+  --spk-viz-2-strong: #00baa7;
+  --spk-viz-3: #c07eff;
+  --spk-viz-3-strong: #ac4bff;
+  --spk-viz-4: #9de500;
+  --spk-viz-4-strong: #80cd00;
+  --spk-viz-5: #fb64b6;
+  --spk-viz-5-strong: #f6339a;
+  --spk-viz-6: #fac800;
+  --spk-viz-6-strong: #edb200;
+  --spk-viz-7: #00bcfe;
+  --spk-viz-7-strong: #00a5ef;
+  --spk-viz-8: #ff8b1a;
+  --spk-viz-8-strong: #fe6e00;
+  --spk-viz-track: #262626;
+  --spk-viz-grid: #262626;
+  --spk-viz-axis: #383838;
+  --spk-viz-cursor: #404040;
+
 }
 
 /* Usha — clear warm light */
@@ -374,8 +477,8 @@
   --spk-surface: #ffffff;
   --spk-surface-raised: #ffffff;
   --spk-surface-overlay: #ffffff;
-  --spk-surface-subtle: #f5f4f2;
-  --spk-surface-sunken: #efeeeb;
+  --spk-surface-subtle: #f7f6f3;
+  --spk-surface-sunken: #ebe8e3;
   --spk-surface-inverse: #1d1b18;
 
   --spk-text-primary: #1d1b18;
@@ -384,22 +487,22 @@
   --spk-text-disabled: #aca69c;
   --spk-text-inverse: #fbfbfa;
 
-  --spk-border: #e5e2dc;
-  --spk-border-subtle: #efede9;
+  --spk-border: #ebe8e3;
+  --spk-border-subtle: #f2f0ec;
   --spk-border-strong: #d1ccc3;
 
-  --spk-accent: #c2511d;
+  --spk-accent: #c2410c;
   --spk-accent-fg: #ffffff;
-  --spk-accent-text: #a94416;
+  --spk-accent-text: #a63508;
 
-  --spk-success: #2a8f58;
-  --spk-success-text: #1e6f43;
-  --spk-warning: #c98712;
-  --spk-warning-text: #8a5700;
+  --spk-success: #5ea500;
+  --spk-success-text: #3d6300;
+  --spk-warning: #fcbb00;
+  --spk-warning-text: #874b00;
   --spk-danger: #cc3b2f;
   --spk-danger-text: #b23126;
-  --spk-info: #2f7fbf;
-  --spk-info-text: #22649b;
+  --spk-info: #3080ff;
+  --spk-info-text: #193cb8;
 
   --spk-state-hover: rgb(29 27 24 / 0.045);
   --spk-state-active: rgb(29 27 24 / 0.08);
@@ -417,20 +520,33 @@
   --spk-glass-rim-shade: rgb(22 23 29 / 0.08);
   --spk-glass-clear-tint: rgb(14 15 20 / 0.62);
 
-  --spk-viz-1: #c2511d;
-  --spk-viz-2: #2f8f86;
-  --spk-viz-3: #d2a03a;
-  --spk-viz-4: #7d4f8f;
-  --spk-viz-5: #948c80;
-  --spk-viz-6: #c9607a;
-  --spk-viz-7: #4a8cc1;
-  --spk-viz-8: #7c9c42;
-  --spk-viz-grid: #efede9;
-  --spk-viz-axis: #d8d4cc;
+  /* Warm-led order: orange first, the rest of the Board family after it. */
+  --spk-viz-1: #ff8b1a;
+  --spk-viz-1-strong: #fe6e00;
+  --spk-viz-2: #00d3bd;
+  --spk-viz-2-strong: #00baa7;
+  --spk-viz-3: #a685ff;
+  --spk-viz-3-strong: #8d54ff;
+  --spk-viz-4: #9de500;
+  --spk-viz-4-strong: #80cd00;
+  --spk-viz-5: #ff667f;
+  --spk-viz-5-strong: #ff2357;
+  --spk-viz-6: #fcbb00;
+  --spk-viz-6-strong: #f99c00;
+  --spk-viz-7: #00bcfe;
+  --spk-viz-7-strong: #00a5ef;
+  --spk-viz-8: #3392ff;
+  --spk-viz-8-strong: #3080ff;
+  --spk-viz-track: #ebe8e3;
+  --spk-viz-grid: #ebe8e3;
+  --spk-viz-axis: #d1ccc3;
+  --spk-viz-cursor: #d1ccc3;
 }
 
 /* Sandhya — warm dark, flat (never blurs) */
 .sandhya {
+  --spk-shadow-strength: 2.4;
+  --spk-skeleton-sheen: rgb(255 255 255 / 0.07);
   --spk-scheme: dark;
 
   --spk-canvas: #100f0e;
@@ -455,14 +571,14 @@
   --spk-accent-fg: #ffffff;
   --spk-accent-text: #f2935f;
 
-  --spk-success: #3fae6f;
-  --spk-success-text: #6fcf98;
-  --spk-warning: #dca040;
-  --spk-warning-text: #eec07a;
+  --spk-success: #5ea500;
+  --spk-success-text: #bbf451;
+  --spk-warning: #fcbb00;
+  --spk-warning-text: #fee685;
   --spk-danger: #c94036;
   --spk-danger-text: #ff8f84;
-  --spk-info: #4d9ad8;
-  --spk-info-text: #8bbfeb;
+  --spk-info: #3080ff;
+  --spk-info-text: #90c5ff;
 
   --spk-state-hover: rgb(255 255 255 / 0.045);
   --spk-state-active: rgb(255 255 255 / 0.08);
@@ -481,16 +597,26 @@
   --spk-glass-rim-shade: transparent;
   --spk-glass-clear-tint: #22201d;
 
-  --spk-viz-1: #e07443;
-  --spk-viz-2: #3fb3a3;
-  --spk-viz-3: #e4b457;
-  --spk-viz-4: #b98fcf;
-  --spk-viz-5: #978f85;
-  --spk-viz-6: #e57f97;
-  --spk-viz-7: #6aaee3;
-  --spk-viz-8: #a1c261;
-  --spk-viz-grid: #221f1d;
-  --spk-viz-axis: #36322e;
+  --spk-viz-1: #ff8b1a;
+  --spk-viz-1-strong: #fe6e00;
+  --spk-viz-2: #00d3bd;
+  --spk-viz-2-strong: #00baa7;
+  --spk-viz-3: #a685ff;
+  --spk-viz-3-strong: #8d54ff;
+  --spk-viz-4: #9de500;
+  --spk-viz-4-strong: #80cd00;
+  --spk-viz-5: #ff667f;
+  --spk-viz-5-strong: #ff2357;
+  --spk-viz-6: #fcbb00;
+  --spk-viz-6-strong: #f99c00;
+  --spk-viz-7: #00bcfe;
+  --spk-viz-7-strong: #00a5ef;
+  --spk-viz-8: #3392ff;
+  --spk-viz-8-strong: #3080ff;
+  --spk-viz-track: #2b2825;
+  --spk-viz-grid: #2b2825;
+  --spk-viz-axis: #3a3632;
+  --spk-viz-cursor: #45403b;
 }
 
 /* ─────────────────────────────────────────────────────────────────────────────
@@ -511,10 +637,13 @@
   --spk-accent-subtle: color-mix(in oklab, var(--spk-accent) 6%, transparent);
   --spk-accent-border: color-mix(in oklab, var(--spk-accent) 32%, transparent);
 
-  --spk-success-muted: color-mix(in oklab, var(--spk-success) 12%, transparent);
-  --spk-warning-muted: color-mix(in oklab, var(--spk-warning) 14%, transparent);
-  --spk-danger-muted: color-mix(in oklab, var(--spk-danger) 11%, transparent);
-  --spk-info-muted: color-mix(in oklab, var(--spk-info) 12%, transparent);
+  /* Pastel status chips (Board's 200-level background / 800-level text pairs). */
+  --spk-success-muted: color-mix(in oklab, var(--spk-success) 26%, transparent);
+  --spk-warning-muted: color-mix(in oklab, var(--spk-warning) 30%, transparent);
+  --spk-danger-muted: color-mix(in oklab, var(--spk-danger) 15%, transparent);
+  --spk-info-muted: color-mix(in oklab, var(--spk-info) 20%, transparent);
+  /* Tinted ("ghost") accent fill — Board's accent-100 button. */
+  --spk-accent-soft: color-mix(in oklab, var(--spk-accent) 15%, transparent);
   --spk-danger-hover: color-mix(in oklab, var(--spk-danger) 88%, black);
 
   /* Finance semantics */
@@ -540,16 +669,48 @@
   --spk-focus-ring-danger: inset 0 0 0 1px var(--spk-danger), 0 0 0 3px
     color-mix(in oklab, var(--spk-danger) 22%, transparent);
 
-  /* Elevation — subtle, never dominant */
-  --spk-shadow-xs: 0 1px 1px hsl(var(--spk-shadow-color) / 0.04);
-  --spk-shadow-sm: 0 1px 2px hsl(var(--spk-shadow-color) / 0.06),
-    0 1px 3px hsl(var(--spk-shadow-color) / 0.04);
-  --spk-shadow-md: 0 4px 12px -2px hsl(var(--spk-shadow-color) / 0.08),
-    0 2px 4px -2px hsl(var(--spk-shadow-color) / 0.05);
-  --spk-shadow-lg: 0 12px 32px -8px hsl(var(--spk-shadow-color) / 0.16),
-    0 4px 8px -4px hsl(var(--spk-shadow-color) / 0.06);
-  --spk-shadow-xl: 0 24px 56px -12px hsl(var(--spk-shadow-color) / 0.24),
-    0 8px 16px -8px hsl(var(--spk-shadow-color) / 0.08);
+  /* Elevation — Board's recipes: a 1px contact shadow does most of the work; larger steps
+   * add one soft drop. Dark themes double the alpha (see --spk-shadow-strength). */
+  --spk-shadow-xs: 0 1px 2px 0 hsl(var(--spk-shadow-color) / calc(0.05 * var(--spk-shadow-strength, 1)));
+  --spk-shadow-sm: 0 1px 2px 0 hsl(var(--spk-shadow-color) / calc(0.06 * var(--spk-shadow-strength, 1))),
+    0 1px 3px 0 hsl(var(--spk-shadow-color) / calc(0.1 * var(--spk-shadow-strength, 1)));
+  --spk-shadow-md: 0 2px 4px -1px hsl(var(--spk-shadow-color) / calc(0.06 * var(--spk-shadow-strength, 1))),
+    0 4px 6px -1px hsl(var(--spk-shadow-color) / calc(0.1 * var(--spk-shadow-strength, 1)));
+  --spk-shadow-lg: 0 4px 6px -2px hsl(var(--spk-shadow-color) / calc(0.05 * var(--spk-shadow-strength, 1))),
+    0 10px 15px -3px hsl(var(--spk-shadow-color) / calc(0.1 * var(--spk-shadow-strength, 1)));
+  --spk-shadow-xl: 0 10px 10px -5px hsl(var(--spk-shadow-color) / calc(0.04 * var(--spk-shadow-strength, 1))),
+    0 20px 25px -5px hsl(var(--spk-shadow-color) / calc(0.1 * var(--spk-shadow-strength, 1)));
+  /* A resting card: one pixel of contact, no drop. */
+  --spk-shadow-card: 0 1px 1px 0 hsl(var(--spk-shadow-color) / calc(0.05 * var(--spk-shadow-strength, 1)));
+  /* Menus and popovers: contact + a short soft drop. */
+  --spk-shadow-menu: 0 1px 1px 0 hsl(var(--spk-shadow-color) / calc(0.04 * var(--spk-shadow-strength, 1))),
+    0 4px 12px 0 hsl(var(--spk-shadow-color) / calc(0.08 * var(--spk-shadow-strength, 1))),
+    0 0 0 1px hsl(var(--spk-shadow-color) / calc(0.04 * var(--spk-shadow-strength, 1)));
+  /* Floating chrome (inset sidebar, docked panels): hairline ring + wide ambient blur. */
+  --spk-shadow-float: 0 1px 0 0 hsl(var(--spk-shadow-color) / calc(0.02 * var(--spk-shadow-strength, 1))),
+    0 1px 12px 0 hsl(var(--spk-shadow-color) / calc(0.06 * var(--spk-shadow-strength, 1))),
+    0 0 1px 0 hsl(var(--spk-shadow-color) / calc(0.32 * var(--spk-shadow-strength, 1)));
+  /* Elevation roles — three levels and nothing else: resting surfaces, things that float
+   * over content, and modal layers. Components pick a role, never a size. */
+  --spk-elevation-card: var(--spk-shadow-card);
+  --spk-elevation-overlay: var(--spk-shadow-menu);
+  --spk-elevation-modal: var(--spk-shadow-xl);
+  /* Ink over photos and covers: fixed, because the media underneath does not follow the theme. */
+  --spk-media-ink-light: #f8fafc;
+  --spk-media-ink-dark: #18181b;
+  /* Switch and slider knobs stay white in every theme: a physical part, not a surface. */
+  --spk-knob: #ffffff;
+  /* Hairline inner stroke: what makes controls read as tactile, not flat. */
+  --spk-edge: inset 0 0 0 0.5px hsl(var(--spk-shadow-color) / 0.1);
+
+  /* Primary fill — Board's vertical gradient, lit from above. It darkens toward the bottom
+   * rather than lightening the top, so the label never drops below its 4.5:1 check. */
+  --spk-accent-gradient: linear-gradient(180deg, var(--spk-accent) 0%,
+      color-mix(in oklab, var(--spk-accent) 88%, black) 100%);
+  --spk-accent-gradient-hover: linear-gradient(180deg, var(--spk-accent-hover) 0%,
+      color-mix(in oklab, var(--spk-accent) 82%, black) 100%);
+  --spk-danger-gradient: linear-gradient(180deg, var(--spk-danger) 0%,
+      color-mix(in oklab, var(--spk-danger) 86%, black) 100%);
 
   /* 1.x compatibility — shadcn-style names used across components & consumer apps */
   --background: var(--spk-canvas);
@@ -627,6 +788,17 @@
   --chart-6: var(--spk-viz-6);
   --chart-7: var(--spk-viz-7);
   --chart-8: var(--spk-viz-8);
+  --chart-1-strong: var(--spk-viz-1-strong, var(--spk-viz-1));
+  --chart-2-strong: var(--spk-viz-2-strong, var(--spk-viz-2));
+  --chart-3-strong: var(--spk-viz-3-strong, var(--spk-viz-3));
+  --chart-4-strong: var(--spk-viz-4-strong, var(--spk-viz-4));
+  --chart-5-strong: var(--spk-viz-5-strong, var(--spk-viz-5));
+  --chart-6-strong: var(--spk-viz-6-strong, var(--spk-viz-6));
+  --chart-7-strong: var(--spk-viz-7-strong, var(--spk-viz-7));
+  --chart-8-strong: var(--spk-viz-8-strong, var(--spk-viz-8));
+  --chart-track: var(--spk-viz-track, var(--spk-surface-sunken));
+  --chart-grid: var(--spk-viz-grid);
+  --chart-cursor: var(--spk-viz-cursor, var(--spk-border-strong));
 
   color-scheme: var(--spk-scheme);
 }
@@ -648,6 +820,50 @@
     --spk-control-border: color-mix(in oklab, var(--spk-text-tertiary) 80%, var(--spk-border));
     --spk-control-border-hover: color-mix(in oklab, var(--spk-text-secondary) 85%, var(--spk-border));
   }
+}
+
+/* Contrast: more — chart marks. Board-bright 400 fills read as pastel against light surfaces
+ * (under 3:1), so light themes swap to 600-level marks that clear WCAG 1.4.11. Dark themes'
+ * 400 fills already pass and keep their colours. Checked in theme-contrast.test.ts. */
+:root[data-contrast="more"]:not(.neelam, .usha, .sandhya),
+.mukta[data-contrast="more"],
+[data-contrast="more"] .mukta {
+  --spk-viz-1: #155dfc;
+  --spk-viz-2: #00776e;
+  --spk-viz-3: #9810fa;
+  --spk-viz-4: #4b7d00;
+  --spk-viz-5: #c4005c;
+  --spk-viz-6: #b75000;
+  --spk-viz-7: #0069a4;
+  --spk-viz-8: #c2410c;
+  --spk-viz-1-strong: #1447e6;
+  --spk-viz-2-strong: #005f5a;
+  --spk-viz-3-strong: #8200da;
+  --spk-viz-4-strong: #3d6300;
+  --spk-viz-5-strong: #a3004c;
+  --spk-viz-6-strong: #953d00;
+  --spk-viz-7-strong: #024a70;
+  --spk-viz-8-strong: #9a3412;
+}
+
+[data-contrast="more"] .usha,
+.usha[data-contrast="more"] {
+  --spk-viz-1: #c2410c;
+  --spk-viz-2: #00776e;
+  --spk-viz-3: #7008e7;
+  --spk-viz-4: #4b7d00;
+  --spk-viz-5: #c20039;
+  --spk-viz-6: #953d00;
+  --spk-viz-7: #0069a4;
+  --spk-viz-8: #1447e6;
+  --spk-viz-1-strong: #9a3412;
+  --spk-viz-2-strong: #005f5a;
+  --spk-viz-3-strong: #5d0ec0;
+  --spk-viz-4-strong: #3d6300;
+  --spk-viz-5-strong: #a30037;
+  --spk-viz-6-strong: #7b3306;
+  --spk-viz-7-strong: #024a70;
+  --spk-viz-8-strong: #193cb8;
 }
 
 /* ─────────────────────────────────────────────────────────────────────────────
@@ -728,6 +944,9 @@
   --spk-util-chart-3: var(--chart-3);
   --spk-util-chart-4: var(--chart-4);
   --spk-util-chart-5: var(--chart-5);
+  --spk-util-chart-6: var(--chart-6);
+  --spk-util-chart-7: var(--chart-7);
+  --spk-util-chart-8: var(--chart-8);
   --spk-util-sidebar: var(--sidebar);
   --spk-util-sidebar-foreground: var(--sidebar-foreground);
   --spk-util-sidebar-primary: var(--sidebar-primary);

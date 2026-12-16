@@ -131,7 +131,8 @@ describe("chart math", () => {
   it("formats compact numbers and cycles chart colors", () => {
     expect(formatChartNumber(1500)).toBe("1.5k");
     expect(chartColor(0)).toBe("var(--chart-1)");
-    expect(chartColor(5)).toBe("var(--chart-1)");
+    expect(chartColor(5)).toBe("var(--chart-6)");
+    expect(chartColor(8)).toBe("var(--chart-1)");
     expect(extent([3, 3])).not.toEqual([3, 3]);
   });
 

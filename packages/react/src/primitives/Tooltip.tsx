@@ -1,3 +1,4 @@
+import { usePresence } from "../lib/use-presence";
 import * as React from "react";
 import { composeRefs } from "../lib/compose-refs";
 import { Portal } from "../lib/portal";
@@ -182,7 +183,8 @@ const TooltipContent = React.forwardRef<
     useTooltipContext("TooltipContent");
   const position = useFloatingPosition({ open, triggerRef, contentRef, side, align: "center", sideOffset });
 
-  if (!open) return null;
+  const { present, state } = usePresence(open, contentRef);
+  if (!present) return null;
 
   return (
     <Portal>
@@ -190,7 +192,7 @@ const TooltipContent = React.forwardRef<
         ref={composeRefs(ref, contentRef)}
         id={contentId}
         data-slot="tooltip-content"
-        data-state="open"
+        data-state={state}
         data-side={position?.side ?? side}
         role="tooltip"
         className={cn("spk-tooltip", className)}

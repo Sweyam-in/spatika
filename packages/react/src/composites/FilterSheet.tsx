@@ -102,11 +102,11 @@ export function FilterSheet({
           >
             <DrawerHeader className="flex flex-row items-start justify-between gap-3 space-y-0 border-b border-border/40 px-4 pb-3 pt-2 text-left">
               <div className="min-w-0 space-y-1 pr-8">
-                <DrawerTitle className="text-base font-bold tracking-tight text-foreground">
+                <DrawerTitle className="text-body-lg font-bold tracking-tight text-foreground">
                   {title}
                 </DrawerTitle>
                 {description ? (
-                  <DrawerDescription className="text-xs text-muted-foreground">
+                  <DrawerDescription className="text-caption text-muted-foreground">
                     {description}
                   </DrawerDescription>
                 ) : null}
@@ -151,9 +151,9 @@ export function FilterSheet({
         <div className="border-b border-border/40 px-3 py-2.5 text-left">
           <div className="flex items-start justify-between gap-2">
             <div className="min-w-0 pr-2">
-              <p className="text-sm font-bold tracking-tight text-foreground">{title}</p>
+              <p className="text-body font-bold tracking-tight text-foreground">{title}</p>
               {description ? (
-                <p className="text-xs text-muted-foreground">{description}</p>
+                <p className="text-caption text-muted-foreground">{description}</p>
               ) : null}
             </div>
             <div className="flex shrink-0 items-center gap-1">
